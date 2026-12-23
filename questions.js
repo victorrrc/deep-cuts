@@ -9,7 +9,7 @@
    A guess that is 1 letter off an alias (2 for long ones) gets a "Did you mean...?" prompt, never an automatic pass.
    group: answers with the same group fold into one short list in the reveal.
    type "number": closest guess wins. Bands say how close counts for each tier. */
-window.DEEP_CUTS_ROUNDS = [
+globalThis.DEEP_CUTS_ROUNDS = [
   { type:"text",
     q:"Name a place that matters to Victor and Esther.",
     hint:"One answer. Think beyond the obvious.",

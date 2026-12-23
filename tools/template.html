@@ -33,6 +33,10 @@ main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp
 @keyframes ping{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
 .ding{font:700 13px "DM Sans",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#2a1c17;stroke-opacity:.7;stroke-width:4px;animation:ding 1.3s ease-out forwards}
 @keyframes ding{0%{opacity:0;transform:translateY(4px)}15%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+#labels{transition:opacity .4s}
+.tag{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}.tag text{font:700 13px "DM Sans",system-ui,sans-serif;fill:#2a1c17}
+@keyframes pop{from{opacity:0;transform-box:fill-box;scale:.6}to{opacity:1;scale:1}}
+.ding{font-size:10px!important}
 .stop{font:700 13px "DM Sans",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#2a1c17;stroke-opacity:.75;stroke-width:4px;stroke-linejoin:round}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 50px -28px rgb(27 36 51 / .3)}
 .step{font-size:14px;color:var(--soft);margin:0 0 6px}
@@ -77,6 +81,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
  <g id="confetti"></g>
  <g id="fx"></g>
  <!--CAR-->
+ <g id="fx2"></g>
 </g>
 </svg>
   </div>
@@ -141,15 +146,37 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 function lenFor(t){ return t===4 ? XL : RL*STOP[t]; }
 const SZ = 1.35; /* cable car size on the scene */
+/* camera: the whole hill while a question is open, then it zooms in and follows the cable car */
+const svgEl = car.ownerSVGElement, FULL = {x:0, y:0, w:500, h:520}, ZOOM_W = 230;
+let cam = {...FULL}, camGoal = "full", camRaf = 0;
+function camTarget(){
+  if(camGoal !== "car") return FULL;
+  const a = exit.getPointAtLength(Math.max(0, Math.min(carAt, XL-1)));
+  const w = ZOOM_W, h = w*520/500;
+  return {x: Math.max(0, Math.min(500-w, a.x - w/2)), y: Math.max(0, Math.min(520-h, a.y - h*.6)), w, h};
+}
+function camTick(){
+  const t = camTarget(), k = reduce ? 1 : (camGoal === "car" && carAt > RL ? .2 : .09);
+  cam = {x: cam.x+(t.x-cam.x)*k, y: cam.y+(t.y-cam.y)*k, w: cam.w+(t.w-cam.w)*k, h: cam.h+(t.h-cam.h)*k};
+  const done = Math.abs(t.x-cam.x)+Math.abs(t.y-cam.y)+Math.abs(t.w-cam.w) < .3;
+  if(done) cam = t;
+  svgEl.setAttribute("viewBox", `${cam.x.toFixed(2)} ${cam.y.toFixed(2)} ${cam.w.toFixed(2)} ${cam.h.toFixed(2)}`);
+  camRaf = done ? 0 : requestAnimationFrame(camTick);
+}
+function camTo(goal){ camGoal = goal; $("labels").style.opacity = goal === "car" ? 0 : 1; if(!camRaf) camRaf = requestAnimationFrame(camTick); }
 function place(len){
   const L = Math.max(0, Math.min(len, XL - 1));
-  const a = exit.getPointAtLength(L), b = exit.getPointAtLength(L+1);
-  /* drawn from the side, so it stays upright: it faces the way it is going and tilts with the slope */
-  const dx = b.x-a.x, left = dx < 0;
-  const ang = Math.max(-20, Math.min(20, Math.atan2(b.y-a.y, Math.abs(dx))*180/Math.PI));
-  car.setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) scale(${left?-SZ:SZ} ${SZ}) rotate(${ang.toFixed(1)})`);
+  const a = exit.getPointAtLength(L);
+  /* drawn from the side, so it stays upright. It looks a little behind and ahead to face the way it is going,
+     narrows as it swings round each hairpin instead of flipping, and tilts gently with the slope */
+  const p0 = exit.getPointAtLength(Math.max(0, L-12)), p1 = exit.getPointAtLength(Math.min(XL-1, L+12));
+  const dx = p1.x-p0.x, dy = p1.y-p0.y;
+  const sx = (dx < 0 ? -1 : 1) * Math.max(.3, Math.min(1, Math.abs(dx)/14));
+  const ang = Math.max(-10, Math.min(10, Math.atan2(dy, Math.abs(dx)+.001)*180/Math.PI));
+  if(camGoal === "car" && !camRaf) camRaf = requestAnimationFrame(camTick);
+  car.setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) scale(${(sx*SZ).toFixed(3)} ${SZ}) rotate(${ang.toFixed(1)})`);
 }
-let anim = 0, carAt = 0;
+let anim = 0, carAt = 0, arriveTier = null;
 function confetti(){
   if(reduce) return;
   const cols = ["#c0362c","#f2c94c","#ffffff","#e8577a","#7fb3d5"];
@@ -158,24 +185,32 @@ function confetti(){
     return `<rect class="cf" x="486" y="478" width="5" height="8" rx="1" fill="${cols[i%cols.length]}" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--r:${r}deg;animation-delay:${(Math.random()*.15).toFixed(2)}s"/>`; }).join("");
 }
 /* when the cable car stops: a ring pulses out, the bell rings, and the car rocks on its springs */
+function tag(x, y, name){
+  if(!name) return "";
+  const w = name.length*7.4 + 24;
+  return `<g class="tag" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="-13" width="${w.toFixed(1)}" height="23" rx="11.5" fill="#fffaf2" stroke="#2a1c17" stroke-opacity=".18"/><text y="3" text-anchor="middle">${name}</text></g>`;
+}
 function arrive(){
   if(reduce) return;
   const a = exit.getPointAtLength(Math.max(0, Math.min(carAt, XL-1)));
-  $("fx").innerHTML = `<circle class="ping" cx="${a.x.toFixed(1)}" cy="${(a.y-30).toFixed(1)}" r="34"/><text class="ding" x="${a.x.toFixed(0)}" y="${(a.y-82).toFixed(0)}" text-anchor="middle">ding ding</text>`;
+  /* a little sign pops up over the car with where it stopped */
+  const name = arriveTier == null ? "" : TIER[arriveTier], w = name.length*7.4 + 22;
+  $("fx").innerHTML = `<circle class="ping" cx="${a.x.toFixed(1)}" cy="${(a.y-30).toFixed(1)}" r="34"/>`;
+  $("fx2").innerHTML = tag(a.x, a.y-112, name) + `<text class="ding" x="${(a.x+52).toFixed(0)}" y="${(a.y-70).toFixed(0)}" text-anchor="middle">ding ding</text>`;
   const rock = $("rock"), t0 = performance.now();
   const sway = now => { const k = (now-t0)/700; if(k>=1){ rock.removeAttribute("transform"); return; }
     rock.setAttribute("transform", `translate(${(Math.sin(k*Math.PI*3)*2.2*(1-k)).toFixed(2)} 0)`); anim = requestAnimationFrame(sway); };
   anim = requestAnimationFrame(sway);
 }
 function drive(to){
-  cancelAnimationFrame(anim); $("confetti").innerHTML = ""; $("fx").innerHTML = "";
+  cancelAnimationFrame(anim); $("confetti").innerHTML = ""; $("fx").innerHTML = ""; $("fx2").innerHTML = "";
   const from = carAt, off = to >= XL - 1;
   /* a normal stop rolls slowly for suspense; a deep cut is quicker so it never drags */
   const dur = reduce ? 0 : (off ? 2300 : 1300 + Math.abs(to-from)*4.2), t0 = performance.now();
   /* a normal stop creeps into place; a deep cut speeds up and keeps going off the screen */
   const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2);
   const tick = now => { const k = dur ? Math.min(1,(now-t0)/dur) : 1; carAt = from + (to-from)*ease(k); place(carAt);
-    if(k<1) anim = requestAnimationFrame(tick); else if(off) confetti(); else if(to > 0) arrive(); };
+    if(k<1) anim = requestAnimationFrame(tick); else if(off){ confetti(); if(arriveTier===4) $("fx2").innerHTML = tag(392, 436, "Deep cut!"); } else if(to > 0) arrive(); };
   anim = requestAnimationFrame(tick);
 }
 function drawPins(){
@@ -192,6 +227,7 @@ function render(){
   if(S.phase==="done") return renderDone();
   const r = ROUNDS[S.i];
   const dots = ROUNDS.map((_,k)=>`<i class="${k<S.picks.length?"on":""}"></i>`).join("");
+  camTo(S.phase==="ask" || S.phase==="confirm" ? "full" : "car");
   if(S.phase==="ask"){
     cancelAnimationFrame(anim); carAt = 0; place(0);
     card.innerHTML = `<p class="step">Round ${S.i+1} of ${ROUNDS.length}</p>
@@ -217,7 +253,7 @@ function render(){
     $("yes").focus({preventScroll:true});
     return;
   }
-  const p = S.picks[S.i];
+  const p = S.picks[S.i]; arriveTier = p.t;
   S.peek = S.peek || []; S.tries = S.tries || [];
   const peeked = !!S.peek[S.i], canRetry = p.t<4 && !peeked;
   drive(lenFor(p.t));
@@ -264,6 +300,7 @@ function answer(raw){
 }
 
 function renderDone(){
+  camTo("full"); arriveTier = null;
   const sc = total(), max = ROUNDS.length*4;
   const rk = [...RANKS].reverse().find(x => sc >= x[0]);
   cancelAnimationFrame(anim); carAt = 0; place(0); drive(sc >= DRIVE_OFF_AT ? XL : RL*(0.03 + 0.95*sc/max));

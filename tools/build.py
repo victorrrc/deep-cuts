@@ -69,28 +69,39 @@ def ld(a, b): return f'style="fill:light-dark({a},{b})"'
 
 def house(x, base, w, h, col, roof):
     colst = ld(col, mix(col, "#141c2e", .6))
+    deep = ld(mix(col, "#1b2433", .12), mix(col, "#141c2e", .7))
     trim = ld("#ffffff", "#9aa6bb")
+    glass = ld("#5f7f98", "#ffd27a")
     t = base - h
     o = ['<g>']
     o.append(f'<ellipse cx="{x+w/2+4}" cy="{base+2}" rx="{w*.55}" ry="5" fill="#1b2433" opacity=".12" filter="url(#blur3)"/>')
-    o.append(f'<rect x="{x}" y="{t}" width="{w}" height="{h}" rx="3" {colst}/>')
-    o.append(f'<rect x="{x}" y="{t}" width="{w}" height="{h}" rx="3" fill="url(#facade)"/>')
+    o.append(f'<rect x="{x}" y="{t}" width="{w}" height="{h}" rx="2.5" {colst}/>')
+    o.append(f'<rect x="{x}" y="{t}" width="{w}" height="{h}" rx="2.5" fill="url(#facade)"/>')
+    # thin siding lines
+    o.append('<g stroke="#1b2433" stroke-opacity=".05" stroke-width=".6">' + "".join(f'<path d="M{x+1} {yy:.1f} H{x+w-1}"/>' for yy in [t+8+k*3.2 for k in range(int((h-10)/3.2))]) + '</g>')
     if roof == "gable":
-        o.append(f'<path d="M{x-3} {t+1} Q{x+w/2} {t-19} {x+w+3} {t+1}Z" {colst}/><path d="M{x+w/2} {t-9} Q{x+w*.78} {t-6} {x+w+3} {t+1}H{x+w/2}Z" fill="#1b2433" opacity=".08"/>')
-        o.append(f'<circle cx="{x+w/2}" cy="{t-5}" r="3.2" {trim}/>')
-    o.append(f'<rect x="{x-3}" y="{t-1}" width="{w+6}" height="5" rx="2.5" {trim}/>')
-    for bx in range(int(x)+2, int(x + w)-1, 6):
-        o.append(f'<circle cx="{bx+1}" cy="{t+6}" r="1" {trim} opacity=".8"/>')
-    bw = w * .46; bx = x + (w - bw) / 2
-    o.append(f'<rect x="{bx}" y="{t+10}" width="{bw}" height="{h-28}" rx="2" fill="#ffffff" opacity=".22"/>')
-    for row in (t + 14, t + 14 + (h - 33) / 2):
-        rh = (h - 39) / 2
-        for wx in (bx + 2, bx + bw / 2 - 3, bx + bw - 8):
-            o.append(f'<rect x="{wx:.1f}" y="{row:.1f}" width="6" height="{rh:.1f}" rx="1.5" {ld("#56758e","#ffd27a")}/>'
-                     f'<rect x="{wx+.6:.1f}" y="{row+.6:.1f}" width="2" height="{rh*.6:.1f}" rx="1" fill="#ffffff" opacity=".45"/>')
-    o.append(f'<rect x="{x+3}" y="{base-14}" width="8" height="14" rx="3" {ld("#7f8fa8","#3b4458")}/><rect x="{x+1}" y="{base-2}" width="12" height="2" rx="1" {trim}/>')
-    o.append(f'<rect x="{bx+2}" y="{base-12}" width="{bw-4}" height="12" rx="2" {trim} opacity=".8"/>')
-    o.append(f'<rect x="{x+w*.74}" y="{t}" width="{w*.26}" height="{h}" rx="3" fill="#1b2433" opacity=".07"/>')
+        o.append(f'<path d="M{x-3} {t+1} L{x+w/2} {t-16} L{x+w+3} {t+1}Z" {colst}/><path d="M{x-3} {t+1} L{x+w/2} {t-16} L{x+w+3} {t+1}" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>')
+        o.append(f'<path d="M{x+w/2} {t-16} L{x+w+3} {t+1} H{x+w/2}Z" fill="#1b2433" opacity=".08"/><circle cx="{x+w/2}" cy="{t-6}" r="3" {glass}/><circle cx="{x+w/2}" cy="{t-6}" r="3" fill="none" stroke="#fff" stroke-width="1"/>')
+    # cornice with little brackets
+    o.append(f'<rect x="{x-3}" y="{t-1}" width="{w+6}" height="4.5" rx="1.5" {trim}/><rect x="{x-3}" y="{t+3}" width="{w+6}" height="1.2" fill="#1b2433" opacity=".1"/>')
+    for bx in range(int(x)+1, int(x + w)-1, 5):
+        o.append(f'<rect x="{bx}" y="{t+3.5}" width="2" height="2.6" rx=".5" {trim}/>')
+    # bay window column, a touch deeper than the wall
+    bw = w * .5; bx = x + (w - bw) / 2
+    o.append(f'<rect x="{bx}" y="{t+9}" width="{bw}" height="{h-24}" rx="1.5" {deep}/>')
+    o.append(f'<rect x="{bx-1.5}" y="{t+9}" width="{bw+3}" height="2.4" rx="1" {trim}/><rect x="{bx-1.5}" y="{t+9+(h-24)/2-1}" width="{bw+3}" height="2" rx="1" {trim}/>')
+    rh = (h - 24) / 2 - 6
+    for row in (t + 13, t + 13 + (h - 24) / 2):
+        for k, wx in enumerate((bx + 2.2, bx + bw / 2 - 3, bx + bw - 8.2)):
+            o.append(f'<rect x="{wx-.9:.1f}" y="{row-.9:.1f}" width="7.8" height="{rh+1.8:.1f}" rx="1.4" {trim}/>'
+                     f'<rect x="{wx:.1f}" y="{row:.1f}" width="6" height="{rh:.1f}" rx="1" {glass}/>'
+                     f'<path d="M{wx:.1f} {row+rh*.45:.1f} H{wx+6:.1f}" stroke="#fff" stroke-width=".8"/>'
+                     f'<rect x="{wx+.7:.1f}" y="{row+.7:.1f}" width="1.8" height="{rh*.35:.1f}" rx=".6" fill="#ffffff" opacity=".5"/>')
+    # door with a little hood and steps
+    o.append(f'<rect x="{x+3}" y="{base-15}" width="9" height="15" rx="3.5" {ld("#7f8fa8","#3b4458")}/><path d="M{x+1.5} {base-16} H{x+13.5}" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>')
+    o.append(f'<rect x="{x+1}" y="{base-3}" width="13" height="1.6" rx=".6" {trim}/><rect x="{x}" y="{base-1.5}" width="15" height="1.6" rx=".6" {trim}/>')
+    o.append(f'<rect x="{bx+1}" y="{base-11}" width="{bw-2}" height="11" rx="1.5" {trim} opacity=".85"/><g stroke="#1b2433" stroke-opacity=".12" stroke-width=".7">' + "".join(f'<path d="M{gx:.1f} {base-10} V{base-1}"/>' for gx in [bx+3+k*3 for k in range(int((bw-4)/3))]) + '</g>')
+    o.append(f'<rect x="{x+w*.76}" y="{t}" width="{w*.24}" height="{h}" rx="2.5" fill="#1b2433" opacity=".06"/>')
     o.append('</g>')
     return "".join(o)
 
@@ -172,6 +183,9 @@ def scene():
  <filter id="blur2" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="2.5"/></filter>
  <filter id="blur3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
  <filter id="blur6" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf4a3c"/><stop offset="1" stop-color="#a8302a"/></linearGradient>
+ <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf2df"/><stop offset="1" stop-color="#eadbbd"/></linearGradient>
+ <linearGradient id="cabin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2f" stop-opacity=".35"/><stop offset="1" stop-color="#7a4b2f" stop-opacity=".08"/></linearGradient>
  <clipPath id="frame"><rect width="500" height="520" rx="26"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
@@ -208,53 +222,67 @@ def scene():
  <path id="exit" d="{EXIT}" fill="none"/>
 '''
 
-CAR = f'''<g id="car">
- <ellipse cx="0" cy="1" rx="40" ry="6" fill="#1b2433" opacity=".3" filter="url(#blur2)"/>
- <g id="rock" transform-origin="0 0">
+CAR = f"""<g id="car">
+ <ellipse cx="0" cy="1" rx="42" ry="6" fill="#1b2433" opacity=".3" filter="url(#blur2)"/>
+ <g id="rock">
  <g transform="translate(0 -27)">
   <!-- tin cans on strings behind the car -->
   <g stroke="#8b93a3" stroke-width=".8" fill="none"><path d="M-37 18 Q-46 24 -52 24"/><path d="M-37 16 Q-48 19 -58 20"/></g>
   <rect x="-55" y="21" width="5" height="5" rx="1" fill="#d5dae2" stroke="#8b93a3" stroke-width=".5"/>
   <rect x="-61" y="17" width="5" height="5" rx="1" fill="#d5dae2" stroke="#8b93a3" stroke-width=".5"/>
   <!-- wheels -->
-  <circle cx="-22" cy="24" r="4.2" fill="#2e2622"/><circle cx="22" cy="24" r="4.2" fill="#2e2622"/>
-  <circle cx="-22" cy="24" r="1.5" fill="#8b93a3"/><circle cx="22" cy="24" r="1.5" fill="#8b93a3"/>
-  <!-- Esther, long wavy hair and a cream cardigan -->
-  <g transform="translate(-11 0)">
-   <path d="M-8.5 -6 C-10 -1 -11 3 -9 7 C-10.5 10 -8 13 -6 12 L6 12 C8 13 10.5 10 9 7 C11 3 10 -1 8.5 -6 Z" fill="#3b2a24"/>
-   <ellipse cx="0" cy="10" rx="7" ry="6" fill="#f3e6cc"/><path d="M-1.6 5 L0 12 L1.6 5" fill="#fff"/>
-   <circle cx="0" cy="-3" r="7.6" fill="#f2cba9"/>
-   <path d="M-7.8 -3.5 C-7 -11 7 -11 7.8 -3.5 C5 -7 1 -8 -1 -6.5 C-3 -8 -6 -7 -7.8 -3.5 Z" fill="#3b2a24"/>
-   <circle cx="-2.6" cy="-2.4" r=".9" fill="#2e2622"/><circle cx="2.6" cy="-2.4" r=".9" fill="#2e2622"/>
-   <path d="M-1.6 .6 Q0 1.8 1.6 .6" fill="none" stroke="#9c4b4b" stroke-width=".8" stroke-linecap="round"/>
-   <circle cx="-4.6" cy=".2" r="1.3" fill="#f0a3a3" opacity=".6"/><circle cx="4.6" cy=".2" r="1.3" fill="#f0a3a3" opacity=".6"/>
+  <circle cx="-22" cy="24" r="4.4" fill="#2e2622"/><circle cx="22" cy="24" r="4.4" fill="#2e2622"/>
+  <circle cx="-22" cy="24" r="1.7" fill="#b9bec8"/><circle cx="22" cy="24" r="1.7" fill="#b9bec8"/>
+  <!-- inside of the car, a little darker so the riders stand out -->
+  <rect x="-36" y="-26" width="72" height="34" fill="#efe3cc"/>
+  <rect x="-36" y="-26" width="72" height="34" fill="url(#cabin)"/>
+  <!-- chibi Esther: long wavy hair, cream cardigan, bouquet -->
+  <g transform="translate(-11 -3)">
+   <path d="M-11 -6 C-13 1 -14 6 -12 10 C-13.5 13 -11 15 -8 14 L8 14 C11 15 13.5 13 12 10 C14 6 13 1 11 -6 Z" fill="#3b2a24"/>
+   <path d="M-6.5 9 Q0 6.5 6.5 9 L7.5 14 H-7.5Z" fill="#f3e6cc"/><path d="M-1.6 8 L0 13 L1.6 8" fill="#fffaf2"/>
+   <ellipse cx="0" cy="-3" rx="10.4" ry="9.8" fill="#f6d2b4"/>
+   <path d="M-10.6 -3 C-11 -15 11 -15 10.6 -3 C9.5 -7 7 -9 4 -9.5 C2 -7.5 -1 -7 -3 -8.6 C-5.5 -8 -8.5 -6.5 -10.6 -3 Z" fill="#3b2a24"/>
+   <path d="M-10.6 -3 Q-12.5 3 -10.5 7 M10.6 -3 Q12.5 3 10.5 7" stroke="#3b2a24" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="-3.6" cy="-1.2" rx="1.6" ry="2.1" fill="#2e2622"/><ellipse cx="3.6" cy="-1.2" rx="1.6" ry="2.1" fill="#2e2622"/>
+   <circle cx="-3.1" cy="-2" r=".6" fill="#fff"/><circle cx="4.1" cy="-2" r=".6" fill="#fff"/>
+   <path d="M-1.4 2.6 Q0 3.8 1.4 2.6" fill="none" stroke="#9c4b4b" stroke-width=".85" stroke-linecap="round"/>
+   <ellipse cx="-6.6" cy="1.6" rx="1.9" ry="1.1" fill="#f4a3a8" opacity=".7"/><ellipse cx="6.6" cy="1.6" rx="1.9" ry="1.1" fill="#f4a3a8" opacity=".7"/>
+   <circle cx="7.4" cy="-9.6" r="1.6" fill="#f7f0ff"/><circle cx="9" cy="-8.6" r="1.1" fill="#ffd7e4"/>
+   <g transform="translate(-3 9)"><path d="M0 0 L-1 5 M0 0 L1.4 5" stroke="#6f9c74" stroke-width=".8"/>
+    <circle cx="-1.6" cy="-1" r="1.6" fill="#fff"/><circle cx="1.4" cy="-1.4" r="1.6" fill="#f9d4de"/><circle cx="0" cy="-2.8" r="1.5" fill="#fff4f0"/></g>
   </g>
-  <!-- Victor, glasses and a white shirt, waving -->
-  <g transform="translate(11 0)">
-   <path d="M5 8 L10 -2" stroke="#f2cba9" stroke-width="2" stroke-linecap="round"/><circle cx="10.4" cy="-2.8" r="1.6" fill="#f2cba9"/>
-   <ellipse cx="0" cy="10" rx="7" ry="6" fill="#ffffff" stroke="#d7dbe2" stroke-width=".5"/><path d="M-1.5 5 L0 7.5 L1.5 5" fill="none" stroke="#c4cad4" stroke-width=".6"/>
-   <circle cx="0" cy="-3" r="7.6" fill="#ecc19c"/>
-   <path d="M-7.6 -4 C-7.4 -11.5 7.4 -11.5 7.6 -4 C6 -6.4 3 -7.2 0 -6.6 C-3 -7.4 -6 -6.6 -7.6 -4 Z" fill="#231c1a"/>
-   <g fill="none" stroke="#2a2a2e" stroke-width=".8"><circle cx="-2.8" cy="-2.4" r="2.2"/><circle cx="2.8" cy="-2.4" r="2.2"/><path d="M-.6 -2.6 H.6"/></g>
-   <circle cx="-2.8" cy="-2.4" r=".7" fill="#2e2622"/><circle cx="2.8" cy="-2.4" r=".7" fill="#2e2622"/>
-   <path d="M-1.8 1 Q0 2.4 1.8 1" fill="none" stroke="#7a3d3d" stroke-width=".8" stroke-linecap="round"/>
+  <!-- chibi Victor: glasses, white shirt, waving -->
+  <g transform="translate(11 -3)">
+   <path d="M6 10 Q10 4 11.5 -2" stroke="#f1c7a2" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.8" cy="-3.2" r="1.9" fill="#f1c7a2"/>
+   <path d="M-7 9 Q0 6.5 7 9 L8 14 H-8Z" fill="#ffffff" stroke="#d7dbe2" stroke-width=".5"/><path d="M-1.8 7.6 L0 10 L1.8 7.6" fill="none" stroke="#c4cad4" stroke-width=".7"/>
+   <ellipse cx="0" cy="-3" rx="10.4" ry="9.8" fill="#f1c7a2"/>
+   <path d="M-10.4 -4 C-11 -15.5 11 -15.5 10.4 -4 C9 -7.5 6 -8.4 3 -8 C1 -10 -2 -10.4 -4 -8.6 C-6.5 -8.6 -9 -7 -10.4 -4 Z" fill="#231c1a"/>
+   <path d="M-2 -12 Q1 -15 4 -12.5" stroke="#231c1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+   <ellipse cx="-3.8" cy="-1.2" rx="1.4" ry="1.8" fill="#2e2622"/><ellipse cx="3.8" cy="-1.2" rx="1.4" ry="1.8" fill="#2e2622"/>
+   <circle cx="-3.4" cy="-1.9" r=".5" fill="#fff"/><circle cx="4.2" cy="-1.9" r=".5" fill="#fff"/>
+   <g fill="none" stroke="#2a2a2e" stroke-width=".9"><circle cx="-3.8" cy="-1.2" r="3.1"/><circle cx="3.8" cy="-1.2" r="3.1"/><path d="M-.7 -1.4 H.7 M-6.9 -1.6 L-10 -2.4 M6.9 -1.6 L10 -2.4"/></g>
+   <path d="M-1.8 3 Q0 4.6 1.8 3" fill="none" stroke="#7a3d3d" stroke-width=".9" stroke-linecap="round"/>
+   <ellipse cx="-7" cy="2.2" rx="1.8" ry="1" fill="#f4a3a8" opacity=".6"/><ellipse cx="7" cy="2.2" rx="1.8" ry="1" fill="#f4a3a8" opacity=".6"/>
   </g>
   <!-- car body: open sides with posts, red lower panel, cream roof -->
-  <g fill="#7a4b2f">{"".join(f'<rect x="{x}" y="-13" width="2.4" height="20" rx=".8"/>' for x in (-36.5, -24, 22, 34.1))}</g>
-  <rect x="-38" y="6" width="76" height="16" rx="3" fill="#b8372f" stroke="#5e1d19" stroke-width=".7"/>
-  <path d="M-37 9 H37" stroke="#d9a441" stroke-width="1.1"/>
-  <rect x="-34" y="11.5" width="68" height="7.5" rx="1.6" fill="#a33029"/>
-  <path d="M0 13 c-1.6 -1.8 -4.2 -.4 -2.6 1.8 L0 17.2 L2.6 14.8 c1.6 -2.2 -1 -3.6 -2.6 -1.8z" fill="#fff4f0"/>
-  <rect x="-42" y="-20" width="84" height="7.5" rx="3.5" fill="#f4e7cd" stroke="#c9b48c" stroke-width=".6"/>
-  <rect x="-27" y="-25" width="54" height="5.5" rx="2" fill="#e3cfa6" stroke="#c9b48c" stroke-width=".5"/>
-  <g fill="#a9d2e6">{"".join(f'<rect x="{x}" y="-24" width="3.4" height="3.2" rx=".6"/>' for x in range(-24, 25, 6))}</g>
-  <circle cx="0" cy="-27" r="2.2" fill="#e2b84a" stroke="#8c6a1c" stroke-width=".5"/>
-  <rect x="36" y="-2" width="3" height="4" rx="1" fill="#fff4c2" stroke="#c9a640" stroke-width=".4"/>
-  <rect x="-39" y="0" width="2" height="3.4" rx=".8" fill="#e8636a"/>
-  <path d="M-45 22 H45" stroke="#2e2622" stroke-width="1.6" stroke-linecap="round"/>
+  <g fill="#7a4b2f">{"".join(f'<rect x="{x}" y="-26" width="2.6" height="33" rx=".9"/>' for x in (-37, -24.5, 21.9, 34.4))}</g>
+  <g fill="#9a6440">{"".join(f'<rect x="{x}" y="-26" width=".8" height="33"/>' for x in (-36.4, -23.9, 22.5, 35))}</g>
+  <rect x="-38.5" y="6" width="77" height="16" rx="3" fill="url(#body)" stroke="#5e1d19" stroke-width=".7"/>
+  <path d="M-37.5 9 H37.5" stroke="#e0b24e" stroke-width="1.2"/>
+  <rect x="-34" y="11.5" width="68" height="7.5" rx="1.6" fill="#9e2c26"/>
+  <path d="M-30 15.2 H-8 M8 15.2 H30" stroke="#e0b24e" stroke-width=".6" opacity=".8"/>
+  <path d="M0 12.6 c-1.7 -1.9 -4.4 -.4 -2.7 1.9 L0 17.4 L2.7 14.5 c1.7 -2.3 -1 -3.8 -2.7 -1.9z" fill="#fff4f0"/>
+  <rect x="-42.5" y="-33" width="85" height="8" rx="4" fill="url(#roof)" stroke="#c9b48c" stroke-width=".6"/>
+  <rect x="-27" y="-38.5" width="54" height="6" rx="2" fill="#e8d6b0" stroke="#c9b48c" stroke-width=".5"/>
+  <g fill="#a9d2e6">{"".join(f'<rect x="{x}" y="-37.4" width="3.4" height="3.6" rx=".6"/>' for x in range(-24, 25, 6))}</g>
+  <g fill="#fff" opacity=".7">{"".join(f'<rect x="{x+.5}" y="-37" width="1" height="1.6" rx=".3"/>' for x in range(-24, 25, 6))}</g>
+  <circle cx="0" cy="-40.4" r="2.4" fill="#e9c35a" stroke="#8c6a1c" stroke-width=".5"/><circle cx="-.7" cy="-41.1" r=".7" fill="#fff6d0"/>
+  <rect x="36.6" y="-4" width="3.2" height="4.4" rx="1.1" fill="#fff4c2" stroke="#c9a640" stroke-width=".4"/>
+  <rect x="-39.8" y="-2" width="2.2" height="3.6" rx=".8" fill="#e8636a"/>
+  <path d="M-46 22 H46" stroke="#2e2622" stroke-width="1.7" stroke-linecap="round"/>
  </g>
  </g>
-</g>'''
+</g>"""
 
 sc = scene()
 open(f"{HERE}/preview.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="1000" height="1040">{subst(sc)}<g transform="translate(250 446) scale(1.35)">{CAR}</g></g></svg>')
