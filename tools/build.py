@@ -209,27 +209,55 @@ def scene():
 '''
 
 CAR = f'''<g id="car">
- <g id="rock">
- <ellipse cx="3" cy="4" rx="25" ry="11" fill="#1b2433" opacity=".28" filter="url(#blur2)"/>
- <g id="cans" stroke="#8b93a3" stroke-width=".8"><path d="M-22 -3 L-34 -6"/><path d="M-22 3 L-34 6"/><path d="M-22 0 L-37 0"/>
-  <rect x="-37" y="-8" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-37" y="4" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-41" y="-2" width="4" height="4" rx="1" fill="#d5dae2"/></g>
- <!-- an original little cable car seen from above: open wooden end decks, a red body, a cream roof with a raised center strip -->
- <rect x="-22" y="-8" width="44" height="16" rx="3" fill="#8a5a3a"/>
- <rect x="-17" y="-9" width="34" height="18" rx="3.5" fill="#b8372f" stroke="#5e1d19" stroke-width=".7"/>
- <rect x="-15" y="-7" width="30" height="14" rx="2.5" fill="#f4e7cd"/>
- <rect x="-13" y="-2.3" width="26" height="4.6" rx="1.6" fill="#e3cfa6"/>
- <g fill="#a9d2e6">{"".join(f'<rect x="{x}" y="-1.4" width="2.6" height="2.8" rx=".6"/>' for x in range(-11, 12, 4))}</g>
- <path d="M-15 -7 H15 M-15 7 H15" stroke="#d9a441" stroke-width=".9"/>
- <g stroke="#6b4429" stroke-width=".6">{"".join(f'<path d="M{x} -7.5 V7.5"/>' for x in (-20.5, -19, 19, 20.5))}</g>
- <circle cx="18.6" cy="0" r="1.7" fill="#e2b84a" stroke="#8c6a1c" stroke-width=".5"/>
- <path d="M-3 -9.6 l3 1.8 l3 -1.8 v3.6 l-3 -1.8 l-3 1.8z" fill="#fff" stroke="#c9b8a0" stroke-width=".3"/>
- <rect x="21" y="-6.5" width="1.6" height="3" rx=".7" fill="#fff4c2"/><rect x="21" y="3.5" width="1.6" height="3" rx=".7" fill="#fff4c2"/>
- <rect x="-22.6" y="-6.5" width="1.4" height="3" rx=".6" fill="#e8636a"/><rect x="-22.6" y="3.5" width="1.4" height="3" rx=".6" fill="#e8636a"/>
+ <ellipse cx="0" cy="1" rx="40" ry="6" fill="#1b2433" opacity=".3" filter="url(#blur2)"/>
+ <g id="rock" transform-origin="0 0">
+ <g transform="translate(0 -27)">
+  <!-- tin cans on strings behind the car -->
+  <g stroke="#8b93a3" stroke-width=".8" fill="none"><path d="M-37 18 Q-46 24 -52 24"/><path d="M-37 16 Q-48 19 -58 20"/></g>
+  <rect x="-55" y="21" width="5" height="5" rx="1" fill="#d5dae2" stroke="#8b93a3" stroke-width=".5"/>
+  <rect x="-61" y="17" width="5" height="5" rx="1" fill="#d5dae2" stroke="#8b93a3" stroke-width=".5"/>
+  <!-- wheels -->
+  <circle cx="-22" cy="24" r="4.2" fill="#2e2622"/><circle cx="22" cy="24" r="4.2" fill="#2e2622"/>
+  <circle cx="-22" cy="24" r="1.5" fill="#8b93a3"/><circle cx="22" cy="24" r="1.5" fill="#8b93a3"/>
+  <!-- Esther, long wavy hair and a cream cardigan -->
+  <g transform="translate(-11 0)">
+   <path d="M-8.5 -6 C-10 -1 -11 3 -9 7 C-10.5 10 -8 13 -6 12 L6 12 C8 13 10.5 10 9 7 C11 3 10 -1 8.5 -6 Z" fill="#3b2a24"/>
+   <ellipse cx="0" cy="10" rx="7" ry="6" fill="#f3e6cc"/><path d="M-1.6 5 L0 12 L1.6 5" fill="#fff"/>
+   <circle cx="0" cy="-3" r="7.6" fill="#f2cba9"/>
+   <path d="M-7.8 -3.5 C-7 -11 7 -11 7.8 -3.5 C5 -7 1 -8 -1 -6.5 C-3 -8 -6 -7 -7.8 -3.5 Z" fill="#3b2a24"/>
+   <circle cx="-2.6" cy="-2.4" r=".9" fill="#2e2622"/><circle cx="2.6" cy="-2.4" r=".9" fill="#2e2622"/>
+   <path d="M-1.6 .6 Q0 1.8 1.6 .6" fill="none" stroke="#9c4b4b" stroke-width=".8" stroke-linecap="round"/>
+   <circle cx="-4.6" cy=".2" r="1.3" fill="#f0a3a3" opacity=".6"/><circle cx="4.6" cy=".2" r="1.3" fill="#f0a3a3" opacity=".6"/>
+  </g>
+  <!-- Victor, glasses and a white shirt, waving -->
+  <g transform="translate(11 0)">
+   <path d="M5 8 L10 -2" stroke="#f2cba9" stroke-width="2" stroke-linecap="round"/><circle cx="10.4" cy="-2.8" r="1.6" fill="#f2cba9"/>
+   <ellipse cx="0" cy="10" rx="7" ry="6" fill="#ffffff" stroke="#d7dbe2" stroke-width=".5"/><path d="M-1.5 5 L0 7.5 L1.5 5" fill="none" stroke="#c4cad4" stroke-width=".6"/>
+   <circle cx="0" cy="-3" r="7.6" fill="#ecc19c"/>
+   <path d="M-7.6 -4 C-7.4 -11.5 7.4 -11.5 7.6 -4 C6 -6.4 3 -7.2 0 -6.6 C-3 -7.4 -6 -6.6 -7.6 -4 Z" fill="#231c1a"/>
+   <g fill="none" stroke="#2a2a2e" stroke-width=".8"><circle cx="-2.8" cy="-2.4" r="2.2"/><circle cx="2.8" cy="-2.4" r="2.2"/><path d="M-.6 -2.6 H.6"/></g>
+   <circle cx="-2.8" cy="-2.4" r=".7" fill="#2e2622"/><circle cx="2.8" cy="-2.4" r=".7" fill="#2e2622"/>
+   <path d="M-1.8 1 Q0 2.4 1.8 1" fill="none" stroke="#7a3d3d" stroke-width=".8" stroke-linecap="round"/>
+  </g>
+  <!-- car body: open sides with posts, red lower panel, cream roof -->
+  <g fill="#7a4b2f">{"".join(f'<rect x="{x}" y="-13" width="2.4" height="20" rx=".8"/>' for x in (-36.5, -24, 22, 34.1))}</g>
+  <rect x="-38" y="6" width="76" height="16" rx="3" fill="#b8372f" stroke="#5e1d19" stroke-width=".7"/>
+  <path d="M-37 9 H37" stroke="#d9a441" stroke-width="1.1"/>
+  <rect x="-34" y="11.5" width="68" height="7.5" rx="1.6" fill="#a33029"/>
+  <path d="M0 13 c-1.6 -1.8 -4.2 -.4 -2.6 1.8 L0 17.2 L2.6 14.8 c1.6 -2.2 -1 -3.6 -2.6 -1.8z" fill="#fff4f0"/>
+  <rect x="-42" y="-20" width="84" height="7.5" rx="3.5" fill="#f4e7cd" stroke="#c9b48c" stroke-width=".6"/>
+  <rect x="-27" y="-25" width="54" height="5.5" rx="2" fill="#e3cfa6" stroke="#c9b48c" stroke-width=".5"/>
+  <g fill="#a9d2e6">{"".join(f'<rect x="{x}" y="-24" width="3.4" height="3.2" rx=".6"/>' for x in range(-24, 25, 6))}</g>
+  <circle cx="0" cy="-27" r="2.2" fill="#e2b84a" stroke="#8c6a1c" stroke-width=".5"/>
+  <rect x="36" y="-2" width="3" height="4" rx="1" fill="#fff4c2" stroke="#c9a640" stroke-width=".4"/>
+  <rect x="-39" y="0" width="2" height="3.4" rx=".8" fill="#e8636a"/>
+  <path d="M-45 22 H45" stroke="#2e2622" stroke-width="1.6" stroke-linecap="round"/>
+ </g>
  </g>
 </g>'''
 
 sc = scene()
-open(f"{HERE}/preview.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="1000" height="1040">{subst(sc)}<g transform="translate(250 446) rotate(60)">{CAR}</g></g></svg>')
+open(f"{HERE}/preview.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="1000" height="1040">{subst(sc)}<g transform="translate(250 446) scale(1.35)">{CAR}</g></g></svg>')
 open(f"{HERE}/preview-dark.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="1000" height="1040">{subst(sc, True)}</g></svg>')
 tpl = open(f"{HERE}/template.html").read()
 import time
