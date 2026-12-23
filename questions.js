@@ -5,6 +5,7 @@
    Tier 1 = tourist pick (obvious), 2 = local, 3 = insider, 4 = deep cut (rarest).
    show: the answer as guests see it in the reveal. fact: one line under it.
    alias: every spelling you will accept. Lowercase, no punctuation needed.
+   Start an alias with = to accept it only as the whole answer ("=holiday" will not match "holiday dinner").
    A guess that contains an alias also counts ("filoli gardens in woodside" hits Filoli).
    A guess that is 1 letter off an alias (2 for long ones) gets a "Did you mean...?" prompt, never an automatic pass.
    group: answers with the same group fold into one short list in the reveal.
@@ -35,11 +36,25 @@ globalThis.DEEP_CUTS_ROUNDS = [
       {t:3, show:"Taiwan", fact:"Taipei and Tainan in Jan 2025.",
         alias:["taiwan","taipei","tainan","kaohsiung","taichung","jiufen","hualien","taroko","sun moon lake","ximending","台湾","台灣","台北","臺北","台南","臺南","高雄","台中","九份","대만","타이베이"]},
       {t:3, show:"University of Florida", fact:"Victor's alma mater. Go Gators.",
-        alias:["university of florida","uf","u of f","florida","gainesville","gators","florida gators","the swamp","佛罗里达","佛羅里達"]},
+        alias:["university of florida","uf","u of f","florida","gators","florida gators","the swamp","佛罗里达","佛羅里達"]},
       {t:3, show:"Costanoa", fact:"Their glamping getaway.",
         alias:["costanoa","costanoa glamping","glamping at costanoa","costanoa lodge","costanoa resort","costanoa camp","costanoa pescadero","costanoa tent","costanoa tents","costa noa"]},
       {t:3, show:"Ming Kee", fact:"Their go-to for family holiday dinners.",
         alias:["ming kee","mingkee","ming kee restaurant","ming kee sf","ming kee san francisco","ming kei","ming key","ming ki"]},
+      {t:2, group:"Their cities", show:"Seattle", fact:"One of their cities.",
+        alias:["seattle","seattle wa","seattle washington","seatle","pike place","pike place market","space needle","西雅图","西雅圖","시애틀"]},
+      {t:2, group:"Their cities", show:"Las Vegas", fact:"One of their cities.",
+        alias:["las vegas","vegas","las vegas nv","las vegas nevada","lv","sin city","vegas strip","las vegas strip","the strip","拉斯维加斯","拉斯維加斯","赌城","라스베이거스","라스베가스"]},
+      {t:2, group:"Their cities", show:"Boston", fact:"One of their cities.",
+        alias:["boston","boston ma","boston mass","boston massachusetts","massachusetts","beantown","波士顿","波士頓","보스턴"]},
+      {t:2, group:"Their cities", show:"Orlando", fact:"One of their cities.",
+        alias:["orlando","orlando fl","orlando fla","orlando florida","orlando fl usa","orlando florida usa","奥兰多","奧蘭多","올랜도"]},
+      {t:2, group:"Their cities", show:"Tampa", fact:"One of their cities.",
+        alias:["tampa","tampa fl","tampa fla","tampa florida","tampa fl usa","tampa florida usa","tampa bay","tampa bay fl","tampa bay florida","坦帕","탬파"]},
+      {t:2, group:"Their cities", show:"Gainesville", fact:"One of their cities.",
+        alias:["gainesville","gainesville fl","gainesville fla","gainesville florida","gainesville fl usa","gainesville florida usa","gnv","盖恩斯维尔","蓋恩斯維爾","게인즈빌"]},
+      {t:4, group:"Their cities", show:"Holiday or New Port Richey, FL", fact:"A true deep cut.",
+        alias:["=holiday","new port richey","new port richey fl","new port richey florida","newport richey","new port richie","newport richie","new port ritchie","new port richy","port richey","port richey fl","port richey florida","npr","npr fl","holiday or new port richey","holiday new port richey","holiday fl","holiday fla","holiday florida","holiday fl usa","holiday florida usa","holiday pasco county"]},
       {t:4, show:"Filoli", fact:"Where Victor proposed.",
         alias:["filoli","filoli gardens","filoli garden","filoli estate","filoli historic house","filoli house","filolli","filolie","philoli","fillolli","fililo","woodside","woodside ca","proposal spot","where he proposed","菲洛利"]},
       {t:4, group:"Their SF food faves", show:"Ernest", fact:"New American and seafood.",

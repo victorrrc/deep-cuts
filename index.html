@@ -220,7 +220,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
 </main>
 <footer>Nothing you type is saved or sent anywhere.</footer>
 
-<script src="questions.js?v=1798069962"></script>
+<script src="questions.js?v=1798070065"></script>
 <script>
 {
 const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js */
@@ -254,6 +254,7 @@ function matchText(r, raw){
   let part = null;
   for(const tr of byDepth) for(const a of tr.alias){ const n = norm(a);
     if(g===n) return {hit:tr};
+    if(a[0]==="=") continue; /* "=holiday": counts only as the whole answer, so "holiday dinner" does not hit it */
     if(!part && (CJK.test(n) ? g.replace(/ /g,"").includes(n.replace(/ /g,"")) : n.length>3 && (" "+g+" ").includes(" "+n+" "))) part = tr; }
   /* a small typo (1 to 3 letters off) becomes a suggestion, and the guest decides.
      Short answers allow fewer changes, so "tea" never turns into "sf": up to 5 letters 1, up to 8 letters 2, longer 3 */
