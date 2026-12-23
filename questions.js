@@ -1,4 +1,4 @@
-/* ===== Cao Deep Can You Go? question bank =====
+/* ===== Cao Far Can You Go? question bank =====
    This is the only file you need to edit to change questions and answers.
    Keep 3 rounds for the scoring scale (max 12 points); more rounds also work.
    type "text": guests type an answer. Each tier lists the answers it accepts.

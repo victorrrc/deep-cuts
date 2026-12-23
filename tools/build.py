@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Cao Deep Can You Go? page: scene SVG is generated here so it can be previewed as a PNG."""
+"""Builds the Cao Far Can You Go? page: scene SVG is generated here so it can be previewed as a PNG."""
 import math, random, re, sys
 random.seed(7)
 HERE = sys.argv[1] if len(sys.argv) > 1 else "."

@@ -1,4 +1,4 @@
-# Cao Deep Can You Go?
+# Cao Far Can You Go?
 
 A 3-round guest game for Victor and Esther's wedding, about how deep a cut you know. Guests answer questions about the couple, and a getaway car drives down a crooked San Francisco street. Easy answers stop partway down the hill. A deep cut drives all the way down and off into the city.
 

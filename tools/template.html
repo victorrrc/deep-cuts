@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cao Deep Can You Go?</title>
-<meta name="claude:search" content="A three-round guessing game for wedding guests about the couple, called Cao Deep Can You Go. Guests type answers or guess a number, and a little getaway car drives down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Soft, cool pastel illustration. Similar to a daily trivia or rarity guessing game.">
+<title>Cao Far Can You Go?</title>
+<meta name="claude:search" content="A three-round guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number, and a little getaway car drives down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Soft, cool pastel illustration. Similar to a daily trivia or rarity guessing game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
 </head>
 <body>
 <header>
-  <h1>Cao Deep Can You Go?</h1>
+  <h1>Cao Far Can You Go?</h1>
   <p>How well do you really know Victor and Esther? Three rounds. Easy answers roll partway down the hill. A true deep cut drives all the way down and off into the city.</p>
 </header>
 <main>
@@ -227,7 +227,7 @@ function renderDone(){
   const rk = [...RANKS].reverse().find(x => sc >= x[0]);
   cancelAnimationFrame(anim); carAt = 0; place(0); drive(sc >= DRIVE_OFF_AT ? XL : RL*(0.03 + 0.95*sc/max));
   const lines = S.picks.map((p,k)=>`Round ${k+1}: ${TIER[p.t]}`).join("\n");
-  const share = `Cao Deep Can You Go? Victor and Esther\n${rk[1]}, ${sc} of ${max} points\n${lines}`;
+  const share = `Cao Far Can You Go? Victor and Esther\n${rk[1]}, ${sc} of ${max} points\n${lines}`;
   card.innerHTML = `<p class="step">Your rank</p><p class="rank">${esc(rk[1])}</p>
     <p class="score">${sc} of ${max} points</p><p>${esc(rk[2])}</p>
     <ol class="tracks">${RANKS.map((x,i)=>`<li class="${x===rk?"you":""}"><div class="tier">${x[0]}${RANKS[i+1]?"\u2013"+(RANKS[i+1][0]-1):""} points</div><div><b>${esc(x[1])}</b></div></li>`).join("")}</ol>
