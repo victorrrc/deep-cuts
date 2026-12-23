@@ -107,12 +107,20 @@ const lev = (a,b) => { const d = Array.from({length:a.length+1},(_,i)=>[i]); for
 function matchText(r, raw){
   const g = norm(raw); if(!g) return {};
   const byDepth = [...r.tiers].sort((x,y)=>y.t-x.t);
+  let part = null;
   for(const tr of byDepth) for(const a of tr.alias){ const n = norm(a);
-    if(g===n || (CJK.test(n) ? g.replace(/ /g,"").includes(n.replace(/ /g,"")) : n.length>3 && (" "+g+" ").includes(" "+n+" "))) return {hit:tr}; }
-  /* only a very close spelling becomes a suggestion, and the guest decides */
+    if(g===n) return {hit:tr};
+    if(!part && (CJK.test(n) ? g.replace(/ /g,"").includes(n.replace(/ /g,"")) : n.length>3 && (" "+g+" ").includes(" "+n+" "))) part = tr; }
+  /* a small typo (1 to 3 letters off) becomes a suggestion, and the guest decides.
+     Short answers allow fewer changes, so "tea" never turns into "sf": up to 5 letters 1, up to 8 letters 2, longer 3 */
+  let best = null, bestD = 99;
   for(const tr of byDepth) for(const a of tr.alias){ const n = norm(a);
-    if(!CJK.test(n) && n.length>=5 && Math.abs(n.length-g.length)<=2 && lev(g,n) <= (n.length>=10?2:1)) return {near:tr}; }
-  return {};
+    if(CJK.test(n) || n.length<4 || Math.abs(n.length-g.length)>3) continue;
+    const d = lev(g,n), max = n.length<=5 ? 1 : n.length<=8 ? 2 : 3;
+    if(d<=max && d<bestD){ best = tr; bestD = d; } }
+  /* a word match ("martini") counts, unless a deeper answer is only a typo away ("esspresso martini") */
+  if(part) return best && best.t>part.t ? {near:best} : {hit:part};
+  return best ? {near:best} : {};
 }
 
 /* scene */
