@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Deep Cuts page: scene SVG is generated here so it can be previewed as a PNG."""
+"""Builds the How Cao Can You Go? page: scene SVG is generated here so it can be previewed as a PNG."""
 import math, random, re, sys
 random.seed(7)
 HERE = sys.argv[1] if len(sys.argv) > 1 else "."
@@ -10,15 +10,16 @@ EXIT = ROAD + " L268 462 Q270 484 292 484 L620 484"
 
 # light / dark pairs for the scene
 C = {
- "sky1": ("#f6d0b4", "#1b2a3c"), "sky2": ("#b9d4e6", "#0a121d"),
- "sun": ("#fff4dc", "#e8eef4"),
- "far1": ("#b9c7c2", "#26384a"), "far2": ("#97aa9b", "#2d4040"),
- "water1": ("#8db1c6", "#183049"), "water2": ("#6a93ab", "#10243a"),
- "fog": ("#ffffff", "#9db2c4"),
- "hill1": ("#dcc8aa", "#3b3532"), "hill2": ("#c2a886", "#28221f"),
- "hedge": ("#567f43", "#2c4429"), "hedge2": ("#6f9a55", "#3a5634"),
- "curb": ("#e4dbd1", "#5a5450"), "brick": ("#a5493a", "#6f3328"), "brickline": ("#7f3428", "#4a201a"),
- "asphalt": ("#4b4c52", "#23252b"), "walk": ("#d8cfc4", "#4b4643"),
+ "sky1": ("#f9dfcf", "#1d2c45"), "sky2": ("#9ec6e3", "#070f1d"), "sky3": ("#d9e8f3", "#112038"),
+ "sun": ("#fff6e8", "#eef3fa"),
+ "far1": ("#bccfd6", "#223650"), "far2": ("#9db8bf", "#26404c"),
+ "water1": ("#8fb8d3", "#16304d"), "water2": ("#5f8fb0", "#0c2139"),
+ "fog": ("#ffffff", "#a9bfd3"),
+ "hill1": ("#e6dccd", "#36394a"), "hill2": ("#cbbfae", "#23242f"),
+ "hedge": ("#6f9c74", "#2e4a3d"), "hedge2": ("#93bb93", "#3f6150"), "hedge3": ("#b8d6b1", "#557a63"),
+ "curb": ("#f1ece6", "#5b5a66"), "brick": ("#c46a5c", "#7a3f3a"), "brick2": ("#a9564a", "#5e302d"),
+ "asphalt": ("#5c6573", "#262b36"), "walk": ("#e4ddd4", "#454856"),
+ "cloud": ("#ffffff", "#2a3d5c"),
 }
 def var(k): return f"var(--s-{k})"
 
@@ -67,52 +68,50 @@ def mix(a, b, k):
 def ld(a, b): return f'style="fill:light-dark({a},{b})"'
 
 def house(x, base, w, h, col, roof):
-    colst = ld(col, mix(col, "#17202c", .62))
+    colst = ld(col, mix(col, "#141c2e", .6))
+    trim = ld("#ffffff", "#9aa6bb")
     t = base - h
-    o = [f'<g>']
-    o.append(f'<rect x="{x}" y="{t}" width="{w}" height="{h}" {colst}/>')
+    o = ['<g>']
+    o.append(f'<ellipse cx="{x+w/2+4}" cy="{base+2}" rx="{w*.55}" ry="5" fill="#1b2433" opacity=".12" filter="url(#blur3)"/>')
+    o.append(f'<rect x="{x}" y="{t}" width="{w}" height="{h}" rx="3" {colst}/>')
+    o.append(f'<rect x="{x}" y="{t}" width="{w}" height="{h}" rx="3" fill="url(#facade)"/>')
     if roof == "gable":
-        o.append(f'<path d="M{x-3} {t} L{x+w/2} {t-16} L{x+w+3} {t}Z" {colst}/><path d="M{x+w/2} {t-16} L{x+w+3} {t}H{x+w/2}Z" fill="#000" opacity=".16"/>')
-        o.append(f'<circle cx="{x+w/2}" cy="{t-7}" r="3" fill="#fff" opacity=".7"/>')
-    # cornice with brackets
-    o.append(f'<rect x="{x-3}" y="{t-1}" width="{w+6}" height="5" {ld("#ffffff","#8e98a4")}/><rect x="{x-3}" y="{t+3}" width="{w+6}" height="1.5" fill="#000" opacity=".2"/>')
-    for bx in range(int(x), int(x + w), 7):
-        o.append(f'<rect x="{bx+1}" y="{t+4}" width="2" height="3" fill="#fff" opacity=".7"/>')
-    # bay window column
+        o.append(f'<path d="M{x-3} {t+1} Q{x+w/2} {t-19} {x+w+3} {t+1}Z" {colst}/><path d="M{x+w/2} {t-9} Q{x+w*.78} {t-6} {x+w+3} {t+1}H{x+w/2}Z" fill="#1b2433" opacity=".08"/>')
+        o.append(f'<circle cx="{x+w/2}" cy="{t-5}" r="3.2" {trim}/>')
+    o.append(f'<rect x="{x-3}" y="{t-1}" width="{w+6}" height="5" rx="2.5" {trim}/>')
+    for bx in range(int(x)+2, int(x + w)-1, 6):
+        o.append(f'<circle cx="{bx+1}" cy="{t+6}" r="1" {trim} opacity=".8"/>')
     bw = w * .46; bx = x + (w - bw) / 2
-    o.append(f'<path d="M{bx} {t+10} H{bx+bw} V{base-17} H{bx}Z" fill="#fff" opacity=".22"/>')
+    o.append(f'<rect x="{bx}" y="{t+10}" width="{bw}" height="{h-28}" rx="2" fill="#ffffff" opacity=".22"/>')
     for row in (t + 14, t + 14 + (h - 33) / 2):
         rh = (h - 39) / 2
-        for k, wx in enumerate((bx + 2, bx + bw / 2 - 3, bx + bw - 8)):
-            o.append(f'<rect x="{wx:.1f}" y="{row:.1f}" width="6" height="{rh:.1f}" {ld("#3b5164","#f0c96e")}/>'
-                     f'<rect x="{wx:.1f}" y="{row:.1f}" width="2" height="{rh:.1f}" fill="#fff" opacity=".35"/>')
-    # door and steps
-    o.append(f'<rect x="{x+3}" y="{base-14}" width="8" height="14" fill="#5a3a2e"/><rect x="{x+1}" y="{base-2}" width="12" height="2" fill="#fff" opacity=".6"/>')
-    # garage
-    o.append(f'<rect x="{bx+2}" y="{base-12}" width="{bw-4}" height="12" fill="#fff" opacity=".55"/>')
-    # shadow plane on the right, light edge on the left
-    o.append(f'<rect x="{x+w*.72}" y="{t}" width="{w*.28}" height="{h}" fill="#000" opacity=".13"/>')
-    o.append(f'<rect x="{x}" y="{t}" width="1.5" height="{h}" fill="#fff" opacity=".4"/>')
-    o.append(f'<rect x="{x}" y="{base}" width="{w}" height="3" fill="#000" opacity=".15"/>')
+        for wx in (bx + 2, bx + bw / 2 - 3, bx + bw - 8):
+            o.append(f'<rect x="{wx:.1f}" y="{row:.1f}" width="6" height="{rh:.1f}" rx="1.5" {ld("#56758e","#ffd27a")}/>'
+                     f'<rect x="{wx+.6:.1f}" y="{row+.6:.1f}" width="2" height="{rh*.6:.1f}" rx="1" fill="#ffffff" opacity=".45"/>')
+    o.append(f'<rect x="{x+3}" y="{base-14}" width="8" height="14" rx="3" {ld("#7f8fa8","#3b4458")}/><rect x="{x+1}" y="{base-2}" width="12" height="2" rx="1" {trim}/>')
+    o.append(f'<rect x="{bx+2}" y="{base-12}" width="{bw-4}" height="12" rx="2" {trim} opacity=".8"/>')
+    o.append(f'<rect x="{x+w*.74}" y="{t}" width="{w*.26}" height="{h}" rx="3" fill="#1b2433" opacity=".07"/>')
     o.append('</g>')
     return "".join(o)
 
 def houses():
-    cols = ["#e9c4a2", "#c9d6c4", "#e4b7b0", "#b9cddb", "#efdcae", "#d5c8e3", "#f0c9a0", "#bcd3c9"]
+    cols = ["#d6e8ef", "#e7dcf0", "#f4dcdc", "#d8eadc", "#dde5f5", "#f3e6d3", "#cde0ec", "#e8efdc"]
     o = []; i = 0
     for base in (300, 378, 452):
         for x, w in ((2, 54), (60, 56), (378, 56), (438, 60)):
             h = 60 if base < 452 else 54
             if base == 452 and x == 60: x, w = 62, 50
             o.append(house(x, base, w, h, cols[i % len(cols)], "gable" if i % 3 == 0 else "flat")); i += 1
-    # street trees between the rows, light from the left
-    for (tx, ty) in ((128, 318), (124, 396), (366, 322), (370, 398), (30, 232+2), (470, 236)):
-        o.append(f'<path d="M{tx} {ty} V{ty-10}" stroke="#5b4636" stroke-width="2.5"/>'
-                 f'<circle cx="{tx}" cy="{ty-16}" r="10" fill="{var("hedge")}"/><circle cx="{tx-3}" cy="{ty-19}" r="6" fill="{var("hedge2")}"/>')
+    for (tx, ty) in ((128, 318), (124, 396), (366, 322), (370, 398), (30, 236), (470, 238)):
+        o.append(tree(tx, ty))
     return "".join(o)
 
+def tree(tx, ty):
+    return (f'<ellipse cx="{tx+5}" cy="{ty+1}" rx="11" ry="3" fill="#1b2433" opacity=".12" filter="url(#blur3)"/>'
+            f'<path d="M{tx} {ty} V{ty-10}" stroke="#7a6556" stroke-width="2.5" stroke-linecap="round"/>'
+            f'<circle cx="{tx}" cy="{ty-17}" r="11" fill="{var("hedge")}"/><circle cx="{tx-3}" cy="{ty-20}" r="7.5" fill="{var("hedge2")}"/><circle cx="{tx-5}" cy="{ty-23}" r="3.5" fill="{var("hedge3")}"/>')
+
 def path_points(d, n):
-    """rough point sampler for the road (lines and quadratics only)"""
     toks = re.findall(r"[MLQ]|-?\d+\.?\d*", d)
     pts = []; i = 0; cur = None; segs = []
     while i < len(toks):
@@ -135,71 +134,93 @@ def path_points(d, n):
 def garden():
     pts = path_points(ROAD, 10)
     o = []
-    for k, (x, y) in enumerate(pts[::2]):
+    for (x, y) in pts[::2]:
         for side in (-1, 1):
-            ox = x + random.uniform(-6, 6); oy = y + side * random.uniform(15, 19)
-            o.append(f'<circle cx="{ox:.1f}" cy="{oy:.1f}" r="{random.uniform(4,6.5):.1f}" fill="{var("hedge2")}"/>')
-    flowers = ["#e8577a", "#f3a6bd", "#ffffff", "#e9425a", "#f6c64f"]
-    for (x, y) in pts[::1]:
+            ox = x + random.uniform(-6, 6); oy = y + side * random.uniform(15, 19); r = random.uniform(5, 7.5)
+            o.append(f'<circle cx="{ox:.1f}" cy="{oy:.1f}" r="{r:.1f}" fill="{var("hedge2")}"/>'
+                     f'<circle cx="{ox-1.5:.1f}" cy="{oy-2:.1f}" r="{r*.45:.1f}" fill="{var("hedge3")}" opacity=".8"/>')
+    flowers = ["#f4a7bb", "#f9d4de", "#ffffff", "#f6c1a6", "#c9b8f0", "#fbe3a0"]
+    for (x, y) in pts:
         for side in (-1, 1):
-            if random.random() < .55:
-                o.append(f'<circle cx="{x+random.uniform(-5,5):.1f}" cy="{y+side*random.uniform(13,20):.1f}" r="{random.uniform(1.4,2.4):.1f}" fill="{random.choice(flowers)}"/>')
+            if random.random() < .5:
+                o.append(f'<circle cx="{x+random.uniform(-5,5):.1f}" cy="{y+side*random.uniform(13,20):.1f}" r="{random.uniform(1.5,2.4):.1f}" fill="{random.choice(flowers)}" opacity=".95"/>')
     return "".join(o)
 
 def lamps():
     o = []
     for x in (36, 136, 368, 470):
-        o.append(f'<path d="M{x} 456 V428" stroke="#3a3a3f" stroke-width="2"/><path d="M{x-4} 428 H{x+4} L{x+2} 421 H{x-2}Z" fill="#3a3a3f"/><circle cx="{x}" cy="426" r="2.2" fill="#ffe9a8"/>')
+        o.append(f'<circle cx="{x}" cy="426" r="9" fill="#ffe9b0" opacity=".35" filter="url(#blur3)"/>'
+                 f'<path d="M{x} 456 V428" stroke="#5b6476" stroke-width="2" stroke-linecap="round"/><path d="M{x-4} 428 H{x+4} L{x+2} 421 H{x-2}Z" fill="#5b6476"/><circle cx="{x}" cy="426" r="2.2" fill="#fff1c4"/>')
+    return "".join(o)
+
+def clouds():
+    o = []
+    for cx, cy, s in ((150, 44, 1), (330, 30, .8), (450, 70, .7), (40, 30, .6)):
+        o.append(f'<g opacity=".8" filter="url(#blur2)"><ellipse cx="{cx}" cy="{cy}" rx="{34*s}" ry="{9*s}" fill="{var("cloud")}"/><ellipse cx="{cx-12*s}" cy="{cy-6*s}" rx="{16*s}" ry="{9*s}" fill="{var("cloud")}"/><ellipse cx="{cx+10*s}" cy="{cy-8*s}" rx="{14*s}" ry="{10*s}" fill="{var("cloud")}"/></g>')
     return "".join(o)
 
 def scene():
     return f'''
 <defs>
- <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{var("sky2")}"/><stop offset="1" stop-color="{var("sky1")}"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{var("sky2")}"/><stop offset=".55" stop-color="{var("sky3")}"/><stop offset="1" stop-color="{var("sky1")}"/></linearGradient>
  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{var("water1")}"/><stop offset="1" stop-color="{var("water2")}"/></linearGradient>
  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{var("hill1")}"/><stop offset="1" stop-color="{var("hill2")}"/></linearGradient>
- <clipPath id="frame"><rect width="500" height="520" rx="22"/></clipPath>
+ <linearGradient id="facade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="brickg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{var("brick")}"/><stop offset="1" stop-color="{var("brick2")}"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="{var("sun")}" stop-opacity=".9"/><stop offset=".35" stop-color="{var("sun")}" stop-opacity=".45"/><stop offset="1" stop-color="{var("sun")}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{var("fog")}" stop-opacity="0"/><stop offset="1" stop-color="{var("fog")}" stop-opacity=".45"/></linearGradient>
+ <filter id="blur2" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="2.5"/></filter>
+ <filter id="blur3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="blur6" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+ <clipPath id="frame"><rect width="500" height="520" rx="26"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
  <rect width="500" height="520" fill="url(#sky)"/>
- <circle cx="62" cy="96" r="30" fill="{var("sun")}" opacity=".9"/>
- <path d="M0 134 C50 108 110 104 170 124 C230 98 300 92 360 112 C410 98 460 104 500 116 V180 H0Z" fill="{var("far1")}"/>
+ <circle cx="70" cy="104" r="90" fill="url(#glow)"/>
+ <circle cx="70" cy="104" r="24" fill="{var("sun")}"/>
+ {clouds()}
+ <path d="M0 134 C50 108 110 104 170 124 C230 98 300 92 360 112 C[REDACTED-PAN] V180 H0Z" fill="{var("far1")}"/>
  <path d="M250 150 C310 126 380 122 430 136 C460 128 485 130 500 134 V180 H250Z" fill="{var("far2")}"/>
  <path d="M0 160 C60 146 120 144 190 156 V180 H0Z" fill="{var("far2")}" opacity=".8"/>
+ <rect y="120" width="500" height="60" fill="url(#haze)"/>
  <rect y="166" width="500" height="80" fill="url(#water)"/>
- <g stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"><path d="M30 186 H70"/><path d="M200 196 H250"/><path d="M400 184 H430"/><path d="M300 206 H340"/><path d="M90 212 H120"/></g>
+ <g opacity=".22" filter="url(#blur2)"><rect x="113" y="172" width="27" height="40" fill="#c0362c"/><rect x="353" y="172" width="27" height="40" fill="#c0362c"/></g>
+ <g stroke="#fff" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"><path d="M30 186 H70"/><path d="M200 196 H250"/><path d="M400 184 H430"/><path d="M300 206 H340"/><path d="M90 212 H120"/><path d="M440 214 H470"/></g>
  {bridge()}
- <g fill="{var("fog")}" opacity=".55"><ellipse cx="60" cy="176" rx="90" ry="9"/><ellipse cx="250" cy="182" rx="120" ry="8"/><ellipse cx="450" cy="176" rx="90" ry="10"/><ellipse cx="170" cy="190" rx="70" ry="6"/></g>
+ <g fill="{var("fog")}" opacity=".7" filter="url(#blur6)"><ellipse cx="60" cy="176" rx="110" ry="10"/><ellipse cx="260" cy="182" rx="140" ry="9"/><ellipse cx="460" cy="176" rx="100" ry="11"/><ellipse cx="170" cy="194" rx="90" ry="7"/></g>
  <path d="M0 236 C110 212 390 210 500 230 V520 H0Z" fill="url(#hill)"/>
- <path d="M0 236 C110 212 390 210 500 230" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+ <path d="M0 236 C110 212 390 210 500 230" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
  {houses()}
+ <path d="{ROAD}" fill="none" stroke="#1b2433" stroke-opacity=".12" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 4)" filter="url(#blur3)"/>
  <path d="{ROAD}" fill="none" stroke="{var("hedge")}" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
  {garden()}
  <path d="{ROAD}" fill="none" stroke="{var("curb")}" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
- <path id="road" d="{ROAD}" fill="none" stroke="{var("brick")}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="{ROAD}" fill="none" stroke="{var("brickline")}" stroke-width="22" stroke-dasharray="1 5" opacity=".55"/>
+ <path id="road" d="{ROAD}" fill="none" stroke="url(#brickg)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="{ROAD}" fill="none" stroke="{var("brick2")}" stroke-width="22" stroke-dasharray="1 5" opacity=".45"/>
+ <path d="{ROAD}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-3 -4)"/>
  <rect y="452" width="500" height="7" fill="{var("walk")}"/>
  <rect y="459" width="500" height="44" fill="{var("asphalt")}"/>
+ <rect y="459" width="500" height="4" fill="#000" opacity=".08"/>
  <rect y="503" width="500" height="17" fill="{var("walk")}"/>
- <path d="M0 481 H500" stroke="#f2c94c" stroke-width="2" stroke-dasharray="14 10"/>
- <g fill="#fff" opacity=".8">{"".join(f'<rect x="{x}" y="462" width="5" height="16"/>' for x in range(236, 300, 10))}</g>
+ <path d="M0 481 H500" stroke="#f4d27a" stroke-width="2" stroke-dasharray="14 10" stroke-linecap="round"/>
+ <g fill="#fff" opacity=".75">{"".join(f'<rect x="{x}" y="462" width="5" height="16" rx="1"/>' for x in range(236, 300, 10))}</g>
  {lamps()}
  <path id="exit" d="{EXIT}" fill="none"/>
 '''
 
 CAR = '''<g id="car">
- <ellipse cx="2" cy="3" rx="18" ry="9" fill="#000" opacity=".25"/>
- <g id="cans" stroke="#6b6b70" stroke-width=".8"><path d="M-17 -3 L-30 -6"/><path d="M-17 3 L-30 6"/><path d="M-17 0 L-33 0"/>
-  <rect x="-33" y="-8" width="4" height="4" rx="1" fill="#c8ccd2"/><rect x="-33" y="4" width="4" height="4" rx="1" fill="#c8ccd2"/><rect x="-37" y="-2" width="4" height="4" rx="1" fill="#c8ccd2"/></g>
- <rect x="-17" y="-8.5" width="34" height="17" rx="7" fill="#f7f2ea" stroke="#2c2622" stroke-width=".8"/>
- <rect x="-15" y="-8.5" width="30" height="3" rx="1.5" fill="#fff"/>
- <rect x="-17" y="4.5" width="34" height="4" rx="2" fill="#000" opacity=".1"/>
- <path d="M5 -6.5 Q9 0 5 6.5" fill="none" stroke="#9cc3d6" stroke-width="2.2"/>
- <rect x="-9" y="-6" width="12" height="12" rx="3" fill="#5a3a2e" opacity=".35"/>
- <circle cx="-2" cy="-3.2" r="2.8" fill="#2b211d"/><circle cx="-2" cy="3.2" r="2.8" fill="#2b211d"/>
- <path d="M-4.5 4.5 Q-9 7 -12 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+ <ellipse cx="3" cy="4" rx="19" ry="10" fill="#1b2433" opacity=".28" filter="url(#blur2)"/>
+ <g id="cans" stroke="#8b93a3" stroke-width=".8"><path d="M-17 -3 L-30 -6"/><path d="M-17 3 L-30 6"/><path d="M-17 0 L-33 0"/>
+  <rect x="-33" y="-8" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-33" y="4" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-37" y="-2" width="4" height="4" rx="1" fill="#d5dae2"/></g>
+ <rect x="-17" y="-8.5" width="34" height="17" rx="7.5" fill="#fbf8f3" stroke="#3a3f4b" stroke-width=".7"/>
+ <rect x="-15" y="-8" width="30" height="4" rx="2" fill="#fff"/>
+ <rect x="-17" y="4" width="34" height="4.5" rx="2.2" fill="#1b2433" opacity=".08"/>
+ <path d="M5 -6.5 Q9 0 5 6.5" fill="none" stroke="#a9d2e6" stroke-width="2.4" stroke-linecap="round"/>
+ <rect x="-9" y="-6" width="12" height="12" rx="3.5" fill="#c9a98f" opacity=".45"/>
+ <circle cx="-2" cy="-3.2" r="2.9" fill="#2e2622"/><circle cx="-2" cy="3.2" r="2.9" fill="#2e2622"/>
+ <path d="M-4.5 4.5 Q-9 7 -12 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
  <rect x="14" y="-7" width="2.5" height="3" rx="1" fill="#fff4c2"/><rect x="14" y="4" width="2.5" height="3" rx="1" fill="#fff4c2"/>
- <rect x="-17" y="-6" width="1.5" height="3" fill="#e24a3b"/><rect x="-17" y="3" width="1.5" height="3" fill="#e24a3b"/>
+ <rect x="-17" y="-6" width="1.5" height="3" rx=".7" fill="#e8636a"/><rect x="-17" y="3" width="1.5" height="3" rx=".7" fill="#e8636a"/>
 </g>'''
 
 sc = scene()
