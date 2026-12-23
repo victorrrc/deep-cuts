@@ -1,6 +1,6 @@
 /* ===== Cao Far Can You Go? question bank =====
    This is the only file you need to edit to change questions and answers.
-   Keep 3 rounds for the scoring scale (max 12 points); more rounds also work.
+   4 rounds now (max 16 points). The ranks scale with the number of rounds.
    type "text": guests type an answer. Each tier lists the answers it accepts.
    Tier 1 = tourist pick (obvious), 2 = local, 3 = insider, 4 = deep cut (rarest).
    show: the answer as guests see it in the reveal. fact: one line under it.
@@ -36,6 +36,10 @@ globalThis.DEEP_CUTS_ROUNDS = [
         alias:["taiwan","taipei","tainan","kaohsiung","taichung","jiufen","hualien","taroko","sun moon lake","ximending","台湾","台灣","台北","臺北","台南","臺南","高雄","台中","九份","대만","타이베이"]},
       {t:3, show:"University of Florida", fact:"Victor's alma mater. Go Gators.",
         alias:["university of florida","uf","u of f","florida","gainesville","gators","florida gators","the swamp","佛罗里达","佛羅里達"]},
+      {t:3, show:"Costanoa", fact:"Their glamping getaway.",
+        alias:["costanoa","costanoa glamping","glamping at costanoa","costanoa lodge","costanoa resort","costanoa camp","costanoa pescadero","costanoa tent","costanoa tents","costa noa"]},
+      {t:3, show:"Ming Kee", fact:"Their go-to for family holiday dinners.",
+        alias:["ming kee","mingkee","ming kee restaurant","ming kee sf","ming kee san francisco","ming kei","ming key","ming ki"]},
       {t:4, show:"Filoli", fact:"Where Victor proposed.",
         alias:["filoli","filoli gardens","filoli garden","filoli estate","filoli historic house","filoli house","filolli","filolie","philoli","fillolli","fililo","woodside","woodside ca","proposal spot","where he proposed","菲洛利"]},
       {t:4, group:"Their SF food faves", show:"Ernest", fact:"New American and seafood.",
@@ -152,23 +156,37 @@ globalThis.DEEP_CUTS_ROUNDS = [
         alias:["san tung", "santung", "san tung wings", "dry fried chicken wings"]}
     ]},
   { type:"text",
-    q:"Name a drink you could catch them making at home.",
+    q:"What would you catch Esther and Victor drinking at home?",
     hint:"One answer. The more specific, the deeper.",
     tiers:[
       {t:1, show:"Coffee", fact:"A safe bet.",
         alias:["coffee","coffe","cofee","joe","cup of coffee","cup of joe","java","caffeine","drip coffee","black coffee","iced coffee","hot coffee","morning coffee","ca phe","cafe","咖啡","커피"]},
       {t:2, show:"Cocktails", fact:"Getting warmer.",
-        alias:["cocktail","cocktails","mixed drink","mixed drinks","drinks","alcohol","booze","vodka","kahlua","kalua","coffee liqueur","martini","martinis","vodka kahlua","kahlua and vodka","white russian","black russian","鸡尾酒","雞尾酒","马提尼","馬丁尼","칵테일"]},
+        alias:["cocktail","cocktails","mixed drink","mixed drinks","drinks","alcohol","booze","vodka","kahlua","kalua","coffee liqueur","martini","martinis","vodka kahlua","kahlua and vodka","white russian","black russian","mai tai","mai tais","鸡尾酒","雞尾酒","马提尼","馬丁尼","칵테일"]},
       {t:2, show:"Espresso", fact:"Close. Theirs is made in an AeroPress.",
         alias:["espresso","expresso","espresso shot","espresso shots","shot of espresso","double shot","latte","lattes","americano","cappuccino","cortado","浓缩咖啡","濃縮咖啡","拿铁","拿鐵","에스프레소","라떼"]},
       {t:2, show:"Pour-over coffee", fact:"Victor even 3D printed a pour-over filter holder.",
         alias:["pour over","pourover","pour over coffee","pour overs","v60","hario","chemex","filter coffee","手冲","手沖"]},
+      {t:2, show:"Beer or a seltzer", fact:"White Claw counts too.",
+        alias:["beer","beers","a beer","cold beer","ipa","ipas","lager","lagers","pilsner","craft beer","bud light","michelob ultra","coors","coors light","modelo","corona","sapporo","asahi","kirin","tsingtao","seltzer","seltzers","hard seltzer","hard seltzers","spiked seltzer","white claw","white claws","whiteclaw","truly","truly seltzer","high noon","high noons","vizzy","啤酒","맥주"]},
+      {t:3, show:"Vietnamese iced coffee", fact:"Cà phê sữa đá.",
+        alias:["vietnamese iced coffee","vietnamese coffee","viet coffee","viet iced coffee","vietnamese ice coffee","iced vietnamese coffee","ca phe sua da","cà phê sữa đá","ca phe sua","cafe sua da","caphe sua da","ca phe da","cafe da","coffee sua da","sua da","phin","phin coffee","phin filter","condensed milk coffee","越南咖啡","越南冰咖啡","베트남 커피"]},
+      {t:3, show:"Diet Pepsi", fact:"Always in the fridge.",
+        alias:["diet pepsi","diet pepsis","pepsi","pepsis","pepsi zero","pepsi zero sugar","pepsi max","百事","百事可乐","펩시"]},
+      {t:3, show:"HeyTea", fact:"A HeyTea run counts.",
+        alias:["heytea","hey tea","hey tea boba","heytea boba","heytea milk tea","hey tea milk tea","heytea cheese tea","heytea fruit tea","喜茶","헤이티"]},
+      {t:2, show:"Boba or milk tea", fact:"Close. Which shop, though?",
+        alias:["boba","bobas","boba tea","bubble tea","milk tea","milk teas","pearl milk tea","tapioca","tapioca tea","boba milk tea","奶茶","珍珠奶茶","버블티"]},
       {t:3, show:"AeroPress coffee", fact:"Victor is serious about his AeroPress.",
         alias:["aeropress","aero press","aeropress coffee","aeropress espresso","areopress","airpress","air press","aeropres","aerospress","aero","hoffmann","hoffman","hoffmann method","james hoffmann","prismo","爱乐压","愛樂壓"]},
       {t:3, show:"Coffee cocktail", fact:"So close. Which one, though?",
         alias:["coffee cocktail","coffee cocktails","boozy coffee","spiked coffee","irish coffee","coffee and vodka"]},
       {t:4, show:"Espresso martini", fact:"Their Friday ritual, made with the AeroPress.",
-        alias:["espresso martini","espresso martinis","expresso martini","expresso martinis","espressotini","espresso tini","espresso marty","espresso martinee","coffee martini","espresso vodka","vodka espresso","espresso and vodka","vodka and espresso","espresso with vodka","aeropress espresso martini","aeropress martini","friday martini","friday espresso martini","espresso martini friday","em","浓缩马提尼","濃縮馬丁尼","咖啡马提尼","咖啡馬丁尼","意式浓缩马提尼","에스프레소 마티니"]}
+        alias:["espresso martini","espresso martinis","expresso martini","expresso martinis","espressotini","espresso tini","espresso marty","espresso martinee","coffee martini","espresso vodka","vodka espresso","espresso and vodka","vodka and espresso","espresso with vodka","aeropress espresso martini","aeropress martini","friday martini","friday espresso martini","espresso martini friday","em","decaf espresso martini","decaf espresso martinis","decaf expresso martini","decaf martini","decaf espresso tini","decaf em","浓缩马提尼","濃縮馬丁尼","咖啡马提尼","咖啡馬丁尼","意式浓缩马提尼","에스프레소 마티니"]},
+      {t:4, show:"Coke Zero or Coca-Cola", fact:"Victor says this one is a deep cut.",
+        alias:["coke","cokes","coke zero","coke zeros","coke zero sugar","coca cola","coca colas","cocacola","coca cola zero","coca cola zero sugar","zero sugar coke","coke no sugar","classic coke","coke classic","mexican coke","可口可乐","可口可樂","코카콜라","코크 제로"]},
+      {t:4, show:"Li Po’s mai tai slushy", fact:"Not a home drink, but we will take it.",
+        alias:["li po mai tai","li po mai tai slushy","lipo mai tai","mai tai slushy","mai tai slushie","mai tai slushies","mai tai slush","frozen mai tai","li po slushy","li po slushie","li po","lipo","li po lounge","li po cocktail lounge"]}
     ]},
   { type:"text",
     q:"Name one of Victor\u2019s or Esther\u2019s hobbies.",
@@ -190,6 +208,18 @@ globalThis.DEEP_CUTS_ROUNDS = [
         alias:["disney","disney movies","disney movie","disney films","pixar","animated movies","disney plus","disneyland","迪士尼"]},
       {t:2, show:"Marvel movies", fact:"Esther is a Marvel fan.",
         alias:["marvel","marvel movies","marvel movie","marvel films","mcu","avengers","superhero movies","superheroes","漫威"]},
+      {t:2, group:"Sports they play", show:"Golf", fact:"One of their hobbies.",
+        alias:["golf","golfing","playing golf","golf course","driving range","hitting balls","高尔夫","高爾夫","골프"]},
+      {t:2, group:"Sports they play", show:"Tennis", fact:"One of their hobbies.",
+        alias:["tennis","playing tennis","tennis court","网球","網球","테니스"]},
+      {t:2, group:"Sports they play", show:"Pickleball", fact:"One of their hobbies.",
+        alias:["pickleball","pickle ball","pickleballing","playing pickleball","pickle","匹克球","피클볼"]},
+      {t:3, show:"Mahjong", fact:"A good game of mahjong.",
+        alias:["mahjong","mah jong","mahjongg","mah jongg","majong","mahjong night","playing mahjong","麻将","麻將","마작"]},
+      {t:3, show:"Cooking", fact:"They cook at home together.",
+        alias:["cooking","cook","cooking at home","home cooking","cooking dinner","cooking together","making dinner","做饭","煮饭","做飯","煮飯","요리"]},
+      {t:3, show:"Learning Vietnamese", fact:"Getting ready for the trip back.",
+        alias:["learning vietnamese","vietnamese","vietnamese lessons","studying vietnamese","speaking vietnamese","tieng viet","tiếng việt","hoc tieng viet","học tiếng việt","越南语","越南語","베트남어"]},
       {t:3, show:"Doing nails", fact:"Esther loves doing nails.",
         alias:["nails","doing nails","doing her nails","nail art","manicure","manicures","mani","painting nails","nail painting","gel nails","press on nails","press ons","nail polish","美甲","네일"]},
       {t:4, show:"Watching AI dramas", fact:"Esther watches AI dramas. True deep cut.",
@@ -202,6 +232,8 @@ globalThis.DEEP_CUTS_ROUNDS = [
         alias:["pokemon","pokemon cards","pokemon card","pokemon tcg","tcg","trading cards","trading card","card collecting","collecting cards","collecting pokemon cards","cards","宝可梦","寶可夢","포켓몬"]},
       {t:3, show:"3D printing", fact:"Victor prints things on his own 3D printer at home.",
         alias:["3d printing","3d print","3d printer","3d prints","3 d printing","printing","printing things","bambu","bambu lab","3d","3d printing stuff","3d打印","3d列印"]},
+      {t:4, show:"3D printing on the Bambu P2S", fact:"Victor’s own printer at home. True deep cut.",
+        alias:["bambu p2s","p2s","bambu lab p2s","bambulab p2s","bambu labs p2s","p2s printer","p2s 3d printer","bambu p2s printer","p2s combo","p2s ams","bambu p2s combo","bambu p2s ams","3d printing p2s","p2s 3d printing","3d printing on p2s","3d printing with p2s","3d printing with bambu p2s","3d printing on bambu p2s","printing on p2s","bambu p 2 s","p 2 s"]},
       {t:4, show:"Electronics", fact:"Victor builds little ESP32 gadgets. Deep cut.",
         alias:["electronics","esp32","esp 32","arduino","soldering","building gadgets","gadgets","smart home","nfc","raspberry pi","maker","making things","tinkering","building electronics","diy electronics","电子"]}
     ]},
