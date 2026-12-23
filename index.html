@@ -46,6 +46,7 @@ ol.tracks li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;pad
 ol.tracks span{color:var(--soft);font-size:14px;display:block}
 ol.tracks li.you{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:8px;padding-inline:8px}
 .tier{font-size:14px;color:var(--soft)}
+.more{margin:-6px 0 18px;font-size:15px}.more summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;align-items:center}.more p{margin:4px 0 0;line-height:1.7}
 .dots{display:flex;gap:6px;margin:10px 0 0}
 .dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--acc)}
@@ -134,7 +135,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
   </div>
   <section class="card" id="card" aria-live="polite"></section>
 </main>
-<footer>Draft questions, still to be checked by the couple. Nothing you type is saved or sent anywhere.</footer>
+<footer>Nothing you type is saved or sent anywhere.</footer>
 
 <script src="questions.js"></script>
 <script>
@@ -156,7 +157,7 @@ const $ = id => document.getElementById(id);
 const card = $("card");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* keeps letters in any script, so Chinese, Korean and Vietnamese answers work too */
-const norm = s => s.toLowerCase().replace(/đ/g,"d").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N} ]/gu," ").replace(/\b(the|a|an)\b/g," ").replace(/\s+/g," ").trim();
+const norm = s => s.toLowerCase().replace(/['’`]/g,"").replace(/đ/g,"d").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N} ]/gu," ").replace(/\b(the|a|an)\b/g," ").replace(/\s+/g," ").trim();
 const CJK = /[\u1100-\u11ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 const lev = (a,b) => { const d = Array.from({length:a.length+1},(_,i)=>[i]); for(let j=1;j<=b.length;j++) d[0][j]=j;
   for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
@@ -251,9 +252,12 @@ function render(){
   drive(lenFor(p.t));
   let body;
   if(r.type==="text"){
-    const list = [...r.tiers].sort((x,y)=>x.t-y.t).map(tr =>
-      `<li class="${p.show===tr.show?"you":""}"><div class="tier">${TIER[tr.t]}</div><div><b>${esc(tr.show)}</b><span>${esc(tr.fact)}</span></div></li>`).join("");
-    body = `<p>You said <b>${esc(p.guess)}</b>${p.t?".":", which did not get the car moving. Here is every answer on the map."}</p><ol class="tracks">${list}</ol>`;
+    /* grouped answers (like the food spots) fold into one list, unless the guest named one */
+    const row = tr => `<li class="${p.show===tr.show?"you":""}"><div class="tier">${TIER[tr.t]}</div><div><b>${esc(tr.show)}</b><span>${esc(tr.fact)}</span></div></li>`;
+    const main = r.tiers.filter(tr => !tr.group || tr.show===p.show).sort((x,y)=>x.t-y.t);
+    const groups = {}; r.tiers.filter(tr => tr.group).forEach(tr => (groups[tr.group] = groups[tr.group] || []).push(tr));
+    const more = Object.entries(groups).map(([g,list]) => `<details class="more"><summary>${esc(g)}: ${list.length} spots also count</summary><p>${list.map(tr => `${esc(tr.show)} <span class="tier">(${TIER[tr.t]})</span>`).join(", ")}</p></details>`).join("");
+    body = `<p>You said <b>${esc(p.guess)}</b>${p.t?".":", which did not get the car moving. Here is every answer on the map."}</p><ol class="tracks">${main.map(row).join("")}</ol>${more}`;
   } else {
     const off = Math.abs(Number(p.guess) - r.answer);
     body = `<p>You guessed <b>${esc(p.guess)}</b>. The answer is <b>${r.answer} ${esc(r.unit)}</b>, so you were ${off<0.005?"spot on":"only "+(Math.round(off*100)/100)+" off"}.</p><p>${esc(r.fact)}</p>`;
