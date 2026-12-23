@@ -138,7 +138,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
 </main>
 <footer>Nothing you type is saved or sent anywhere.</footer>
 
-<script src="questions.js?v=1798060734"></script>
+<script src="questions.js?v=1798060816"></script>
 <script>
 {
 const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js */
@@ -296,7 +296,9 @@ function answer(raw){
   if(r.type==="text"){ const m = matchText(r, v);
     if(m.near){ S.pending = {guess:v.slice(0,60), tr:m.near.show}; S.phase = "confirm"; save(); render(); return; }
     if(m.hit){ t = m.hit.t; show = m.hit.show; } }
-  else { const off = Math.abs(Number(v) - r.answer); const b = r.bands.find(b => off <= b.within); t = b ? b.t : 0; }
+  else { const x = Number(v), off = Math.abs(x - r.answer);
+    /* a band is either a range (min to max) or a distance from the answer (within) */
+    const b = r.bands.find(b => b.min!=null ? x >= b.min-1e-9 && x <= b.max+1e-9 : off <= b.within); t = b ? b.t : 0; }
   S.picks[S.i] = {guess:v.slice(0,60), t, show};
   S.phase = "reveal"; save(); render();
 }

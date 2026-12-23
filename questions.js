@@ -175,9 +175,9 @@ window.DEEP_CUTS_ROUNDS = [
     hint:"Enter your guess to 1 decimal place, like 6.7 years.",
     answer:9.02, unit:"years", step:"0.1",
     fact:"9.02 years, which is 9 years and 6 days.",
-    /* Victor's scale: within 0.3 years is a deep cut (8.8 to 9.3), 8.5 and up is insider (to 9.5),
-       8 and up is local (to 10), anything further is a tourist pick */
-    bands:[{t:4,within:0.3001},{t:3,within:0.5201},{t:2,within:1.0201},{t:1,within:Infinity}]}
+    /* Victor's scale: within 0.3 years is a deep cut (8.72 to 9.32), 8.5 to 9.5 is insider,
+       8 up to 1 year over (10.02) is local, anything else is a tourist pick */
+    bands:[{t:4,min:8.72,max:9.32},{t:3,min:8.5,max:9.5},{t:2,min:8,max:10.02},{t:1,within:Infinity}]}
 ];
 
 /* Spare rounds you can swap in. Each fact below is something Victor has said; check the wording first.

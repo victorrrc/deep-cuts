@@ -237,7 +237,9 @@ function answer(raw){
   if(r.type==="text"){ const m = matchText(r, v);
     if(m.near){ S.pending = {guess:v.slice(0,60), tr:m.near.show}; S.phase = "confirm"; save(); render(); return; }
     if(m.hit){ t = m.hit.t; show = m.hit.show; } }
-  else { const off = Math.abs(Number(v) - r.answer); const b = r.bands.find(b => off <= b.within); t = b ? b.t : 0; }
+  else { const x = Number(v), off = Math.abs(x - r.answer);
+    /* a band is either a range (min to max) or a distance from the answer (within) */
+    const b = r.bands.find(b => b.min!=null ? x >= b.min-1e-9 && x <= b.max+1e-9 : off <= b.within); t = b ? b.t : 0; }
   S.picks[S.i] = {guess:v.slice(0,60), t, show};
   S.phase = "reveal"; save(); render();
 }
