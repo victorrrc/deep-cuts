@@ -41,6 +41,8 @@ globalThis.DEEP_CUTS_ROUNDS = [
         alias:["costanoa","costanoa glamping","glamping at costanoa","costanoa lodge","costanoa resort","costanoa camp","costanoa pescadero","costanoa tent","costanoa tents","costa noa"]},
       {t:3, show:"Ming Kee", fact:"Their go-to for family holiday dinners.",
         alias:["ming kee","mingkee","ming kee restaurant","ming kee sf","ming kee san francisco","ming kei","ming key","ming ki"]},
+      {t:2, show:"Honolulu or Hawaii", fact:"They stayed there for a month during covid.",
+        alias:["honolulu","honolulu hawaii","honolulu hi","hawaii","hawai i","hawaiian islands","oahu","o ahu","waikiki","waikiki beach","hawaii usa","hi usa","maui","kauai","big island","honululu","honolulo","hawai","hawii","夏威夷","檀香山","火奴鲁鲁","하와이","호놀룰루"]},
       {t:2, group:"Their cities", show:"Seattle", fact:"One of their cities.",
         alias:["seattle","seattle wa","seattle washington","seatle","pike place","pike place market","space needle","西雅图","西雅圖","시애틀"]},
       {t:2, group:"Their cities", show:"Las Vegas", fact:"One of their cities.",
