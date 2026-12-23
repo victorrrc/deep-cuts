@@ -10,12 +10,12 @@ EXIT = ROAD + " L268 462 Q270 484 292 484 L620 484"
 
 # light / dark pairs for the scene
 C = {
- "sky1": ("#f9dfcf", "#1d2c45"), "sky2": ("#9ec6e3", "#070f1d"), "sky3": ("#d9e8f3", "#112038"),
- "sun": ("#fff6e8", "#eef3fa"),
- "far1": ("#bccfd6", "#223650"), "far2": ("#9db8bf", "#26404c"),
- "water1": ("#8fb8d3", "#16304d"), "water2": ("#5f8fb0", "#0c2139"),
+ "sky1": ("#fff3d9", "#1d2c45"), "sky2": ("#5aa9e6", "#070f1d"), "sky3": ("#b9def6", "#112038"),
+ "sun": ("#fff8d6", "#eef3fa"),
+ "far1": ("#b5d0c4", "#223650"), "far2": ("#8fb8a4", "#26404c"),
+ "water1": ("#7cc3e6", "#16304d"), "water2": ("#3f8fbf", "#0c2139"),
  "fog": ("#ffffff", "#a9bfd3"),
- "hill1": ("#e6dccd", "#36394a"), "hill2": ("#cbbfae", "#23242f"),
+ "hill1": ("#efe4cf", "#36394a"), "hill2": ("#d8c8ad", "#23242f"),
  "hedge": ("#6f9c74", "#2e4a3d"), "hedge2": ("#93bb93", "#3f6150"), "hedge3": ("#b8d6b1", "#557a63"),
  "curb": ("#f1ece6", "#5b5a66"), "brick": ("#c46a5c", "#7a3f3a"), "brick2": ("#a9564a", "#5e302d"),
  "asphalt": ("#5c6573", "#262b36"), "walk": ("#e4ddd4", "#454856"),
@@ -166,7 +166,7 @@ def lamps():
 
 def clouds():
     o = []
-    for cx, cy, s in ((150, 44, 1), (330, 30, .8), (450, 70, .7), (40, 30, .6)):
+    for cx, cy, s in ((190, 40, .9), (420, 58, .7)):
         o.append(f'<g opacity=".8" filter="url(#blur2)"><ellipse cx="{cx}" cy="{cy}" rx="{34*s}" ry="{9*s}" fill="{var("cloud")}"/><ellipse cx="{cx-12*s}" cy="{cy-6*s}" rx="{16*s}" ry="{9*s}" fill="{var("cloud")}"/><ellipse cx="{cx+10*s}" cy="{cy-8*s}" rx="{14*s}" ry="{10*s}" fill="{var("cloud")}"/></g>')
     return "".join(o)
 
@@ -186,24 +186,27 @@ def scene():
  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf4a3c"/><stop offset="1" stop-color="#a8302a"/></linearGradient>
  <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf2df"/><stop offset="1" stop-color="#eadbbd"/></linearGradient>
  <linearGradient id="cabin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2f" stop-opacity=".35"/><stop offset="1" stop-color="#7a4b2f" stop-opacity=".08"/></linearGradient>
+ <linearGradient id="sunwash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2" stop-opacity=".35"/><stop offset=".6" stop-color="#fff1c2" stop-opacity="0"/></linearGradient>
  <clipPath id="frame"><rect width="500" height="520" rx="26"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
  <rect width="500" height="520" fill="url(#sky)"/>
- <circle cx="70" cy="104" r="90" fill="url(#glow)"/>
- <circle cx="70" cy="104" r="24" fill="{var("sun")}"/>
+ <circle cx="70" cy="84" r="120" fill="url(#glow)"/>
+ <g opacity=".35" stroke="{var("sun")}" stroke-width="6" stroke-linecap="round">{"".join(f'<path d="M{70+38*math.cos(a):.1f} {84+38*math.sin(a):.1f} L{70+58*math.cos(a):.1f} {84+58*math.sin(a):.1f}"/>' for a in [k*math.pi/6 for k in range(12)])}</g>
+ <circle cx="70" cy="84" r="27" fill="{var("sun")}"/><circle cx="70" cy="84" r="20" fill="#ffffff" opacity=".55"/>
  {clouds()}
  <path d="M0 134 C50 108 110 104 170 124 C230 98 300 92 360 112 C410,100 455,108 500,118 V180 H0Z" fill="{var("far1")}"/>
  <path d="M250 150 C310 126 380 122 430 136 C460 128 485 130 500 134 V180 H250Z" fill="{var("far2")}"/>
  <path d="M0 160 C60 146 120 144 190 156 V180 H0Z" fill="{var("far2")}" opacity=".8"/>
- <rect y="120" width="500" height="60" fill="url(#haze)"/>
+ <rect y="120" width="500" height="60" fill="url(#haze)" opacity=".7"/>
  <rect y="166" width="500" height="80" fill="url(#water)"/>
  <g opacity=".22" filter="url(#blur2)"><rect x="113" y="172" width="27" height="40" fill="#c0362c"/><rect x="353" y="172" width="27" height="40" fill="#c0362c"/></g>
  <g stroke="#fff" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"><path d="M30 186 H70"/><path d="M200 196 H250"/><path d="M400 184 H430"/><path d="M300 206 H340"/><path d="M90 212 H120"/><path d="M440 214 H470"/></g>
  {bridge()}
- <g fill="{var("fog")}" opacity=".7" filter="url(#blur6)"><ellipse cx="60" cy="176" rx="110" ry="10"/><ellipse cx="260" cy="182" rx="140" ry="9"/><ellipse cx="460" cy="176" rx="100" ry="11"/><ellipse cx="170" cy="194" rx="90" ry="7"/></g>
+ <g fill="{var("fog")}" opacity=".55" filter="url(#blur6)"><ellipse cx="60" cy="176" rx="110" ry="10"/><ellipse cx="260" cy="182" rx="140" ry="9"/><ellipse cx="460" cy="176" rx="100" ry="11"/><ellipse cx="170" cy="194" rx="90" ry="7"/></g>
  <path d="M0 236 C110 212 390 210 500 230 V520 H0Z" fill="url(#hill)"/>
  <path d="M0 236 C110 212 390 210 500 230" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+ <rect y="210" width="500" height="310" fill="url(#sunwash)"/>
  {houses()}
  <path d="{ROAD}" fill="none" stroke="#1b2433" stroke-opacity=".12" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 4)" filter="url(#blur3)"/>
  <path d="{ROAD}" fill="none" stroke="{var("hedge")}" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
@@ -236,32 +239,43 @@ CAR = f"""<g id="car">
   <!-- inside of the car, a little darker so the riders stand out -->
   <rect x="-36" y="-26" width="72" height="34" fill="#efe3cc"/>
   <rect x="-36" y="-26" width="72" height="34" fill="url(#cabin)"/>
-  <!-- chibi Esther: long wavy hair, cream cardigan, bouquet -->
+  <!-- chibi Esther in her wedding dress and veil, bouquet in hand -->
   <g transform="translate(-11 -3)">
-   <path d="M-11 -6 C-13 1 -14 6 -12 10 C-13.5 13 -11 15 -8 14 L8 14 C11 15 13.5 13 12 10 C14 6 13 1 11 -6 Z" fill="#3b2a24"/>
-   <path d="M-6.5 9 Q0 6.5 6.5 9 L7.5 14 H-7.5Z" fill="#f3e6cc"/><path d="M-1.6 8 L0 13 L1.6 8" fill="#fffaf2"/>
+   <path d="M-3 -13 C-14 -10 -17 2 -15 14 L15 14 C17 2 14 -10 3 -13 Z" fill="#ffffff" opacity=".72"/>
+   <path d="M-11 -6 C-13.5 2 -14.5 8 -12.5 13 C-12.5 15.5 -10 16 -8 15 L8 15 C10 16 12.5 15.5 12.5 13 C14.5 8 13.5 2 11 -6 Z" fill="#2f2320"/>
+   <path d="M-6.8 8.6 Q0 6.8 6.8 8.6 L8 14 H-8Z" fill="#fffdf8" stroke="#e7e0d4" stroke-width=".5"/>
+   <path d="M-5.6 9.4 Q-2.8 7.6 0 9.6 Q2.8 7.6 5.6 9.4" fill="none" stroke="#e4dccd" stroke-width=".7"/>
    <ellipse cx="0" cy="-3" rx="10.4" ry="9.8" fill="#f6d2b4"/>
-   <path d="M-10.6 -3 C-11 -15 11 -15 10.6 -3 C9.5 -7 7 -9 4 -9.5 C2 -7.5 -1 -7 -3 -8.6 C-5.5 -8 -8.5 -6.5 -10.6 -3 Z" fill="#3b2a24"/>
+   <path d="M-10.6 -2 C-11.5 -15.5 11.5 -15.5 10.6 -2 C10 -7 7 -9.6 3 -10 C-1.5 -9.2 -6.5 -7.4 -10.6 -2 Z" fill="#2f2320"/>
+   <path d="M3 -10 C1 -7.5 -3 -6 -7.5 -5.2" fill="none" stroke="#4a3832" stroke-width=".7" stroke-linecap="round"/>
    <path d="M-10.6 -3 Q-12.5 3 -10.5 7 M10.6 -3 Q12.5 3 10.5 7" stroke="#3b2a24" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <g><circle cx="-5" cy="-11.4" r="1.5" fill="#fff"/><circle cx="-2" cy="-12.6" r="1.5" fill="#fff"/><circle cx="1.2" cy="-12.8" r="1.5" fill="#fff"/><circle cx="4.2" cy="-11.8" r="1.5" fill="#fff"/>
+    <circle cx="-2" cy="-12.6" r=".55" fill="#f2c94c"/><circle cx="4.2" cy="-11.8" r=".55" fill="#f2c94c"/></g>
    <ellipse cx="-3.6" cy="-1.2" rx="1.6" ry="2.1" fill="#2e2622"/><ellipse cx="3.6" cy="-1.2" rx="1.6" ry="2.1" fill="#2e2622"/>
    <circle cx="-3.1" cy="-2" r=".6" fill="#fff"/><circle cx="4.1" cy="-2" r=".6" fill="#fff"/>
-   <path d="M-1.4 2.6 Q0 3.8 1.4 2.6" fill="none" stroke="#9c4b4b" stroke-width=".85" stroke-linecap="round"/>
+   <path d="M-2.4 2 Q0 5.2 2.4 2 Z" fill="#8c3c3f"/><path d="M-2 2.2 Q0 3 2 2.2 L1.8 2.8 Q0 3.4 -1.8 2.8Z" fill="#fff"/>
+   <path d="M-5.6 -4.9 Q-3.6 -6.1 -1.7 -5.1 M1.7 -5.1 Q3.6 -6.1 5.6 -4.9" fill="none" stroke="#2f2320" stroke-width=".7" stroke-linecap="round"/>
    <ellipse cx="-6.6" cy="1.6" rx="1.9" ry="1.1" fill="#f4a3a8" opacity=".7"/><ellipse cx="6.6" cy="1.6" rx="1.9" ry="1.1" fill="#f4a3a8" opacity=".7"/>
-   <circle cx="7.4" cy="-9.6" r="1.6" fill="#f7f0ff"/><circle cx="9" cy="-8.6" r="1.1" fill="#ffd7e4"/>
-   <g transform="translate(-3 9)"><path d="M0 0 L-1 5 M0 0 L1.4 5" stroke="#6f9c74" stroke-width=".8"/>
-    <circle cx="-1.6" cy="-1" r="1.6" fill="#fff"/><circle cx="1.4" cy="-1.4" r="1.6" fill="#f9d4de"/><circle cx="0" cy="-2.8" r="1.5" fill="#fff4f0"/></g>
+   <g transform="translate(-3 9.4)"><path d="M0 0 L-1 5 M0 0 L1.4 5" stroke="#6f9c74" stroke-width=".8"/>
+    <circle cx="-1.8" cy="-1" r="1.7" fill="#fff"/><circle cx="1.5" cy="-1.3" r="1.7" fill="#f9d4de"/><circle cx="0" cy="-2.9" r="1.6" fill="#fff4f0"/><circle cx="-.2" cy="-.6" r="1" fill="#c8e0c0"/></g>
   </g>
   <!-- chibi Victor: glasses, white shirt, waving -->
   <g transform="translate(11 -3)">
-   <path d="M6 10 Q10 4 11.5 -2" stroke="#f1c7a2" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.8" cy="-3.2" r="1.9" fill="#f1c7a2"/>
-   <path d="M-7 9 Q0 6.5 7 9 L8 14 H-8Z" fill="#ffffff" stroke="#d7dbe2" stroke-width=".5"/><path d="M-1.8 7.6 L0 10 L1.8 7.6" fill="none" stroke="#c4cad4" stroke-width=".7"/>
+   <path d="M6 10 Q10 4 11.5 -1" stroke="#262a33" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M11 -.6 L12.4 -1.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.9" cy="-3.2" r="1.9" fill="#f1c7a2"/>
+   <path d="M-7.5 9 Q0 6.4 7.5 9 L8.4 14 H-8.4Z" fill="#262a33"/>
+   <path d="M-2.8 7.4 L0 13 L2.8 7.4 Q0 6.8 -2.8 7.4Z" fill="#ffffff"/>
+   <path d="M-2.8 7.4 L-1 12 L-3.6 9.6Z M2.8 7.4 L1 12 L3.6 9.6Z" fill="#3a3f4b"/>
+   <path d="M-2.3 7.9 L0 8.8 L-2.3 9.7Z M2.3 7.9 L0 8.8 L2.3 9.7Z" fill="#1a1c22"/><circle cx="0" cy="8.8" r=".6" fill="#1a1c22"/>
+   <circle cx="0" cy="11" r=".35" fill="#c4cad4"/><circle cx="-5" cy="10.4" r=".9" fill="#ffffff"/>
    <ellipse cx="0" cy="-3" rx="10.4" ry="9.8" fill="#f1c7a2"/>
-   <path d="M-10.4 -4 C-11 -15.5 11 -15.5 10.4 -4 C9 -7.5 6 -8.4 3 -8 C1 -10 -2 -10.4 -4 -8.6 C-6.5 -8.6 -9 -7 -10.4 -4 Z" fill="#231c1a"/>
-   <path d="M-2 -12 Q1 -15 4 -12.5" stroke="#231c1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-   <ellipse cx="-3.8" cy="-1.2" rx="1.4" ry="1.8" fill="#2e2622"/><ellipse cx="3.8" cy="-1.2" rx="1.4" ry="1.8" fill="#2e2622"/>
-   <circle cx="-3.4" cy="-1.9" r=".5" fill="#fff"/><circle cx="4.2" cy="-1.9" r=".5" fill="#fff"/>
-   <g fill="none" stroke="#2a2a2e" stroke-width=".9"><circle cx="-3.8" cy="-1.2" r="3.1"/><circle cx="3.8" cy="-1.2" r="3.1"/><path d="M-.7 -1.4 H.7 M-6.9 -1.6 L-10 -2.4 M6.9 -1.6 L10 -2.4"/></g>
-   <path d="M-1.8 3 Q0 4.6 1.8 3" fill="none" stroke="#7a3d3d" stroke-width=".9" stroke-linecap="round"/>
+   <path d="M-10.3 -3.5 C-11.2 -13 -6 -16.8 0 -16.4 C5.5 -16.8 11.4 -13.4 10.4 -3.5 C9.6 -6.4 8.6 -7.8 7 -8.4 C4 -10.6 -1 -10.8 -4.5 -9.6 C-7.4 -8.8 -9.4 -6.6 -10.3 -3.5 Z" fill="#1e1a19"/>
+   <path d="M-3 -14.6 Q2 -17.6 7 -14" fill="none" stroke="#1e1a19" stroke-width="2" stroke-linecap="round"/>
+   <path d="M-1 -13.8 Q3 -15.4 6 -12.6" fill="none" stroke="#3a3331" stroke-width=".6" stroke-linecap="round"/>
+   <path d="M-6.2 -5.6 H-1.8 M1.8 -5.6 H6.2" stroke="#1e1a19" stroke-width="1" stroke-linecap="round"/>
+   <path d="M-5.2 -1.2 Q-3.8 -2.6 -2.4 -1.2 M2.4 -1.2 Q3.8 -2.6 5.2 -1.2" fill="none" stroke="#2e2622" stroke-width="1.1" stroke-linecap="round"/>
+   <g fill="#ffffff" fill-opacity=".14" stroke="#8a7567" stroke-width="1.1"><rect x="-7.3" y="-4.4" width="6.2" height="5.4" rx="2"/><rect x="1.1" y="-4.4" width="6.2" height="5.4" rx="2"/></g>
+   <path d="M-1.1 -2.6 H1.1 M-7.3 -2.8 L-10.2 -3.4 M7.3 -2.8 L10.2 -3.4" stroke="#8a7567" stroke-width="1" fill="none"/>
+   <path d="M-3.4 2.2 Q0 6.6 3.4 2.2 Z" fill="#7a3437"/><path d="M-2.9 2.4 Q0 3.4 2.9 2.4 L2.6 3.2 Q0 4 -2.6 3.2Z" fill="#fff"/>
    <ellipse cx="-7" cy="2.2" rx="1.8" ry="1" fill="#f4a3a8" opacity=".6"/><ellipse cx="7" cy="2.2" rx="1.8" ry="1" fill="#f4a3a8" opacity=".6"/>
   </g>
   <!-- car body: open sides with posts, red lower panel, cream roof -->

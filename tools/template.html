@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cao Far Can You Go?</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="A three-round guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number, and a little wedding cable car rolls down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Soft, cool pastel illustration. Similar to a daily trivia or rarity guessing game.">
+<meta name="claude:search" content="A four-round guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number, and a little wedding cable car rolls down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Soft, cool pastel illustration. Similar to a daily trivia or rarity guessing game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
 <body>
 <header>
   <h1>Cao Far Can You Go?</h1>
-  <p>How well do you really know Victor and Esther? Three rounds. Easy answers roll partway down the hill. A true deep cut rides the cable car all the way down and off into the city.</p>
+  <p>How well do you really know Victor and Esther? Four rounds. Easy answers roll partway down the hill. A true deep cut rides the cable car all the way down and off into the city.</p>
 </header>
 <main>
   <div class="deck">
@@ -97,12 +97,14 @@ const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js 
 const TIER = ["Stuck at the top","Tourist pick","Local","Insider","Deep cut"];
 /* Points: tourist pick 1, local 2, insider 3, deep cut 4. Generous on purpose:
    three locals (6) is a solid score, three insiders (9) or better is the top tier. */
+/* rank lines scale with the number of rounds (4 points a round) */
+const NR = window.DEEP_CUTS_ROUNDS.length;
 const RANKS = [[0,"Day-tripper","You saw the bridge from the car window. Next time, take the long way."],
-  [3,"Weekend visitor","You know the sights and a few side streets. Not bad at all."],
-  [6,"Certified local","You know them well. Solid run."],
-  [9,"Inner circle","Woah. You know the turns most people miss."],
-  [12,"Deep-cut legend","All deep cuts, all the way down and off into the city. Who are you?"]];
-const DRIVE_OFF_AT = 9; /* final score that makes the car drive off */
+  [NR,"Weekend visitor","You know the sights and a few side streets. Not bad at all."],
+  [2*NR,"Certified local","You know them well. Solid run."],
+  [3*NR,"Inner circle","Woah. You know the turns most people miss."],
+  [4*NR-1,"Deep-cut legend","Deep cuts nearly every time, all the way down and off into the city. Who are you?"]];
+const DRIVE_OFF_AT = 3*NR; /* final score that makes the car drive off */
 const STOP = [0.03,0.3,0.55,0.8,1]; /* share of the street driven for each tier; 4 drives off */
 /* ============================== */
 
@@ -156,13 +158,19 @@ function camTarget(){
   const w = ZOOM_W, h = w*520/500;
   return {x: Math.max(0, Math.min(500-w, a.x - w/2)), y: Math.max(0, Math.min(520-h, a.y - h*.6)), w, h};
 }
-function camTick(){
-  const t = camTarget(), k = reduce ? 1 : (camGoal === "car" && carAt > RL ? .2 : .09);
-  cam = {x: cam.x+(t.x-cam.x)*k, y: cam.y+(t.y-cam.y)*k, w: cam.w+(t.w-cam.w)*k, h: cam.h+(t.h-cam.h)*k};
-  const done = Math.abs(t.x-cam.x)+Math.abs(t.y-cam.y)+Math.abs(t.w-cam.w) < .3;
+let camT = 0;
+function camTick(now){
+  /* time-based easing so it glides the same on any phone; sideways it follows more lazily than up and down,
+     so the zig-zag of the street does not swing the view */
+  const t = camTarget(), dt = camT ? Math.min(.05, (now-camT)/1000) : .016; camT = now;
+  const ease = tau => reduce ? 1 : 1 - Math.exp(-dt/tau);
+  const fast = camGoal === "car" && carAt > RL;
+  const kx = ease(fast ? .35 : .9), ky = ease(fast ? .3 : .55), kw = ease(.6);
+  cam = {x: cam.x+(t.x-cam.x)*kx, y: cam.y+(t.y-cam.y)*ky, w: cam.w+(t.w-cam.w)*kw, h: cam.h+(t.h-cam.h)*kw};
+  const done = Math.abs(t.x-cam.x)+Math.abs(t.y-cam.y)+Math.abs(t.w-cam.w) < .15;
   if(done) cam = t;
   svgEl.setAttribute("viewBox", `${cam.x.toFixed(2)} ${cam.y.toFixed(2)} ${cam.w.toFixed(2)} ${cam.h.toFixed(2)}`);
-  camRaf = done ? 0 : requestAnimationFrame(camTick);
+  if(done){ camRaf = 0; camT = 0; } else camRaf = requestAnimationFrame(camTick);
 }
 function camTo(goal){ camGoal = goal; $("labels").style.opacity = goal === "car" ? 0 : 1; if(!camRaf) camRaf = requestAnimationFrame(camTick); }
 function place(len){
