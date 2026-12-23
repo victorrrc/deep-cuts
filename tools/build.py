@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Builds the Cao Far Can You Go? page: scene SVG is generated here so it can be previewed as a PNG."""
-import math, random, re, sys
+import math, random, re, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import riders
 random.seed(7)
 HERE = sys.argv[1] if len(sys.argv) > 1 else "."
 
@@ -239,54 +241,12 @@ CAR = f"""<g id="car">
   <!-- inside of the car, a little darker so the riders stand out -->
   <rect x="-36" y="-26" width="72" height="34" fill="#efe3cc"/>
   <rect x="-36" y="-26" width="72" height="34" fill="url(#cabin)"/>
-  <!-- chibi Esther: sticker style, even dark brown outline, long wavy brown hair with a side part, big brown eyes, wedding dress, veil and bouquet -->
-  <g transform="translate(-11 -3)" stroke-linejoin="round" stroke-linecap="round">
-   <path d="M-3 -13 C-14 -10 -17.5 2 -15.5 15 L15.5 15 C17.5 2 14 -10 3 -13 Z" fill="#ffffff" opacity=".7"/>
-   <path d="M-10.6 -6 C-13.6 -1 -14.4 4 -13 7.6 C-14.6 9.6 -13.6 12 -12.4 13 C-13 15 -11 16.4 -8.6 15.6 L8.6 15.6 C11 16.4 13 15 12.4 13 C13.6 12 14.6 9.6 13 7.6 C14.4 4 13.6 -1 10.6 -6 Z" fill="#5a382b" stroke="#3b2418" stroke-width="1"/>
-   <path d="M-12.4 5 Q-13.6 8 -11.6 10.4 M12.4 5 Q13.6 8 11.6 10.4 M-11 11.6 Q-12 13.4 -10.4 14.6 M11 11.6 Q12 13.4 10.4 14.6" fill="none" stroke="#7d4f3c" stroke-width=".8"/>
-   <path d="M-7 9 Q0 6.6 7 9 L8.2 15.2 H-8.2Z" fill="#fffdf8" stroke="#3b2418" stroke-width=".9"/>
-   <path d="M-5.4 9.6 Q-2.7 7.8 0 9.8 Q2.7 7.8 5.4 9.6" fill="none" stroke="#d9d0c1" stroke-width=".7"/>
-   <ellipse cx="0" cy="-2.4" rx="9.7" ry="9.3" fill="#fde2cc" stroke="#3b2418" stroke-width="1"/>
-   <path d="M-9 -4.6 Q0 -2 9 -4.6 L9 -6 Q0 -4.4 -9 -6Z" fill="#f2c4a6" opacity=".55"/>
-   <path d="M3 -14.8 C-3 -15 -9.2 -11.6 -10.4 -4 C-10.6 -1.8 -10.4 .4 -9.8 1.6 C-8.6 -3.6 -5.4 -7 -1 -8.8 C1 -9.6 2.6 -11.4 3 -14.8 Z" fill="#5a382b" stroke="#3b2418" stroke-width="1"/>
-   <path d="M3 -14.8 C7.4 -14.4 10.8 -10.6 10.6 -4.6 C10.6 -2.6 10.2 -1 9.8 .2 C9.2 -3.6 7.6 -7.2 5.2 -9.2 C4 -10.2 3.2 -12 3 -14.8 Z" fill="#5a382b" stroke="#3b2418" stroke-width="1"/>
-   <path d="M-6.8 -10.4 Q-2.8 -13.8 1.6 -13.6" fill="none" stroke="#9a6a52" stroke-width="1.1"/><path d="M5.6 -12.6 Q8 -11 9 -8.4" fill="none" stroke="#9a6a52" stroke-width=".8"/>
-   <g stroke="#bfb4a4" stroke-width=".4"><circle cx="-5.6" cy="-11.6" r="1.6" fill="#fff"/><circle cx="-2.4" cy="-13.2" r="1.6" fill="#fff"/><circle cx="1" cy="-13.9" r="1.6" fill="#fff"/><circle cx="4.6" cy="-13.4" r="1.6" fill="#fff"/></g>
-   <circle cx="-2.4" cy="-13.2" r=".6" fill="#f2c94c"/><circle cx="4.6" cy="-13.4" r=".6" fill="#f2c94c"/>
-   <path d="M-6.2 -4.4 Q-4 -5.8 -1.8 -4.8 M1.8 -4.8 Q4 -5.8 6.2 -4.4" fill="none" stroke="#5a382b" stroke-width="1.15"/>
-   <ellipse cx="-3.9" cy="-.6" rx="2.05" ry="2.55" fill="#3b2418"/><ellipse cx="3.9" cy="-.6" rx="2.05" ry="2.55" fill="#3b2418"/>
-   <ellipse cx="-3.9" cy="0" rx="1.35" ry="1.6" fill="#7a4a33"/><ellipse cx="3.9" cy="0" rx="1.35" ry="1.6" fill="#7a4a33"/>
-   <circle cx="-3.2" cy="-1.5" r=".85" fill="#fff"/><circle cx="4.6" cy="-1.5" r=".85" fill="#fff"/><circle cx="-4.4" cy=".9" r=".38" fill="#fff"/><circle cx="3.4" cy=".9" r=".38" fill="#fff"/>
-   <path d="M-6.2 -1.6 Q-3.9 -3.9 -1.6 -1.9 M1.6 -1.9 Q3.9 -3.9 6.2 -1.6" fill="none" stroke="#3b2418" stroke-width="1"/>
-   <path d="M-1.4 3.4 Q0 4.6 1.4 3.4" fill="none" stroke="#8c3c3f" stroke-width=".9"/>
-   <ellipse cx="-6.6" cy="2.4" rx="2.3" ry="1.3" fill="#f4a0a0" opacity=".7"/><ellipse cx="6.6" cy="2.4" rx="2.3" ry="1.3" fill="#f4a0a0" opacity=".7"/>
-   <g transform="translate(-3 9.8)"><path d="M0 0 L-1 5 M0 0 L1.4 5" stroke="#6f9c74" stroke-width=".8"/>
-    <g stroke="#3b2418" stroke-width=".5"><circle cx="-1.8" cy="-1" r="1.7" fill="#fff"/><circle cx="1.5" cy="-1.3" r="1.7" fill="#f9d4de"/><circle cx="0" cy="-2.9" r="1.6" fill="#fff4f0"/></g></g>
-  </g>
-  <!-- chibi Victor: sticker style, swept side-parted black hair, thick brows, rounded square black glasses, happy closed eyes, tux and bow tie -->
-  <g transform="translate(11 -3)" stroke-linejoin="round" stroke-linecap="round">
-   <path d="M6 10 Q10 4 11.5 -1" stroke="#262a33" stroke-width="2.8" fill="none"/><circle cx="11.9" cy="-3.2" r="1.9" fill="#fde2cc" stroke="#3b2418" stroke-width=".8"/>
-   <path d="M-7.6 9 Q0 6.4 7.6 9 L8.6 15.2 H-8.6Z" fill="#2a2e38" stroke="#3b2418" stroke-width=".9"/>
-   <path d="M-2.8 7.4 L0 13.4 L2.8 7.4 Q0 6.8 -2.8 7.4Z" fill="#ffffff"/>
-   <path d="M-2.8 7.4 L-1 12 L-3.6 9.6Z M2.8 7.4 L1 12 L3.6 9.6Z" fill="#3c414e"/>
-   <path d="M-2.4 7.9 L0 8.9 L-2.4 9.9Z M2.4 7.9 L0 8.9 L2.4 9.9Z" fill="#15171c"/><circle cx="0" cy="8.9" r=".65" fill="#15171c"/>
-   <circle cx="-5" cy="10.6" r=".9" fill="#ffffff"/>
-   <circle cx="-9.7" cy="-.8" r="1.9" fill="#fde2cc" stroke="#3b2418" stroke-width=".9"/><circle cx="9.7" cy="-.8" r="1.9" fill="#fde2cc" stroke="#3b2418" stroke-width=".9"/>
-   <ellipse cx="0" cy="-2.4" rx="9.7" ry="9.3" fill="#fde2cc" stroke="#3b2418" stroke-width="1"/>
-   <path d="M-9 -4.4 Q0 -1.6 9 -4.4 L9 -6 Q0 -4 -9 -6Z" fill="#f2c4a6" opacity=".55"/>
-   <path d="M-10.8 -.6 C-12.6 -8.4 -9.8 -15.8 -2.2 -17.9 C5.8 -19.4 12.2 -14.6 11.4 -6.8 C11.2 -5.2 10.8 -3.8 10.2 -2.4 C9.6 -5.6 8.6 -7.6 7 -8.8 C5 -7.4 2.2 -6.6 -.6 -6.4 L-2.4 -4.6 L-3.8 -6.2 C-6.4 -5.4 -9 -3.2 -10.8 -.6 Z" fill="#23262e" stroke="#3b2418" stroke-width="1"/>
-   <path d="M6 -17.2 Q4.4 -12.8 7 -8.8" fill="none" stroke="#121317" stroke-width=".9"/><path d="M-1 -6.4 Q3 -10.6 6 -16.6" fill="none" stroke="#3a3f4b" stroke-width=".7"/>
-   <path d="M-6.4 -13.6 Q-1.6 -17 3.2 -16.4" fill="none" stroke="#5f6676" stroke-width="1.3"/><path d="M-7.6 -9.6 Q-5.2 -11.6 -2 -12" fill="none" stroke="#4a5060" stroke-width=".8"/>
-   <path d="M-6.6 -5.6 Q-4.2 -6.9 -1.8 -6 M1.8 -6 Q4.2 -6.9 6.6 -5.6" fill="none" stroke="#1d1e22" stroke-width="1.6"/>
-   <path d="M-5.6 -.6 Q-4.1 -2.4 -2.6 -.6 M2.6 -.6 Q4.1 -2.4 5.6 -.6" fill="none" stroke="#3b2418" stroke-width="1.05"/>
-   <g fill="#ffffff" fill-opacity=".16" stroke="#1d1e22" stroke-width="1.3"><rect x="-7.7" y="-4.2" width="6.7" height="5.6" rx="2.3"/><rect x="1" y="-4.2" width="6.7" height="5.6" rx="2.3"/></g>
-   <path d="M-1 -2.4 H1 M-7.7 -2.6 L-9.4 -3 M7.7 -2.6 L9.4 -3" stroke="#1d1e22" stroke-width="1.15" fill="none"/>
-   <path d="M-1.7 3.6 Q0 5.1 1.7 3.6" fill="none" stroke="#7a3437" stroke-width=".95"/>
-   <ellipse cx="-6.8" cy="3" rx="2.3" ry="1.3" fill="#f4a0a0" opacity=".7"/><ellipse cx="6.8" cy="3" rx="2.3" ry="1.3" fill="#f4a0a0" opacity=".7"/>
-  </g>
+  <!-- the couple: drawn in riders.py, raised so the collar, bow tie and shoulders show above the side panel -->
+  <g transform="translate(-11.6 -9) scale(.95)">{riders.ESTHER}</g>
+  <g transform="translate(11.6 -9) scale(.95)">{riders.VICTOR}</g>
   <!-- car body: open sides with posts, red lower panel, cream roof -->
-  <g fill="#7a4b2f">{"".join(f'<rect x="{x}" y="-26" width="2.6" height="33" rx=".9"/>' for x in (-37, -24.5, 21.9, 34.4))}</g>
-  <g fill="#9a6440">{"".join(f'<rect x="{x}" y="-26" width=".8" height="33"/>' for x in (-36.4, -23.9, 22.5, 35))}</g>
+  <g fill="#7a4b2f">{"".join(f'<rect x="{x}" y="-26" width="2.6" height="33" rx=".9"/>' for x in (-37, 34.4))}</g>
+  <g fill="#9a6440">{"".join(f'<rect x="{x}" y="-26" width=".8" height="33"/>' for x in (-36.4, 35))}</g>
   <rect x="-38.5" y="6" width="77" height="16" rx="3" fill="url(#body)" stroke="#5e1d19" stroke-width=".7"/>
   <path d="M-37.5 9 H37.5" stroke="#e0b24e" stroke-width="1.2"/>
   <rect x="-34" y="11.5" width="68" height="7.5" rx="1.6" fill="#9e2c26"/>
