@@ -193,7 +193,7 @@ def scene():
  <circle cx="70" cy="104" r="90" fill="url(#glow)"/>
  <circle cx="70" cy="104" r="24" fill="{var("sun")}"/>
  {clouds()}
- <path d="M0 134 C50 108 110 104 170 124 C230 98 300 92 360 112 C[REDACTED-PAN] V180 H0Z" fill="{var("far1")}"/>
+ <path d="M0 134 C50 108 110 104 170 124 C230 98 300 92 360 112 C410,100 455,108 500,118 V180 H0Z" fill="{var("far1")}"/>
  <path d="M250 150 C310 126 380 122 430 136 C460 128 485 130 500 134 V180 H250Z" fill="{var("far2")}"/>
  <path d="M0 160 C60 146 120 144 190 156 V180 H0Z" fill="{var("far2")}" opacity=".8"/>
  <rect y="120" width="500" height="60" fill="url(#haze)"/>
