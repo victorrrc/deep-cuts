@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cao Far Can You Go?</title>
-<meta name="claude:search" content="A three-round guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number, and a little getaway car drives down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Soft, cool pastel illustration. Similar to a daily trivia or rarity guessing game.">
+<meta name="claude:search" content="A three-round guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number, and a little wedding cable car rolls down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Soft, cool pastel illustration. Similar to a daily trivia or rarity guessing game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -29,6 +29,10 @@ main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp
 .deck svg{width:100%;height:auto;display:block;border-radius:26px;box-shadow:0 24px 60px -24px rgb(27 36 51 / .35)}
 .cf{transform-box:fill-box;transform-origin:center;animation:pop 1.5s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.ping{fill:none;stroke:var(--acc);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ping .9s ease-out forwards}
+@keyframes ping{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.ding{font:700 13px "DM Sans",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#2a1c17;stroke-opacity:.7;stroke-width:4px;animation:ding 1.3s ease-out forwards}
+@keyframes ding{0%{opacity:0;transform:translateY(4px)}15%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
 .stop{font:700 13px "DM Sans",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#2a1c17;stroke-opacity:.75;stroke-width:4px;stroke-linejoin:round}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 50px -28px rgb(27 36 51 / .3)}
 .step{font-size:14px;color:var(--soft);margin:0 0 6px}
@@ -62,15 +66,16 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
 <body>
 <header>
   <h1>Cao Far Can You Go?</h1>
-  <p>How well do you really know Victor and Esther? Three rounds. Easy answers roll partway down the hill. A true deep cut drives all the way down and off into the city.</p>
+  <p>How well do you really know Victor and Esther? Three rounds. Easy answers roll partway down the hill. A true deep cut rides the cable car all the way down and off into the city.</p>
 </header>
 <main>
   <div class="deck">
-    <svg viewBox="0 0 500 520" role="img" aria-label="A wedding getaway car on a crooked San Francisco street with the Golden Gate Bridge behind. The deeper your answer, the farther down the car drives, and a deep cut drives off into the city.">
+    <svg viewBox="0 0 500 520" role="img" aria-label="A wedding cable car on a crooked San Francisco street with the Golden Gate Bridge behind. The deeper your answer, the farther down the cable car rolls, and a deep cut rolls off into the city.">
 <!--SCENE-->
  <g id="pins"></g>
  <g id="labels"></g>
  <g id="confetti"></g>
+ <g id="fx"></g>
  <!--CAR-->
 </g>
 </svg>
@@ -149,14 +154,25 @@ function confetti(){
     const dx = -(20+Math.random()*120), dy = -(30+Math.random()*90), r = Math.round(Math.random()*540-270);
     return `<rect class="cf" x="486" y="478" width="5" height="8" rx="1" fill="${cols[i%cols.length]}" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--r:${r}deg;animation-delay:${(Math.random()*.15).toFixed(2)}s"/>`; }).join("");
 }
+/* when the cable car stops: a ring pulses out, the bell rings, and the car rocks on its springs */
+function arrive(){
+  if(reduce) return;
+  const a = exit.getPointAtLength(Math.max(0, Math.min(carAt, XL-1)));
+  $("fx").innerHTML = `<circle class="ping" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="16"/><text class="ding" x="${(a.x+14).toFixed(0)}" y="${(a.y-14).toFixed(0)}">ding ding</text>`;
+  const rock = $("rock"), t0 = performance.now();
+  const sway = now => { const k = (now-t0)/700; if(k>=1){ rock.removeAttribute("transform"); return; }
+    rock.setAttribute("transform", `translate(${(Math.sin(k*Math.PI*3)*2.2*(1-k)).toFixed(2)} 0)`); anim = requestAnimationFrame(sway); };
+  anim = requestAnimationFrame(sway);
+}
 function drive(to){
-  cancelAnimationFrame(anim); $("confetti").innerHTML = "";
+  cancelAnimationFrame(anim); $("confetti").innerHTML = ""; $("fx").innerHTML = "";
   const from = carAt, off = to >= XL - 1;
-  const dur = reduce ? 0 : (off ? 2600 : 900 + Math.abs(to-from)*3), t0 = performance.now();
-  /* a normal stop eases in and out; a deep cut speeds up and keeps going off the screen */
-  const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 2*x*x : 1-((-2*x+2)**2)/2);
+  /* a normal stop rolls slowly for suspense; a deep cut is quicker so it never drags */
+  const dur = reduce ? 0 : (off ? 2300 : 1300 + Math.abs(to-from)*4.2), t0 = performance.now();
+  /* a normal stop creeps into place; a deep cut speeds up and keeps going off the screen */
+  const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2);
   const tick = now => { const k = dur ? Math.min(1,(now-t0)/dur) : 1; carAt = from + (to-from)*ease(k); place(carAt);
-    if(k<1) anim = requestAnimationFrame(tick); else if(off) confetti(); };
+    if(k<1) anim = requestAnimationFrame(tick); else if(off) confetti(); else if(to > 0) arrive(); };
   anim = requestAnimationFrame(tick);
 }
 function drawPins(){
@@ -210,7 +226,7 @@ function render(){
     const groups = {}; r.tiers.filter(tr => tr.group).forEach(tr => (groups[tr.group] = groups[tr.group] || []).push(tr));
     const more = Object.entries(groups).map(([g,list]) => `<details class="more"><summary>${esc(g)}: ${list.length} spots also count</summary><p>${list.map(tr => `${esc(tr.show)} <span class="tier">(${TIER[tr.t]})</span>`).join(", ")}</p></details>`).join("");
     const mine = p.show ? r.tiers.find(tr => tr.show===p.show) : null;
-    body = `<p>You said <b>${esc(p.guess)}</b>${p.t?".":", which did not get the car moving."}</p>${mine?`<p><b>${esc(mine.show)}</b>: ${esc(mine.fact)}</p>`:""}
+    body = `<p>You said <b>${esc(p.guess)}</b>${p.t?".":", which did not get the cable car moving."}</p>${mine?`<p><b>${esc(mine.show)}</b>: ${esc(mine.fact)}</p>`:""}
       <details class="key"${peeked?" open":""}><summary>Show the answer key</summary><ol class="tracks">${main.map(row).join("")}</ol>${more}</details>`;
   } else {
     const off = Math.abs(Number(p.guess) - r.answer);

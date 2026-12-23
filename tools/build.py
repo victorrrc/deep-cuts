@@ -208,19 +208,24 @@ def scene():
  <path id="exit" d="{EXIT}" fill="none"/>
 '''
 
-CAR = '''<g id="car">
- <ellipse cx="3" cy="4" rx="19" ry="10" fill="#1b2433" opacity=".28" filter="url(#blur2)"/>
- <g id="cans" stroke="#8b93a3" stroke-width=".8"><path d="M-17 -3 L-30 -6"/><path d="M-17 3 L-30 6"/><path d="M-17 0 L-33 0"/>
-  <rect x="-33" y="-8" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-33" y="4" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-37" y="-2" width="4" height="4" rx="1" fill="#d5dae2"/></g>
- <rect x="-17" y="-8.5" width="34" height="17" rx="7.5" fill="#fbf8f3" stroke="#3a3f4b" stroke-width=".7"/>
- <rect x="-15" y="-8" width="30" height="4" rx="2" fill="#fff"/>
- <rect x="-17" y="4" width="34" height="4.5" rx="2.2" fill="#1b2433" opacity=".08"/>
- <path d="M5 -6.5 Q9 0 5 6.5" fill="none" stroke="#a9d2e6" stroke-width="2.4" stroke-linecap="round"/>
- <rect x="-9" y="-6" width="12" height="12" rx="3.5" fill="#c9a98f" opacity=".45"/>
- <circle cx="-2" cy="-3.2" r="2.9" fill="#2e2622"/><circle cx="-2" cy="3.2" r="2.9" fill="#2e2622"/>
- <path d="M-4.5 4.5 Q-9 7 -12 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
- <rect x="14" y="-7" width="2.5" height="3" rx="1" fill="#fff4c2"/><rect x="14" y="4" width="2.5" height="3" rx="1" fill="#fff4c2"/>
- <rect x="-17" y="-6" width="1.5" height="3" rx=".7" fill="#e8636a"/><rect x="-17" y="3" width="1.5" height="3" rx=".7" fill="#e8636a"/>
+CAR = f'''<g id="car">
+ <g id="rock">
+ <ellipse cx="3" cy="4" rx="25" ry="11" fill="#1b2433" opacity=".28" filter="url(#blur2)"/>
+ <g id="cans" stroke="#8b93a3" stroke-width=".8"><path d="M-22 -3 L-34 -6"/><path d="M-22 3 L-34 6"/><path d="M-22 0 L-37 0"/>
+  <rect x="-37" y="-8" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-37" y="4" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-41" y="-2" width="4" height="4" rx="1" fill="#d5dae2"/></g>
+ <!-- an original little cable car seen from above: open wooden end decks, a red body, a cream roof with a raised center strip -->
+ <rect x="-22" y="-8" width="44" height="16" rx="3" fill="#8a5a3a"/>
+ <rect x="-17" y="-9" width="34" height="18" rx="3.5" fill="#b8372f" stroke="#5e1d19" stroke-width=".7"/>
+ <rect x="-15" y="-7" width="30" height="14" rx="2.5" fill="#f4e7cd"/>
+ <rect x="-13" y="-2.3" width="26" height="4.6" rx="1.6" fill="#e3cfa6"/>
+ <g fill="#a9d2e6">{"".join(f'<rect x="{x}" y="-1.4" width="2.6" height="2.8" rx=".6"/>' for x in range(-11, 12, 4))}</g>
+ <path d="M-15 -7 H15 M-15 7 H15" stroke="#d9a441" stroke-width=".9"/>
+ <g stroke="#6b4429" stroke-width=".6">{"".join(f'<path d="M{x} -7.5 V7.5"/>' for x in (-20.5, -19, 19, 20.5))}</g>
+ <circle cx="18.6" cy="0" r="1.7" fill="#e2b84a" stroke="#8c6a1c" stroke-width=".5"/>
+ <path d="M-3 -9.6 l3 1.8 l3 -1.8 v3.6 l-3 -1.8 l-3 1.8z" fill="#fff" stroke="#c9b8a0" stroke-width=".3"/>
+ <rect x="21" y="-6.5" width="1.6" height="3" rx=".7" fill="#fff4c2"/><rect x="21" y="3.5" width="1.6" height="3" rx=".7" fill="#fff4c2"/>
+ <rect x="-22.6" y="-6.5" width="1.4" height="3" rx=".6" fill="#e8636a"/><rect x="-22.6" y="3.5" width="1.4" height="3" rx=".6" fill="#e8636a"/>
+ </g>
 </g>'''
 
 sc = scene()

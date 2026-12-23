@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cao Far Can You Go?</title>
-<meta name="claude:search" content="A three-round guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number, and a little getaway car drives down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Soft, cool pastel illustration. Similar to a daily trivia or rarity guessing game.">
+<meta name="claude:search" content="A three-round guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number, and a little wedding cable car rolls down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Soft, cool pastel illustration. Similar to a daily trivia or rarity guessing game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -29,6 +29,10 @@ main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp
 .deck svg{width:100%;height:auto;display:block;border-radius:26px;box-shadow:0 24px 60px -24px rgb(27 36 51 / .35)}
 .cf{transform-box:fill-box;transform-origin:center;animation:pop 1.5s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.ping{fill:none;stroke:var(--acc);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ping .9s ease-out forwards}
+@keyframes ping{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.ding{font:700 13px "DM Sans",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#2a1c17;stroke-opacity:.7;stroke-width:4px;animation:ding 1.3s ease-out forwards}
+@keyframes ding{0%{opacity:0;transform:translateY(4px)}15%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
 .stop{font:700 13px "DM Sans",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#2a1c17;stroke-opacity:.75;stroke-width:4px;stroke-linejoin:round}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 50px -28px rgb(27 36 51 / .3)}
 .step{font-size:14px;color:var(--soft);margin:0 0 6px}
@@ -62,11 +66,11 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
 <body>
 <header>
   <h1>Cao Far Can You Go?</h1>
-  <p>How well do you really know Victor and Esther? Three rounds. Easy answers roll partway down the hill. A true deep cut drives all the way down and off into the city.</p>
+  <p>How well do you really know Victor and Esther? Three rounds. Easy answers roll partway down the hill. A true deep cut rides the cable car all the way down and off into the city.</p>
 </header>
 <main>
   <div class="deck">
-    <svg viewBox="0 0 500 520" role="img" aria-label="A wedding getaway car on a crooked San Francisco street with the Golden Gate Bridge behind. The deeper your answer, the farther down the car drives, and a deep cut drives off into the city.">
+    <svg viewBox="0 0 500 520" role="img" aria-label="A wedding cable car on a crooked San Francisco street with the Golden Gate Bridge behind. The deeper your answer, the farther down the cable car rolls, and a deep cut rolls off into the city.">
 
 <defs>
  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s-sky2)"/><stop offset=".55" stop-color="var(--s-sky3)"/><stop offset="1" stop-color="var(--s-sky1)"/></linearGradient>
@@ -117,19 +121,25 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
  <g id="pins"></g>
  <g id="labels"></g>
  <g id="confetti"></g>
+ <g id="fx"></g>
  <g id="car">
- <ellipse cx="3" cy="4" rx="19" ry="10" fill="#1b2433" opacity=".28" filter="url(#blur2)"/>
- <g id="cans" stroke="#8b93a3" stroke-width=".8"><path d="M-17 -3 L-30 -6"/><path d="M-17 3 L-30 6"/><path d="M-17 0 L-33 0"/>
-  <rect x="-33" y="-8" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-33" y="4" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-37" y="-2" width="4" height="4" rx="1" fill="#d5dae2"/></g>
- <rect x="-17" y="-8.5" width="34" height="17" rx="7.5" fill="#fbf8f3" stroke="#3a3f4b" stroke-width=".7"/>
- <rect x="-15" y="-8" width="30" height="4" rx="2" fill="#fff"/>
- <rect x="-17" y="4" width="34" height="4.5" rx="2.2" fill="#1b2433" opacity=".08"/>
- <path d="M5 -6.5 Q9 0 5 6.5" fill="none" stroke="#a9d2e6" stroke-width="2.4" stroke-linecap="round"/>
- <rect x="-9" y="-6" width="12" height="12" rx="3.5" fill="#c9a98f" opacity=".45"/>
- <circle cx="-2" cy="-3.2" r="2.9" fill="#2e2622"/><circle cx="-2" cy="3.2" r="2.9" fill="#2e2622"/>
- <path d="M-4.5 4.5 Q-9 7 -12 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
- <rect x="14" y="-7" width="2.5" height="3" rx="1" fill="#fff4c2"/><rect x="14" y="4" width="2.5" height="3" rx="1" fill="#fff4c2"/>
- <rect x="-17" y="-6" width="1.5" height="3" rx=".7" fill="#e8636a"/><rect x="-17" y="3" width="1.5" height="3" rx=".7" fill="#e8636a"/>
+ <g id="rock">
+ <ellipse cx="3" cy="4" rx="25" ry="11" fill="#1b2433" opacity=".28" filter="url(#blur2)"/>
+ <g id="cans" stroke="#8b93a3" stroke-width=".8"><path d="M-22 -3 L-34 -6"/><path d="M-22 3 L-34 6"/><path d="M-22 0 L-37 0"/>
+  <rect x="-37" y="-8" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-37" y="4" width="4" height="4" rx="1" fill="#d5dae2"/><rect x="-41" y="-2" width="4" height="4" rx="1" fill="#d5dae2"/></g>
+ <!-- an original little cable car seen from above: open wooden end decks, a red body, a cream roof with a raised center strip -->
+ <rect x="-22" y="-8" width="44" height="16" rx="3" fill="#8a5a3a"/>
+ <rect x="-17" y="-9" width="34" height="18" rx="3.5" fill="#b8372f" stroke="#5e1d19" stroke-width=".7"/>
+ <rect x="-15" y="-7" width="30" height="14" rx="2.5" fill="#f4e7cd"/>
+ <rect x="-13" y="-2.3" width="26" height="4.6" rx="1.6" fill="#e3cfa6"/>
+ <g fill="#a9d2e6"><rect x="-11" y="-1.4" width="2.6" height="2.8" rx=".6"/><rect x="-7" y="-1.4" width="2.6" height="2.8" rx=".6"/><rect x="-3" y="-1.4" width="2.6" height="2.8" rx=".6"/><rect x="1" y="-1.4" width="2.6" height="2.8" rx=".6"/><rect x="5" y="-1.4" width="2.6" height="2.8" rx=".6"/><rect x="9" y="-1.4" width="2.6" height="2.8" rx=".6"/></g>
+ <path d="M-15 -7 H15 M-15 7 H15" stroke="#d9a441" stroke-width=".9"/>
+ <g stroke="#6b4429" stroke-width=".6"><path d="M-20.5 -7.5 V7.5"/><path d="M-19 -7.5 V7.5"/><path d="M19 -7.5 V7.5"/><path d="M20.5 -7.5 V7.5"/></g>
+ <circle cx="18.6" cy="0" r="1.7" fill="#e2b84a" stroke="#8c6a1c" stroke-width=".5"/>
+ <path d="M-3 -9.6 l3 1.8 l3 -1.8 v3.6 l-3 -1.8 l-3 1.8z" fill="#fff" stroke="#c9b8a0" stroke-width=".3"/>
+ <rect x="21" y="-6.5" width="1.6" height="3" rx=".7" fill="#fff4c2"/><rect x="21" y="3.5" width="1.6" height="3" rx=".7" fill="#fff4c2"/>
+ <rect x="-22.6" y="-6.5" width="1.4" height="3" rx=".6" fill="#e8636a"/><rect x="-22.6" y="3.5" width="1.4" height="3" rx=".6" fill="#e8636a"/>
+ </g>
 </g>
 </g>
 </svg>
@@ -138,7 +148,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
 </main>
 <footer>Nothing you type is saved or sent anywhere.</footer>
 
-<script src="questions.js?v=1798060816"></script>
+<script src="questions.js?v=1798060938"></script>
 <script>
 {
 const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js */
@@ -208,14 +218,25 @@ function confetti(){
     const dx = -(20+Math.random()*120), dy = -(30+Math.random()*90), r = Math.round(Math.random()*540-270);
     return `<rect class="cf" x="486" y="478" width="5" height="8" rx="1" fill="${cols[i%cols.length]}" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--r:${r}deg;animation-delay:${(Math.random()*.15).toFixed(2)}s"/>`; }).join("");
 }
+/* when the cable car stops: a ring pulses out, the bell rings, and the car rocks on its springs */
+function arrive(){
+  if(reduce) return;
+  const a = exit.getPointAtLength(Math.max(0, Math.min(carAt, XL-1)));
+  $("fx").innerHTML = `<circle class="ping" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="16"/><text class="ding" x="${(a.x+14).toFixed(0)}" y="${(a.y-14).toFixed(0)}">ding ding</text>`;
+  const rock = $("rock"), t0 = performance.now();
+  const sway = now => { const k = (now-t0)/700; if(k>=1){ rock.removeAttribute("transform"); return; }
+    rock.setAttribute("transform", `translate(${(Math.sin(k*Math.PI*3)*2.2*(1-k)).toFixed(2)} 0)`); anim = requestAnimationFrame(sway); };
+  anim = requestAnimationFrame(sway);
+}
 function drive(to){
-  cancelAnimationFrame(anim); $("confetti").innerHTML = "";
+  cancelAnimationFrame(anim); $("confetti").innerHTML = ""; $("fx").innerHTML = "";
   const from = carAt, off = to >= XL - 1;
-  const dur = reduce ? 0 : (off ? 2600 : 900 + Math.abs(to-from)*3), t0 = performance.now();
-  /* a normal stop eases in and out; a deep cut speeds up and keeps going off the screen */
-  const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 2*x*x : 1-((-2*x+2)**2)/2);
+  /* a normal stop rolls slowly for suspense; a deep cut is quicker so it never drags */
+  const dur = reduce ? 0 : (off ? 2300 : 1300 + Math.abs(to-from)*4.2), t0 = performance.now();
+  /* a normal stop creeps into place; a deep cut speeds up and keeps going off the screen */
+  const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2);
   const tick = now => { const k = dur ? Math.min(1,(now-t0)/dur) : 1; carAt = from + (to-from)*ease(k); place(carAt);
-    if(k<1) anim = requestAnimationFrame(tick); else if(off) confetti(); };
+    if(k<1) anim = requestAnimationFrame(tick); else if(off) confetti(); else if(to > 0) arrive(); };
   anim = requestAnimationFrame(tick);
 }
 function drawPins(){
@@ -269,7 +290,7 @@ function render(){
     const groups = {}; r.tiers.filter(tr => tr.group).forEach(tr => (groups[tr.group] = groups[tr.group] || []).push(tr));
     const more = Object.entries(groups).map(([g,list]) => `<details class="more"><summary>${esc(g)}: ${list.length} spots also count</summary><p>${list.map(tr => `${esc(tr.show)} <span class="tier">(${TIER[tr.t]})</span>`).join(", ")}</p></details>`).join("");
     const mine = p.show ? r.tiers.find(tr => tr.show===p.show) : null;
-    body = `<p>You said <b>${esc(p.guess)}</b>${p.t?".":", which did not get the car moving."}</p>${mine?`<p><b>${esc(mine.show)}</b>: ${esc(mine.fact)}</p>`:""}
+    body = `<p>You said <b>${esc(p.guess)}</b>${p.t?".":", which did not get the cable car moving."}</p>${mine?`<p><b>${esc(mine.show)}</b>: ${esc(mine.fact)}</p>`:""}
       <details class="key"${peeked?" open":""}><summary>Show the answer key</summary><ol class="tracks">${main.map(row).join("")}</ol>${more}</details>`;
   } else {
     const off = Math.abs(Number(p.guess) - r.answer);
