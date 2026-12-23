@@ -12,7 +12,7 @@ const cases = [
  [0,"Costanoa",3],[0,"costanoa glamping",3],[0,"Ming Kee",3],[0,"mingkee",3],[0,"Tartine",4],[0,"glamping",0],[0,"Filoli",4],
  [1,"Vietnamese iced coffee",3],[1,"cà phê sữa đá",3],[1,"ca phe sua da",3],[1,"iced coffee",1],[1,"coffee",1],[1,"ca phe",1],
  [1,"decaf espresso martini",4],[1,"espresso martini",4],[1,"martini",2],[1,"beer",2],[1,"White Claw",2],[1,"white claws",2],[1,"hard seltzer",2],
- [1,"diet pepsi",3],[1,"Pepsi",3],[1,"百事可乐",3],[1,"soda",0],[1,"pop",0],[1,"Coke Zero",4],[1,"Coca-Cola",4],[1,"coke",4],[1,"coke zero sugar",4],
+ [1,"diet pepsi",0],[1,"Pepsi",0],[1,"pepsi zero",0],[1,"百事可乐",0],[1,"Diet Coke",4],[1,"diet cokes",4],[1,"coke light",4],[1,"soda",0],[1,"pop",0],[1,"Coke Zero",4],[1,"Coca-Cola",4],[1,"coke",4],[1,"coke zero sugar",4],
  [1,"Li Po's mai tai slushy",4],[1,"mai tai",2],[1,"HeyTea",3],[1,"hey tea",3],[1,"喜茶",3],[1,"boba",2],[1,"milk tea",2],[1,"aeropress",3],
  [2,"golf",2],[2,"tennis",2],[2,"pickleball",2],[2,"mahjong",3],[2,"cooking",3],[2,"learning vietnamese",3],
  [2,"3d printing",3],[2,"printing",3],[2,"bambu",3],[2,"bambu p2s",4],[2,"3d printing with the Bambu P2S",4],[2,"p2s",4],[2,"running",1],[2,"ai dramas",4],[2,"k dramas",1],
