@@ -227,5 +227,6 @@ sc = scene()
 open(f"{HERE}/preview.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="1000" height="1040">{subst(sc)}<g transform="translate(250 446) rotate(60)">{CAR}</g></g></svg>')
 open(f"{HERE}/preview-dark.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="1000" height="1040">{subst(sc, True)}</g></svg>')
 tpl = open(f"{HERE}/template.html").read()
-open(f"{HERE}/index.html", "w").write(tpl.replace("/*SCENEVARS*/", css_vars()).replace("<!--SCENE-->", sc).replace("<!--CAR-->", CAR))
+import time
+open(f"{HERE}/index.html", "w").write(tpl.replace("questions.js?v=BUILD", "questions.js?v=" + str(int(time.time()))).replace("/*SCENEVARS*/", css_vars()).replace("<!--SCENE-->", sc).replace("<!--CAR-->", CAR))
 print("built")
