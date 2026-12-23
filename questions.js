@@ -32,10 +32,8 @@ window.DEEP_CUTS_ROUNDS = [
         alias:["city hall","sf city hall","san francisco city hall","city hall sf","cityhall","courthouse","the courthouse","city hall rotunda","rotunda","市政厅","市政廳","市政府","시청"]},
       {t:3, show:"Hoi An", fact:"Where they plan to have wedding outfits tailored.",
         alias:["hoi an","hoian","hoi an vietnam","hoi an ancient town","ancient town","会安","會安","호이안"]},
-      {t:3, show:"Taiwan", fact:"Taipei and Tainan in Jan 2025, and Taipei again in Mar 2026.",
+      {t:3, show:"Taiwan", fact:"Taipei and Tainan in Jan 2025.",
         alias:["taiwan","taipei","tainan","kaohsiung","taichung","jiufen","hualien","taroko","sun moon lake","ximending","台湾","台灣","台北","臺北","台南","臺南","高雄","台中","九份","대만","타이베이"]},
-      {t:3, show:"Thailand", fact:"Bangkok in Mar 2026.",
-        alias:["thailand","bangkok","chiang mai","chiangmai","phuket","krabi","pattaya","koh samui","ko samui","ayutthaya","泰国","泰國","曼谷","清迈","清邁","普吉","태국","방콕"]},
       {t:3, show:"University of Florida", fact:"Victor's alma mater. Go Gators.",
         alias:["university of florida","uf","u of f","florida","gainesville","gators","florida gators","the swamp","佛罗里达","佛羅里達"]},
       {t:4, show:"Filoli", fact:"Where Victor proposed.",
@@ -177,8 +175,8 @@ window.DEEP_CUTS_ROUNDS = [
     hint:"Enter your guess to 1 decimal place, like 6.7 years.",
     answer:9.02, unit:"years", step:"0.1",
     fact:"9.02 years, which is 9 years and 6 days.",
-    /* generous: 9.0 counts as a deep cut, within about 4 months is insider, within a year is local */
-    bands:[{t:4,within:0.05},{t:3,within:0.35},{t:2,within:1.05},{t:1,within:2.55}]}
+    /* Victor's scale: within 0.3 years is a deep cut, within 0.6 insider, within 1 local, anything further is a tourist pick */
+    bands:[{t:4,within:0.3001},{t:3,within:0.6001},{t:2,within:1.0001},{t:1,within:Infinity}]}
 ];
 
 /* Spare rounds you can swap in. Each fact below is something Victor has said; check the wording first.
