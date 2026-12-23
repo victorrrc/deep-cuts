@@ -46,6 +46,7 @@ ol.tracks li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;pad
 ol.tracks span{color:var(--soft);font-size:14px;display:block}
 ol.tracks li.you{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:8px;padding-inline:8px}
 .tier{font-size:14px;color:var(--soft)}
+.key{margin:0 0 18px}.key>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--acc);font-weight:600}.key[open]>summary{margin-bottom:8px}
 .more{margin:-6px 0 18px;font-size:15px}.more summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;align-items:center}.more p{margin:4px 0 0;line-height:1.7}
 .dots{display:flex;gap:6px;margin:10px 0 0}
 .dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
@@ -198,6 +199,8 @@ function render(){
     return;
   }
   const p = S.picks[S.i];
+  S.peek = S.peek || []; S.tries = S.tries || [];
+  const peeked = !!S.peek[S.i], canRetry = p.t<4 && !peeked;
   drive(lenFor(p.t));
   let body;
   if(r.type==="text"){
@@ -206,21 +209,30 @@ function render(){
     const main = r.tiers.filter(tr => !tr.group || tr.show===p.show).sort((x,y)=>x.t-y.t);
     const groups = {}; r.tiers.filter(tr => tr.group).forEach(tr => (groups[tr.group] = groups[tr.group] || []).push(tr));
     const more = Object.entries(groups).map(([g,list]) => `<details class="more"><summary>${esc(g)}: ${list.length} spots also count</summary><p>${list.map(tr => `${esc(tr.show)} <span class="tier">(${TIER[tr.t]})</span>`).join(", ")}</p></details>`).join("");
-    body = `<p>You said <b>${esc(p.guess)}</b>${p.t?".":", which did not get the car moving. Here is every answer on the map."}</p><ol class="tracks">${main.map(row).join("")}</ol>${more}`;
+    const mine = p.show ? r.tiers.find(tr => tr.show===p.show) : null;
+    body = `<p>You said <b>${esc(p.guess)}</b>${p.t?".":", which did not get the car moving."}</p>${mine?`<p><b>${esc(mine.show)}</b>: ${esc(mine.fact)}</p>`:""}
+      <details class="key"${peeked?" open":""}><summary>Show the answer key</summary><ol class="tracks">${main.map(row).join("")}</ol>${more}</details>`;
   } else {
     const off = Math.abs(Number(p.guess) - r.answer);
-    body = `<p>You guessed <b>${esc(p.guess)}</b>. The answer is <b>${r.answer} ${esc(r.unit)}</b>, so you were ${off<0.005?"spot on":"only "+(Math.round(off*100)/100)+" off"}.</p><p>${esc(r.fact)}</p>`;
+    body = `<p>You guessed <b>${esc(p.guess)}</b>.</p>
+      <details class="key"${peeked?" open":""}><summary>Show the answer</summary><p>The answer is <b>${r.answer} ${esc(r.unit)}</b>, so you were ${off<0.005?"spot on":(Math.round(off*100)/100)+" off"}.</p><p>${esc(r.fact)}</p></details>`;
   }
   const last = S.i === ROUNDS.length-1;
   card.innerHTML = `<p class="step">Round ${S.i+1} of ${ROUNDS.length}</p>
     <p class="verdict t${p.t}">${TIER[p.t]}${p.t===4?". All the way down.":""}</p>${body}
-    <button id="nx">${last?"See my rank":"Next round"}</button><div class="dots">${dots}</div>`;
+    ${canRetry?`<p class="note" id="rn">Want to go deeper? Guess again before you open the answers.</p>`:""}
+    <div class="row">${canRetry?`<button class="ghost" id="ga">Guess again</button>`:""}<button id="nx">${last?"See my rank":"Next round"}</button></div><div class="dots">${dots}</div>`;
+  /* opening the answers ends this round's guesses, so nobody retries with the key in view */
+  card.querySelector(".key").addEventListener("toggle", e => { if(!e.target.open || S.peek[S.i]) return;
+    S.peek[S.i] = true; save(); $("ga")?.remove(); $("rn")?.remove(); });
+  $("ga")?.addEventListener("click", () => { S.picks.length = S.i; S.phase = "ask"; save(); render(); });
   $("nx").addEventListener("click", () => { if(last){S.phase="done";} else {S.i++; S.phase="ask";} save(); render(); });
   $("nx").focus({preventScroll:true});
 }
 
 function answer(raw){
   const r = ROUNDS[S.i]; const v = String(raw).trim(); if(!v) return;
+  S.tries = S.tries || []; S.tries[S.i] = (S.tries[S.i]||0) + 1;
   let t = 0, show = null;
   if(r.type==="text"){ const m = matchText(r, v);
     if(m.near){ S.pending = {guess:v.slice(0,60), tr:m.near.show}; S.phase = "confirm"; save(); render(); return; }
@@ -234,7 +246,7 @@ function renderDone(){
   const sc = total(), max = ROUNDS.length*4;
   const rk = [...RANKS].reverse().find(x => sc >= x[0]);
   cancelAnimationFrame(anim); carAt = 0; place(0); drive(sc >= DRIVE_OFF_AT ? XL : RL*(0.03 + 0.95*sc/max));
-  const lines = S.picks.map((p,k)=>`Round ${k+1}: ${TIER[p.t]}`).join("\n");
+  const lines = S.picks.map((p,k)=>`Round ${k+1}: ${TIER[p.t]}${(S.tries?.[k]||1)>1?` (${S.tries[k]} tries)`:""}`).join("\n");
   const share = `Cao Far Can You Go? Victor and Esther\n${rk[1]}, ${sc} of ${max} points\n${lines}`;
   card.innerHTML = `<p class="step">Your rank</p><p class="rank">${esc(rk[1])}</p>
     <p class="score">${sc} of ${max} points</p><p>${esc(rk[2])}</p>
@@ -246,7 +258,7 @@ function renderDone(){
     navigator.clipboard.writeText(share).then(()=>{ $("nt").textContent = "Copied. Paste it to the couple or the group chat."; })
       .catch(()=>{ const s = getSelection(), rg = document.createRange(); rg.selectNodeContents($("sh")); s.removeAllRanges(); s.addRange(rg); $("nt").textContent = "Selected. Copy it from your phone's menu."; });
   });
-  $("ag").addEventListener("click", () => { S = {i:0, picks:[], phase:"ask"}; save(); render(); });
+  $("ag").addEventListener("click", () => { S = {i:0, picks:[], phase:"ask", peek:[], tries:[]}; save(); render(); });
 }
 
 function save(){ window.claude?.hot?.snapshot?.(() => S); }
