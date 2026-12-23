@@ -1,4 +1,4 @@
-/* ===== How Cao Can You Go? question bank =====
+/* ===== Cao Deep Can You Go? question bank =====
    This is the only file you need to edit to change questions and answers.
    Keep 3 rounds for the scoring scale (max 12 points); more rounds also work.
    type "text": guests type an answer. Each tier lists the answers it accepts.
@@ -23,17 +23,19 @@ window.DEEP_CUTS_ROUNDS = [
       {t:2, show:"HL Peninsula", fact:"Where the Chinese banquet happens on Jul 16.",
         alias:["hl peninsula","hl peninsula restaurant","hl peninsula pearl","hl","h l","hl restaurant","peninsula restaurant","south san francisco","south sf","so sf","ssf","dubuque","banquet hall","the banquet","chinese banquet","banquet","dim sum place"]},
       {t:2, show:"Seoul", fact:"They spent a week there in Jan 2025, and it is the first stop on their next trip.",
-        alias:["seoul","seoul korea","korea","south korea","hapjeong","hongdae","hongik","yeonnam","incheon","myeongdong","seongsu","gangnam","itaewon","insadong","首尔","首爾","汉城","韩国","韓國","明洞","서울","한국","명동"]},
+        alias:["seoul","seoul korea","korea","south korea","hapjeong","hongdae","hongik","yeonnam","incheon","myeongdong","seongsu","gangnam","itaewon","insadong","busan","jeju","jeju island","daegu","gyeongju","suwon","首尔","首爾","汉城","韩国","韓國","明洞","釜山","济州","濟州","서울","한국","명동","부산","제주"]},
       {t:2, show:"Japan", fact:"Tokyo, Kyoto and Osaka in Jan 2025.",
-        alias:["japan","tokyo","kyoto","osaka","ginza","shibuya","namba","日本","东京","東京","京都","大阪","일본","도쿄","오사카","교토"]},
-      {t:2, show:"Vietnam", fact:"Saigon and Da Nang are on their next big trip.",
-        alias:["vietnam","viet nam","saigon","sai gon","ho chi minh","ho chi minh city","hcmc","hcm","da nang","danang","越南","西贡","西貢","岘港","峴港","베트남"]},
+        alias:["japan","tokyo","kyoto","osaka","ginza","shibuya","shinjuku","namba","nara","kobe","hokkaido","sapporo","fukuoka","okinawa","hiroshima","nagoya","yokohama","hakone","mount fuji","fuji","日本","东京","東京","京都","大阪","奈良","北海道","沖縄","冲绳","일본","도쿄","오사카","교토"]},
+      {t:2, show:"Vietnam", fact:"Saigon, Hoi An and Da Nang in Mar 2026, and they are going back.",
+        alias:["vietnam","viet nam","saigon","sai gon","ho chi minh","ho chi minh city","hcmc","hcm","da nang","danang","hanoi","ha noi","hue","nha trang","dalat","da lat","phu quoc","ha long","halong","halong bay","ha long bay","sapa","sa pa","mekong","mekong delta","vung tau","can tho","hai phong","quy nhon","ninh binh","mui ne","phan thiet","越南","西贡","西貢","胡志明","岘港","峴港","河内","河內","芽庄","베트남","다낭","호치민","하노이"]},
       {t:3, show:"SF City Hall", fact:"Where they got legally married on Dec 8, 2026.",
         alias:["city hall","sf city hall","san francisco city hall","city hall sf","cityhall","courthouse","the courthouse","city hall rotunda","rotunda","市政厅","市政廳","市政府","시청"]},
       {t:3, show:"Hoi An", fact:"Where they plan to have wedding outfits tailored.",
         alias:["hoi an","hoian","hoi an vietnam","hoi an ancient town","ancient town","会安","會安","호이안"]},
-      {t:3, show:"Taiwan", fact:"Taipei and Tainan in Jan 2025.",
-        alias:["taiwan","taipei","tainan","台湾","台灣","台北","臺北","台南","臺南","대만","타이베이"]},
+      {t:3, show:"Taiwan", fact:"Taipei and Tainan in Jan 2025, and Taipei again in Mar 2026.",
+        alias:["taiwan","taipei","tainan","kaohsiung","taichung","jiufen","hualien","taroko","sun moon lake","ximending","台湾","台灣","台北","臺北","台南","臺南","高雄","台中","九份","대만","타이베이"]},
+      {t:3, show:"Thailand", fact:"Bangkok in Mar 2026.",
+        alias:["thailand","bangkok","chiang mai","chiangmai","phuket","krabi","pattaya","koh samui","ko samui","ayutthaya","泰国","泰國","曼谷","清迈","清邁","普吉","태국","방콕"]},
       {t:3, show:"University of Florida", fact:"Victor's alma mater. Go Gators.",
         alias:["university of florida","uf","u of f","florida","gainesville","gators","florida gators","the swamp","佛罗里达","佛羅里達"]},
       {t:4, show:"Filoli", fact:"Where Victor proposed.",
