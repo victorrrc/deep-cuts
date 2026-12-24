@@ -33,6 +33,12 @@ const cases = [
  [2,"coffee",2],[2,"aeropress",2],[2,"marathon",3],[2,"running marathons",3],[2,"SF marathon",3],[2,"trail running",3],[2,"jogging",2],[2,"gadgets",3],[2,"smart home",3],[2,"esp32",4],[2,"electronics",4],[2,"soldering",4],[2,"eating out",1],[2,"food",1],[2,"wedding planning",1],
  [2,"hiking",1],[2,"nails",3],[2,"Disney",2],[2,"marvel",2],[2,"pokemon",3],[2,"dj",3],[2,"photography",2],
 ];
+// Guests should be able to type any displayed answer verbatim.
+R.forEach((round, i) => {
+  if (round.type === "text") {
+    for (const item of round.tiers) cases.push([i, item.show, item.t]);
+  }
+});
 let bad=0;
 for(const [ri,g,want] of cases){
   let got;
