@@ -223,7 +223,7 @@ globalThis.DEEP_CUTS_ROUNDS = [
   {t:2, show:"Water", fact:"Two points for remembering to hydrate.",
    alias:["water","ice water","iced water","tap water","水","물","nuoc","nước"]},
   {t:1, show:"Something boozy", fact:"Sure. Which one, though?",
-   alias:["alcohol","booze","liquor","hard liquor","drinks","a drink"]},
+   alias:["something boozy","alcohol","booze","liquor","hard liquor","drinks","a drink"]},
 
   /* LOCAL, 2 points. You know them. */
   {t:2, show:"Cocktails", fact:"Getting warm. Theirs has a name.",
