@@ -4,7 +4,7 @@ W = "1"
 SKIN, SKIN_SH = "#fde2cc", "#f1c3a3"
 FACE = "M-10.6 -3 C-10.6 -10 -5.8 -12.2 0 -12.2 C5.8 -12.2 10.6 -10 10.6 -3 C10.6 3.8 6.2 7.8 0 7.8 C-6.2 7.8 -10.6 3.8 -10.6 -3Z"
 
-# Feelings: 0 is the everyday smile. A good guess swaps the face: 2 local, 3 insider, 4 deep cut.
+# Feelings: 0 is the everyday smile. 1 tourist pick keeps it and adds a thumbs up. A good guess swaps the face: 2 local, 3 insider, 4 deep cut.
 # Only the everyday face shows by itself. style.css turns on the one that #car data-mood asks for.
 def mood(n, art): return f'<g class="m m{n}"{"" if n == 0 else ' display="none"'}>{art}</g>'
 def heart(x, y, s, fill="#e23b4e"):
@@ -21,8 +21,14 @@ def flower(x, y, s=1.0, petal="#ffffff", mid="#f2c94c"):
     return f'<g fill="{petal}" stroke="{OL}" stroke-width=".35">{p}</g><circle cx="{x}" cy="{y}" r="{.55*s:.2f}" fill="{mid}"/>'
 
 TUX = "#2a2e38"
+# a closed fist with folded fingers and a short thick thumb, so it can only read as a thumbs up
+SLEEVE = "M7 13 Q13.4 14.6 16.2 9"
+THUMB = (f'<path d="{SLEEVE}" fill="none" stroke="{OL}" stroke-width="5.4"/><path d="{SLEEVE}" fill="none" stroke="{TUX}" stroke-width="3.6"/>'
+    + f'<path d="M14.2 3.2 L14.6 -2.3" stroke="{OL}" stroke-width="4.9"/><rect x="12.3" y="1.2" width="8.6" height="6.9" rx="2.5" fill="{SKIN}" stroke="{OL}" stroke-width=".95"/>'
+    + f'<path d="M14.2 4 L14.6 -2.3" stroke="{SKIN}" stroke-width="3.1"/><path d="M17 3 H20.3 M16.8 4.75 H20.4 M17 6.45 H20.1" fill="none" stroke="#c98d6c" stroke-width=".7"/>')
 PEACE = "M14 2 L12 -5 M15.4 2 L18.4 -4.6"
-V_ARMS = (mood(2, f'<path d="{PEACE}" fill="none" stroke="{OL}" stroke-width="3.7"/>' + arm("M7.2 12.6 Q13.4 12.6 14.6 6.4", 14.7, 3, TUX)   # a peace sign, two fingers well apart
+V_ARMS = (mood(1, THUMB)
+    + mood(2, f'<path d="{PEACE}" fill="none" stroke="{OL}" stroke-width="3.7"/>' + arm("M7.2 12.6 Q13.4 12.6 14.6 6.4", 14.7, 3, TUX)   # a peace sign, two fingers well apart
       + f'<path d="{PEACE}" fill="none" stroke="{SKIN}" stroke-width="2.1"/><path d="M13.4 3.4 Q14.8 4.6 16.2 3.4" fill="none" stroke="#d9a283" stroke-width=".6"/>')
     + mood(4, arm("M7 12.6 Q15 10 15.6 -1.6", 15.8, -4.6, TUX)))           # fist in the air
 V_FACE = (mood(0, f'''<path d="M-7 -5.2 Q-4.8 -6.4 -2.4 -5.6 M2.4 -5.6 Q4.8 -6.4 7 -5.2" fill="none" stroke="#15171c" stroke-width="1.7"/>

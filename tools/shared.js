@@ -61,8 +61,8 @@ function parkAt(sc){
   while(L < RL-40 && !(flat(L) && flat(L-14) && flat(L+14))) L += 5;
   return L;
 }
-/* how the two of them feel: 2 local, 3 insider, 4 deep cut, anything else the everyday smile */
-function feel(t){ if(t >= 2) car.dataset.mood = t; else delete car.dataset.mood; }
+/* how the two of them feel: 1 tourist pick, 2 local, 3 insider, 4 deep cut, anything else the everyday smile */
+function feel(t){ if(t >= 1) car.dataset.mood = t; else delete car.dataset.mood; }
 const SZ = 1.35; /* cable car size on the scene */
 /* camera: "top" is the bridge and the first bends while a question is open. "car" zooms in and rides along,
    "ride" follows at full width, and "bottom" is the flat street,
