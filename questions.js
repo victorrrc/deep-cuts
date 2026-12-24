@@ -57,6 +57,8 @@ globalThis.DEEP_CUTS_ROUNDS = [
         alias:["gainesville","gainesville fl","gainesville fla","gainesville florida","gainesville fl usa","gainesville florida usa","gnv","盖恩斯维尔","蓋恩斯維爾","게인즈빌"]},
       {t:4, group:"Their cities", show:"Holiday or New Port Richey, FL", fact:"A true deep cut.",
         alias:["=holiday","new port richey","new port richey fl","new port richey florida","newport richey","new port richie","newport richie","new port ritchie","new port richy","port richey","port richey fl","port richey florida","npr","npr fl","holiday or new port richey","holiday new port richey","holiday fl","holiday fla","holiday florida","holiday fl usa","holiday florida usa","holiday pasco county"]},
+      {t:4, show:"21st Amendment", fact:"One of their spots.",
+        alias:["21st amendment","21st amendment brewery","21st amendment sf","21st amendment san francisco","21st amendment brewpub","21st amendment bar","21 amendment","21st ammendment","21st amendmant","21st amendement","twenty first amendment","twenty-first amendment","twentyfirst amendment","21a","21 a"]},
       {t:4, show:"Filoli", fact:"Where Victor proposed.",
         alias:["filoli","filoli gardens","filoli garden","filoli estate","filoli historic house","filoli house","filolli","filolie","philoli","fillolli","fililo","woodside","woodside ca","proposal spot","where he proposed","菲洛利"]},
       {t:4, group:"Their SF food faves", show:"Ernest", fact:"New American and seafood.",
