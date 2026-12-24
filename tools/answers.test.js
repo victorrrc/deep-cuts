@@ -15,7 +15,12 @@ const cases = [
  [1,"Vietnamese iced coffee",3],[1,"cà phê sữa đá",3],[1,"ca phe sua da",3],[1,"iced coffee",1],[1,"coffee",1],[1,"ca phe",1],
  [1,"decaf espresso martini",4],[1,"espresso martini",4],[1,"martini",2],[1,"beer",2],[1,"White Claw",2],[1,"white claws",2],[1,"hard seltzer",2],
  [1,"diet pepsi",0],[1,"Pepsi",0],[1,"pepsi zero",0],[1,"百事可乐",0],[1,"Diet Coke",4],[1,"diet cokes",4],[1,"coke light",4],[1,"soda",0],[1,"pop",0],[1,"Coke Zero",4],[1,"Coca-Cola",4],[1,"coke",4],[1,"coke zero sugar",4],
- [1,"Li Po's mai tai slushy",4],[1,"mai tai",2],[1,"HeyTea",3],[1,"hey tea",3],[1,"喜茶",3],[1,"boba",2],[1,"milk tea",2],[1,"aeropress",3],
+ [1,"Li Po's mai tai slushy",4],[1,"mai tai",2],[1,"HeyTea",3],[1,"hey tea",3],[1,"喜茶",3],[1,"boba",2],[1,"soju",2],[1,"Hite",2],[1,"cass",2],[1,"Tsingtao",2],[1,"333",2],[1,"saigon beer",2],[1,"green tea",2],[1,"jasmine tea",2],[1,"oolong",2],[1,"wulong",2],
+ [1,"soy milk",2],[1,"sugarcane juice",2],[1,"nước mía",2],[1,"coconut water",2],[1,"korean drink",2],[1,"chinese tea",2],[1,"rice wine",2],
+ [1,"makgeolli",3],[1,"makegoli",3],[1,"막걸리",3],[1,"baijiu",3],[1,"baiju",3],[1,"moutai",3],[1,"maotai",3],[1,"茅台",3],[1,"bokbunja",3],[1,"baekseju",3],[1,"sikhye",3],[1,"sujeonggwa",3],
+ [1,"banana milk",3],[1,"binggrae",3],[1,"milkis",3],[1,"Milkis soda",3],[0,"holidy",0],[1,"pu-erh",3],[1,"chrysanthemum tea",3],[1,"wang lao ji",3],[1,"sour plum drink",3],[1,"shaoxing wine",3],[1,"rượu đế",3],[1,"ruou nep",3],
+ [1,"trà đá",3],[1,"soda chanh",3],[1,"ruou",2],[1,"rượu",2],[1,"water",0],[1,"wine",0],[1,"tra sen",3],[1,"egg coffee",3],
+ [1,"soda",0],[1,"tea",0],[1,"milk",0],[1,"juice",0],[1,"jasmine milk tea",2],[1,"oolong milk tea",2],[1,"tsingtao beer",2],[1,"mai tai",2],[1,"mao tai",3],[1,"milk tea",2],[1,"aeropress",3],
  [2,"golf",2],[2,"tennis",2],[2,"pickleball",2],[2,"mahjong",3],[2,"cooking",3],[2,"learning vietnamese",3],
  [2,"3d printing",3],[2,"printing",3],[2,"bambu",3],[2,"bambu p2s",4],[2,"3d printing with the Bambu P2S",4],[2,"p2s",4],[2,"running",1],[2,"ai dramas",4],[2,"k dramas",1],
 ];

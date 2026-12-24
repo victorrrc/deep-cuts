@@ -220,7 +220,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
 </main>
 <footer>Nothing you type is saved or sent anywhere.</footer>
 
-<script src="questions.js?v=1798072862"></script>
+<script src="questions.js?v=1798073079"></script>
 <script>
 {
 const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js */
@@ -260,7 +260,7 @@ function matchText(r, raw){
      Short answers allow fewer changes, so "tea" never turns into "sf": up to 5 letters 1, up to 8 letters 2, longer 3 */
   let best = null, bestD = 99;
   for(const tr of byDepth) for(const a of tr.alias){ const n = norm(a);
-    if(CJK.test(n) || n.length<4 || Math.abs(n.length-g.length)>3) continue;
+    if(a[0]==="=" || CJK.test(n) || n.length<4 || Math.abs(n.length-g.length)>3) continue;
     const d = lev(g,n), max = n.length<=5 ? 1 : n.length<=8 ? 2 : 3;
     if(d<=max && d<bestD){ best = tr; bestD = d; } }
   /* a word match ("martini") counts, unless a deeper answer is only a typo away ("esspresso martini") */
