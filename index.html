@@ -85,6 +85,20 @@ details[open]>summary::before{rotate:45deg}
 pre{white-space:pre-wrap;background:var(--field);border-radius:12px;padding:12px;font:15px/1.5 "DM Sans",system-ui,sans-serif;margin:12px 0 0}
 footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
 /* scene */
+/* feelings: riders.py draws a face for each good guess, and #car data-mood picks one (none is the everyday smile) */
+#car[data-mood] .m0,#car[data-mood="4"] .lap{display:none}
+#car[data-mood="2"] .m2,#car[data-mood="3"] .m3,#car[data-mood="4"] .m4{display:inline}
+.hop,.up{transform-box:fill-box;transform-origin:50% 100%}
+@media(prefers-reduced-motion:no-preference){
+[data-mood="2"] .hop{animation:nod .5s ease-in-out 3}
+[data-mood="3"] .hop{animation:jump .45s cubic-bezier(.3,1.6,.6,1) 1}
+[data-mood="4"] .hop{animation:cheer .42s ease-in-out infinite alternate}
+[data-mood="4"] .up{animation:up 1.5s ease-out infinite}
+.hop2{animation-delay:.12s!important}}
+@keyframes nod{50%{transform:translateY(1.4px) rotate(-3deg)}}
+@keyframes jump{0%{transform:none}40%{transform:translateY(-3.4px) scale(.96,1.05)}100%{transform:none}}
+@keyframes cheer{to{transform:translateY(-2.4px)}}
+@keyframes up{0%{opacity:0;transform:translateY(7px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-13px)}}
 .sign rect{fill:#fff;stroke:#1b2433;stroke-width:1}.sign text{font:700 10.5px "DM Sans",system-ui,sans-serif;fill:#1b2433}
 #labels{transition:opacity .4s}
 .cf{transform-box:fill-box;transform-origin:center;animation:fly 1.7s ease-out forwards}
@@ -187,35 +201,45 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
   <rect x="-36" y="-26" width="72" height="34" fill="#efe3cc"/>
   <rect x="-36" y="-26" width="72" height="34" fill="url(#cabin)"/>
   <!-- the couple: drawn in riders.py, raised so the collar, bow tie and shoulders show above the side panel -->
-  <g transform="translate(-11.6 -9) scale(.95)"><g stroke-linejoin="round" stroke-linecap="round">
+  <g class="hop"><g transform="translate(-11.6 -9) scale(.95)"><g stroke-linejoin="round" stroke-linecap="round">
  <path d="M-4 -14 C-15 -11 -18 2 -16.5 16 L16.5 16 C18 2 15 -11 4 -14 Z" fill="#ffffff" opacity=".65"/>
  <path d="M-10.8 -7 C-13.4 -2 -13.6 2 -12.6 5 C-14.6 7 -14.4 10 -13 11.6 C-14.8 13.4 -14 15.8 -11.6 16 L11.6 16 C14 15.8 14.8 13.4 13 11.6 C14.4 10 14.6 7 12.6 5 C13.6 2 13.4 -2 10.8 -7 Z" fill="#5a382b" stroke="#3b2418" stroke-width="1"/>
  <path d="M-12.8 5.6 Q-14.2 8.4 -12.2 10.6 M-12.6 12 Q-13.6 14 -12 15.2 M12.8 5.6 Q14.2 8.4 12.2 10.6 M12.6 12 Q13.6 14 12 15.2" fill="none" stroke="#8a5a45" stroke-width=".8"/>
  <path d="M-8 16 L-8 12 Q-8 7.8 -3.6 7.3 L3.6 7.3 Q8 7.8 8 12 L8 16Z" fill="#fffdf8" stroke="#3b2418" stroke-width="1"/>
  <path d="M-4.6 7.5 Q-2.3 10.4 0 8.6 Q2.3 10.4 4.6 7.5" fill="#fde2cc" stroke="#3b2418" stroke-width=".6"/>
  <path d="M-6 11.6 Q0 10.6 6 11.6" fill="none" stroke="#d9d0c1" stroke-width=".7"/>
+ <g class="m m4" display="none"><path d="M-7 12.6 Q-15 10 -15.8 -.6" fill="none" stroke="#3b2418" stroke-width="5.4"/><path d="M-7 12.6 Q-15 10 -15.8 -.6" fill="none" stroke="#fffdf8" stroke-width="3.6"/><circle cx="-16" cy="-3.4" r="2.4" fill="#fde2cc" stroke="#3b2418" stroke-width=".9"/><g transform="translate(-16 -6.4) scale(1.45)"><path d="M0 0 L-1 4.4 M0 0 L1.4 4.4" stroke="#6f9c74" stroke-width=".8"/><g fill="#ffffff" stroke="#3b2418" stroke-width=".35"><circle cx="-0.86" cy="-0.80" r="0.62"/><circle cx="-1.44" cy="-0.00" r="0.62"/><circle cx="-2.38" cy="-0.31" r="0.62"/><circle cx="-2.38" cy="-1.29" r="0.62"/><circle cx="-1.44" cy="-1.60" r="0.62"/></g><circle cx="-1.7" cy="-0.8" r="0.44" fill="#f2c94c"/><g fill="#f9d4de" stroke="#3b2418" stroke-width=".35"><circle cx="2.34" cy="-1.00" r="0.62"/><circle cx="1.76" cy="-0.20" r="0.62"/><circle cx="0.82" cy="-0.51" r="0.62"/><circle cx="0.82" cy="-1.49" r="0.62"/><circle cx="1.76" cy="-1.80" r="0.62"/></g><circle cx="1.5" cy="-1" r="0.44" fill="#f2c94c"/><g fill="#fff4f0" stroke="#3b2418" stroke-width=".35"><circle cx="0.79" cy="-2.60" r="0.58"/><circle cx="0.24" cy="-1.85" r="0.58"/><circle cx="-0.64" cy="-2.14" r="0.58"/><circle cx="-0.64" cy="-3.06" r="0.58"/><circle cx="0.24" cy="-3.35" r="0.58"/></g><circle cx="0" cy="-2.6" r="0.41" fill="#f2c94c"/></g></g>
  <path d="M-10.6 -3 C-10.6 -10 -5.8 -12.2 0 -12.2 C5.8 -12.2 10.6 -10 10.6 -3 C10.6 3.8 6.2 7.8 0 7.8 C-6.2 7.8 -10.6 3.8 -10.6 -3Z" fill="#fde2cc" stroke="#3b2418" stroke-width="1"/>
  <path d="M-9.4 -5.8 Q0 -3.4 9.4 -5.8 L9.2 -7.2 Q0 -5 -9.2 -7.2Z" fill="#f1c3a3" opacity=".6"/>
  <path d="M3.4 -15.6 C-3.6 -16 -10.6 -12.6 -11.2 -4.6 C-11.3 -2.6 -11 -.6 -10.4 .8 C-9.4 -3.8 -6.2 -7.4 -1.6 -9.2 C1 -10.2 2.8 -12.2 3.4 -15.6 Z" fill="#5a382b" stroke="#3b2418" stroke-width="1"/>
  <path d="M3.4 -15.6 C8.2 -15.2 11.6 -11.2 11.3 -5 C11.2 -3 10.9 -1.2 10.4 .2 C9.8 -3.8 8.2 -7.6 5.6 -9.6 C4.2 -10.8 3.5 -12.6 3.4 -15.6 Z" fill="#5a382b" stroke="#3b2418" stroke-width="1"/>
  <path d="M-7.6 -11 Q-3.4 -14.6 1.6 -14.6" fill="none" stroke="#a7745a" stroke-width="1.2"/><path d="M6 -13.4 Q8.6 -11.6 9.6 -8.6" fill="none" stroke="#a7745a" stroke-width=".9"/>
  <g fill="#ffffff" stroke="#3b2418" stroke-width=".35"><circle cx="-6.20" cy="-12.20" r="0.74"/><circle cx="-6.89" cy="-11.25" r="0.74"/><circle cx="-8.01" cy="-11.61" r="0.74"/><circle cx="-8.01" cy="-12.79" r="0.74"/><circle cx="-6.89" cy="-13.15" r="0.74"/></g><circle cx="-7.2" cy="-12.2" r="0.52" fill="#f2c94c"/><g fill="#f9d4de" stroke="#3b2418" stroke-width=".35"><circle cx="-3.71" cy="-14.20" r="0.66"/><circle cx="-4.32" cy="-13.35" r="0.66"/><circle cx="-5.32" cy="-13.68" r="0.66"/><circle cx="-5.32" cy="-14.72" r="0.66"/><circle cx="-4.32" cy="-15.05" r="0.66"/></g><circle cx="-4.6" cy="-14.2" r="0.47" fill="#f2c94c"/><g fill="#ffffff" stroke="#3b2418" stroke-width=".35"><circle cx="-1.01" cy="-15.10" r="0.58"/><circle cx="-1.56" cy="-14.35" r="0.58"/><circle cx="-2.44" cy="-14.64" r="0.58"/><circle cx="-2.44" cy="-15.56" r="0.58"/><circle cx="-1.56" cy="-15.85" r="0.58"/></g><circle cx="-1.8" cy="-15.1" r="0.41" fill="#f2c94c"/>
- <path d="M-7.2 -4.2 Q-4.8 -5.7 -2.4 -4.6 M2.4 -4.6 Q4.8 -5.7 7.2 -4.2" fill="none" stroke="#4a2f27" stroke-width="1.25"/>
- <ellipse cx="-4.4" cy=".3" rx="2.35" ry="2.85" fill="#3b2418"/><ellipse cx="4.4" cy=".3" rx="2.35" ry="2.85" fill="#3b2418"/>
- <ellipse cx="-4.4" cy="1" rx="1.55" ry="1.85" fill="#7a4a33"/><ellipse cx="4.4" cy="1" rx="1.55" ry="1.85" fill="#7a4a33"/>
- <circle cx="-3.6" cy="-.8" r=".95" fill="#fff"/><circle cx="5.2" cy="-.8" r=".95" fill="#fff"/><circle cx="-5" cy="1.9" r=".42" fill="#fff"/><circle cx="3.8" cy="1.9" r=".42" fill="#fff"/>
- <path d="M-7 -.9 Q-4.4 -3.6 -1.8 -1.2 M1.8 -1.2 Q4.4 -3.6 7 -.9" fill="none" stroke="#3b2418" stroke-width="1.1"/>
- <path d="M-6.9 -1.1 L-7.5 -1.5 M6.9 -1.1 L7.5 -1.5" stroke="#3b2418" stroke-width=".6"/>
- <path d="M-1.4 4.6 Q0 5.8 1.4 4.6" fill="none" stroke="#8c3c3f" stroke-width=".95"/>
+ <g class="m m0"><path d="M-7.2 -4.2 Q-4.8 -5.7 -2.4 -4.6 M2.4 -4.6 Q4.8 -5.7 7.2 -4.2" fill="none" stroke="#4a2f27" stroke-width="1.25"/>
+<ellipse cx="-4.4" cy=".3" rx="2.35" ry="2.85" fill="#3b2418"/><ellipse cx="4.4" cy=".3" rx="2.35" ry="2.85" fill="#3b2418"/>
+<ellipse cx="-4.4" cy="1" rx="1.55" ry="1.85" fill="#7a4a33"/><ellipse cx="4.4" cy="1" rx="1.55" ry="1.85" fill="#7a4a33"/>
+<circle cx="-3.6" cy="-.8" r=".95" fill="#fff"/><circle cx="5.2" cy="-.8" r=".95" fill="#fff"/><circle cx="-5" cy="1.9" r=".42" fill="#fff"/><circle cx="3.8" cy="1.9" r=".42" fill="#fff"/>
+<path d="M-7 -.9 Q-4.4 -3.6 -1.8 -1.2 M1.8 -1.2 Q4.4 -3.6 7 -.9" fill="none" stroke="#3b2418" stroke-width="1.1"/>
+<path d="M-6.9 -1.1 L-7.5 -1.5 M6.9 -1.1 L7.5 -1.5" stroke="#3b2418" stroke-width=".6"/>
+<path d="M-1.4 4.6 Q0 5.8 1.4 4.6" fill="none" stroke="#8c3c3f" stroke-width=".95"/></g><g class="m m2" display="none"><path d="M-7.2 -4.6 Q-4.8 -6.1 -2.4 -5 M2.4 -5 Q4.8 -6.1 7.2 -4.6" fill="none" stroke="#4a2f27" stroke-width="1.25"/>
+ <path d="M-6.9 1.2 Q-4.5 -2.8 -2.1 1.2 M2.1 1.2 Q4.5 -2.8 6.9 1.2" fill="none" stroke="#3b2418" stroke-width="1.5"/><path d="M-6.8 .8 L-7.9 .1 M6.8 .8 L7.9 .1" stroke="#3b2418" stroke-width=".7"/>
+ <path d="M-2.7 3.6 Q0 4.5 2.7 3.6 Q2.29 6.5 0 6.5 Q-2.29 6.5 -2.7 3.6Z" fill="#7c2630" stroke="#3b2418" stroke-width=".7"/><path d="M-2.16 3.95 Q0 4.7 2.16 3.95 L1.84 4.75 Q0 5.4 -1.84 4.75Z" fill="#fff"/><ellipse cx="0" cy="5.75" rx="1.22" ry=".7" fill="#f08a8f"/></g><g class="m m3" display="none"><path d="M-7.2 -6.2 Q-4.8 -8 -2.4 -6.8 M2.4 -6.8 Q4.8 -8 7.2 -6.2" fill="none" stroke="#4a2f27" stroke-width="1.25"/>
+ <ellipse cx="-4.5" cy="-.3" rx="2.75" ry="3.3" fill="#fff" stroke="#3b2418" stroke-width=".9"/><ellipse cx="4.5" cy="-.3" rx="2.75" ry="3.3" fill="#fff" stroke="#3b2418" stroke-width=".9"/>
+ <circle cx="-4.4" cy="0" r="1.6" fill="#5b3322"/><circle cx="4.6" cy="0" r="1.6" fill="#5b3322"/><circle cx="-3.8" cy="-.7" r=".6" fill="#fff"/><circle cx="5.2" cy="-.7" r=".6" fill="#fff"/>
+ <path d="M-7.1 -1.9 L-8.1 -2.7 M7.1 -1.9 L8.1 -2.7" stroke="#3b2418" stroke-width=".7"/>
+ <ellipse cx="0" cy="5.2" rx="1.35" ry="1.7" fill="#7c2630" stroke="#3b2418" stroke-width=".7"/></g><g class="m m4" display="none"><path d="M-7.2 -5.2 Q-4.8 -6.7 -2.4 -5.6 M2.4 -5.6 Q4.8 -6.7 7.2 -5.2" fill="none" stroke="#4a2f27" stroke-width="1.25"/>
+ <path transform="translate(-4.6 -0.3) scale(1.05)" d="M0 3.2 C-4.6 -.2 -3.2 -3.6 -1 -3.2 Q-.2 -3 0 -2 Q.2 -3 1 -3.2 C3.2 -3.6 4.6 -.2 0 3.2Z" fill="#e23b4e"/><path transform="translate(4.6 -0.3) scale(1.05)" d="M0 3.2 C-4.6 -.2 -3.2 -3.6 -1 -3.2 Q-.2 -3 0 -2 Q.2 -3 1 -3.2 C3.2 -3.6 4.6 -.2 0 3.2Z" fill="#e23b4e"/><circle cx="-5.8" cy="-1.8" r=".6" fill="#fff" opacity=".9"/><circle cx="3.4" cy="-1.8" r=".6" fill="#fff" opacity=".9"/>
+ <path d="M-3.6 3.3 Q0 4.2 3.6 3.3 Q3.06 7.1 0 7.1 Q-3.06 7.1 -3.6 3.3Z" fill="#7c2630" stroke="#3b2418" stroke-width=".7"/><path d="M-2.88 3.65 Q0 4.4 2.88 3.65 L2.45 4.449999999999999 Q0 5.1 -2.45 4.449999999999999Z" fill="#fff"/><ellipse cx="0" cy="6.35" rx="1.62" ry=".7" fill="#f08a8f"/></g>
  <ellipse cx="-7.4" cy="3.6" rx="2.5" ry="1.4" fill="#f4a0a0" opacity=".7"/><ellipse cx="7.4" cy="3.6" rx="2.5" ry="1.4" fill="#f4a0a0" opacity=".7"/>
- <g transform="translate(-3.6 11.6)"><path d="M0 0 L-1 4.4 M0 0 L1.4 4.4" stroke="#6f9c74" stroke-width=".8"/><g fill="#ffffff" stroke="#3b2418" stroke-width=".35"><circle cx="-0.86" cy="-0.80" r="0.62"/><circle cx="-1.44" cy="-0.00" r="0.62"/><circle cx="-2.38" cy="-0.31" r="0.62"/><circle cx="-2.38" cy="-1.29" r="0.62"/><circle cx="-1.44" cy="-1.60" r="0.62"/></g><circle cx="-1.7" cy="-0.8" r="0.44" fill="#f2c94c"/><g fill="#f9d4de" stroke="#3b2418" stroke-width=".35"><circle cx="2.34" cy="-1.00" r="0.62"/><circle cx="1.76" cy="-0.20" r="0.62"/><circle cx="0.82" cy="-0.51" r="0.62"/><circle cx="0.82" cy="-1.49" r="0.62"/><circle cx="1.76" cy="-1.80" r="0.62"/></g><circle cx="1.5" cy="-1" r="0.44" fill="#f2c94c"/><g fill="#fff4f0" stroke="#3b2418" stroke-width=".35"><circle cx="0.79" cy="-2.60" r="0.58"/><circle cx="0.24" cy="-1.85" r="0.58"/><circle cx="-0.64" cy="-2.14" r="0.58"/><circle cx="-0.64" cy="-3.06" r="0.58"/><circle cx="0.24" cy="-3.35" r="0.58"/></g><circle cx="0" cy="-2.6" r="0.41" fill="#f2c94c"/></g>
-</g></g>
-  <g transform="translate(11.6 -9) scale(.95)"><g stroke-linejoin="round" stroke-linecap="round">
+ <g class="lap" transform="translate(-3.6 11.6)"><path d="M0 0 L-1 4.4 M0 0 L1.4 4.4" stroke="#6f9c74" stroke-width=".8"/><g fill="#ffffff" stroke="#3b2418" stroke-width=".35"><circle cx="-0.86" cy="-0.80" r="0.62"/><circle cx="-1.44" cy="-0.00" r="0.62"/><circle cx="-2.38" cy="-0.31" r="0.62"/><circle cx="-2.38" cy="-1.29" r="0.62"/><circle cx="-1.44" cy="-1.60" r="0.62"/></g><circle cx="-1.7" cy="-0.8" r="0.44" fill="#f2c94c"/><g fill="#f9d4de" stroke="#3b2418" stroke-width=".35"><circle cx="2.34" cy="-1.00" r="0.62"/><circle cx="1.76" cy="-0.20" r="0.62"/><circle cx="0.82" cy="-0.51" r="0.62"/><circle cx="0.82" cy="-1.49" r="0.62"/><circle cx="1.76" cy="-1.80" r="0.62"/></g><circle cx="1.5" cy="-1" r="0.44" fill="#f2c94c"/><g fill="#fff4f0" stroke="#3b2418" stroke-width=".35"><circle cx="0.79" cy="-2.60" r="0.58"/><circle cx="0.24" cy="-1.85" r="0.58"/><circle cx="-0.64" cy="-2.14" r="0.58"/><circle cx="-0.64" cy="-3.06" r="0.58"/><circle cx="0.24" cy="-3.35" r="0.58"/></g><circle cx="0" cy="-2.6" r="0.41" fill="#f2c94c"/></g><g class="m m3" display="none"><path d="M-7.77 15 L-7.4 8.4" stroke="#3b2418" stroke-width="4.6"/><path d="M-7.77 15 L-7.4 8.4" stroke="#fffdf8" stroke-width="3"/><ellipse cx="-7.25" cy="5.6" rx="2" ry="2.5" fill="#fde2cc" stroke="#3b2418" stroke-width=".85"/><path d="M7.77 15 L7.4 8.4" stroke="#3b2418" stroke-width="4.6"/><path d="M7.77 15 L7.4 8.4" stroke="#fffdf8" stroke-width="3"/><ellipse cx="7.25" cy="5.6" rx="2" ry="2.5" fill="#fde2cc" stroke="#3b2418" stroke-width=".85"/></g>
+</g></g></g>
+  <g class="hop hop2"><g transform="translate(11.6 -9) scale(.95)"><g stroke-linejoin="round" stroke-linecap="round">
  <path d="M-8.4 16 L-8.4 12 Q-8.4 7.6 -3.8 7.1 L3.8 7.1 Q8.4 7.6 8.4 12 L8.4 16Z" fill="#2a2e38" stroke="#3b2418" stroke-width="1"/>
  <path d="M-3 7.2 L0 14.6 L3 7.2Z" fill="#ffffff" stroke="#3b2418" stroke-width=".6"/>
  <path d="M-3 7.2 L-1.2 12.6 L-4.2 10Z M3 7.2 L1.2 12.6 L4.2 10Z" fill="#3c414e" stroke="#3b2418" stroke-width=".5"/>
  <path d="M-2.7 7.9 L0 9 L-2.7 10.1Z M2.7 7.9 L0 9 L2.7 10.1Z" fill="#15171c"/><circle cx="0" cy="9" r=".75" fill="#15171c"/>
  <circle cx="-5.6" cy="11" r="1" fill="#ffffff" stroke="#3b2418" stroke-width=".35"/>
+ <g class="m m2" display="none"><path d="M14 2 L12 -5 M15.4 2 L18.4 -4.6" fill="none" stroke="#3b2418" stroke-width="3.7"/><path d="M7.2 12.6 Q13.4 12.6 14.6 6.4" fill="none" stroke="#3b2418" stroke-width="5.4"/><path d="M7.2 12.6 Q13.4 12.6 14.6 6.4" fill="none" stroke="#2a2e38" stroke-width="3.6"/><circle cx="14.7" cy="3" r="2.4" fill="#fde2cc" stroke="#3b2418" stroke-width=".9"/><path d="M14 2 L12 -5 M15.4 2 L18.4 -4.6" fill="none" stroke="#fde2cc" stroke-width="2.1"/><path d="M13.4 3.4 Q14.8 4.6 16.2 3.4" fill="none" stroke="#d9a283" stroke-width=".6"/></g><g class="m m4" display="none"><path d="M7 12.6 Q15 10 15.6 -1.6" fill="none" stroke="#3b2418" stroke-width="5.4"/><path d="M7 12.6 Q15 10 15.6 -1.6" fill="none" stroke="#2a2e38" stroke-width="3.6"/><circle cx="15.8" cy="-4.6" r="2.4" fill="#fde2cc" stroke="#3b2418" stroke-width=".9"/></g>
  <circle cx="-10.5" cy="-1.6" r="2.3" fill="#fde2cc" stroke="#3b2418" stroke-width="1"/><circle cx="10.5" cy="-1.6" r="2.3" fill="#fde2cc" stroke="#3b2418" stroke-width="1"/>
  <path d="M-10.8 -2.4 Q-10 -1.4 -10.8 -.6 M10.8 -2.4 Q10 -1.4 10.8 -.6" fill="none" stroke="#d9a283" stroke-width=".6"/>
  <path d="M-10.6 -3 C-10.6 -10 -5.8 -12.2 0 -12.2 C5.8 -12.2 10.6 -10 10.6 -3 C10.6 3.8 6.2 7.8 0 7.8 C-6.2 7.8 -10.6 3.8 -10.6 -3Z" fill="#fde2cc" stroke="#3b2418" stroke-width="1"/>
@@ -224,14 +248,23 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
    C8.6 -8.4 7.4 -9.2 6.4 -9.4 C5.6 -8.2 4.8 -7.4 3.6 -7 C3.4 -8.2 2.6 -9.2 1.6 -9.6 C.4 -8 -1.6 -6.8 -3.8 -6.2 C-3.4 -7.4 -3.6 -8.4 -4.2 -9.2 C-5.6 -7.4 -7.4 -6 -9.6 -4.6 L-9.7 -2.4 Z" fill="#23262e" stroke="#3b2418" stroke-width="1"/>
  <path d="M-7.4 -12.6 Q-3.4 -14.8 1.6 -14.4" fill="none" stroke="#6a7284" stroke-width="1.2"/>
  <path d="M-6.4 -9.6 Q-4.4 -11.2 -1.6 -11.6 M.6 -10 Q2.4 -11.6 4.6 -12" fill="none" stroke="#4a5162" stroke-width=".7"/>
- <path d="M-7 -5.2 Q-4.8 -6.4 -2.4 -5.6 M2.4 -5.6 Q4.8 -6.4 7 -5.2" fill="none" stroke="#15171c" stroke-width="1.7"/>
+ <g class="m m0"><path d="M-7 -5.2 Q-4.8 -6.4 -2.4 -5.6 M2.4 -5.6 Q4.8 -6.4 7 -5.2" fill="none" stroke="#15171c" stroke-width="1.7"/>
  <path d="M-6.2 -.4 Q-4.7 -2.2 -3.2 -.4 M3.2 -.4 Q4.7 -2.2 6.2 -.4" fill="none" stroke="#3b2418" stroke-width="1.1"/>
+ <path d="M-2 4.2 Q0 5.8 2 4.2" fill="none" stroke="#7a3437" stroke-width="1"/></g><g class="m m2" display="none"><path d="M-7 -5.4 Q-4.8 -6.8 -2.4 -5.8 M2.4 -5.8 Q4.8 -6.8 7 -5.4" fill="none" stroke="#15171c" stroke-width="1.7"/>
+ <circle cx="-4.6" cy="-.6" r="1.75" fill="#15171c"/><circle cx="4.8" cy="-.6" r="1.75" fill="#15171c"/><circle cx="-4" cy="-1.3" r=".62" fill="#fff"/><circle cx="5.4" cy="-1.3" r=".62" fill="#fff"/>
+ <path d="M-3 3.5 Q0 4.4 3 3.5 Q2.55 6.5 0 6.5 Q-2.55 6.5 -3 3.5Z" fill="#7c2630" stroke="#3b2418" stroke-width=".7"/><path d="M-2.40 3.85 Q0 4.6 2.40 3.85 L2.04 4.65 Q0 5.3 -2.04 4.65Z" fill="#fff"/><ellipse cx="0" cy="5.75" rx="1.35" ry=".7" fill="#f08a8f"/></g><g class="m m3" display="none"><path d="M-7.2 -6.9 Q-4.8 -9 -2.4 -7.8 M2.4 -7.8 Q4.8 -9 7.2 -7.2" fill="none" stroke="#fde2cc" stroke-width="3.4"/>
+ <path d="M-7.2 -7.2 Q-4.8 -9 -2.4 -7.8 M2.4 -7.8 Q4.8 -9 7.2 -7.2" fill="none" stroke="#15171c" stroke-width="1.7"/>
+ <circle cx="-4.7" cy="-.7" r="2.35" fill="#fff"/><circle cx="4.7" cy="-.7" r="2.35" fill="#fff"/><circle cx="-4.6" cy="-.6" r="1.05" fill="#15171c"/><circle cx="4.8" cy="-.6" r="1.05" fill="#15171c"/>
+ <ellipse cx="0" cy="4.9" rx="1.55" ry="1.95" fill="#7c2630" stroke="#3b2418" stroke-width=".7"/><ellipse cx="0" cy="5.9" rx=".85" ry=".6" fill="#f08a8f"/></g><g class="m m4" display="none"><path d="M-7.2 -5.8 Q-4.8 -7.4 -2.4 -6 M2.4 -6 Q4.8 -7.4 7.2 -5.8" fill="none" stroke="#15171c" stroke-width="1.7"/>
+ <path d="M-6.3 -2 L-3.4 -.6 L-6.3 .8 M6.3 -2 L3.4 -.6 L6.3 .8" fill="none" stroke="#3b2418" stroke-width="1.15"/>
+ <path d="M-3.9 2.9 Q0 3.8 3.9 2.9 Q3.31 7 0 7 Q-3.31 7 -3.9 2.9Z" fill="#7c2630" stroke="#3b2418" stroke-width=".7"/><path d="M-3.12 3.25 Q0 4.0 3.12 3.25 L2.65 4.05 Q0 4.7 -2.65 4.05Z" fill="#fff"/><ellipse cx="0" cy="6.25" rx="1.75" ry=".7" fill="#f08a8f"/></g>
  <g fill="#ffffff" fill-opacity=".15" stroke="#15171c" stroke-width="1.35"><rect x="-8.1" y="-3.4" width="6.8" height="5.4" rx="2.3"/><rect x="1.3" y="-3.4" width="6.8" height="5.4" rx="2.3"/></g>
  <path d="M-1.3 -1.8 H1.3 M-8.1 -1.6 L-9.9 -2 M8.1 -1.6 L9.9 -2" stroke="#15171c" stroke-width="1.2" fill="none"/>
  <path d="M-.5 2.6 Q0 3 .5 2.6" fill="none" stroke="#d9a283" stroke-width=".6"/>
- <path d="M-2 4.2 Q0 5.8 2 4.2" fill="none" stroke="#7a3437" stroke-width="1"/>
  <ellipse cx="-7.4" cy="3.4" rx="2.5" ry="1.4" fill="#f4a0a0" opacity=".65"/><ellipse cx="7.4" cy="3.4" rx="2.5" ry="1.4" fill="#f4a0a0" opacity=".65"/>
-</g></g>
+ <g class="m m4" display="none"><path d="M-9 1.6 C-10.7 4 -10.4 5.6 -9 5.6 C-7.6 5.6 -7.3 4 -9 1.6Z" fill="#7cc7f0" stroke="#3f8fbf" stroke-width=".45"/><path d="M9 1.6 C7.3 4 7.6 5.6 9 5.6 C10.4 5.6 10.7 4 9 1.6Z" fill="#7cc7f0" stroke="#3f8fbf" stroke-width=".45"/></g>
+</g></g></g>
+  <g class="m m2" display="none"><path transform="translate(-29 -17) scale(1.05)" d="M0 -4 Q.6 -.6 4 0 Q.6 .6 0 4 Q-.6 .6 -4 0 Q-.6 -.6 0 -4Z" fill="#f2c94c" stroke="#fff" stroke-width=".7"/><path transform="translate(-24.6 -21.4) scale(0.6)" d="M0 -4 Q.6 -.6 4 0 Q.6 .6 0 4 Q-.6 .6 -4 0 Q-.6 -.6 0 -4Z" fill="#f2c94c" stroke="#fff" stroke-width=".7"/><path transform="translate(30 -20) scale(0.8)" d="M0 -4 Q.6 -.6 4 0 Q.6 .6 0 4 Q-.6 .6 -4 0 Q-.6 -.6 0 -4Z" fill="#f2c94c" stroke="#fff" stroke-width=".7"/></g><g class="m m3" display="none"><g stroke-linecap="round"><g transform="translate(-29.4 -15.5) rotate(-16)"><path d="M0 -4.4 L0 1" stroke="#fff" stroke-width="4.4"/><circle cy="4.4" r="2.2" fill="#fff"/><path d="M0 -4.4 L0 1" stroke="#c0362c" stroke-width="2.5"/><circle cy="4.4" r="1.35" fill="#c0362c"/></g><g transform="translate(29.4 -15.5) rotate(16)"><path d="M0 -4.4 L0 1" stroke="#fff" stroke-width="4.4"/><circle cy="4.4" r="2.2" fill="#fff"/><path d="M0 -4.4 L0 1" stroke="#c0362c" stroke-width="2.5"/><circle cy="4.4" r="1.35" fill="#c0362c"/></g></g></g>
   <!-- car body: open sides with posts, red lower panel, cream roof -->
   <g fill="#7a4b2f"><rect x="-37" y="-26" width="2.6" height="33" rx=".9"/><rect x="34.4" y="-26" width="2.6" height="33" rx=".9"/></g>
   <g fill="#9a6440"><rect x="-36.4" y="-26" width=".8" height="33"/><rect x="35" y="-26" width=".8" height="33"/></g>
@@ -248,6 +281,7 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
   <rect x="36.6" y="-4" width="3.2" height="4.4" rx="1.1" fill="#fff4c2" stroke="#c9a640" stroke-width=".4"/>
   <rect x="-39.8" y="-2" width="2.2" height="3.6" rx=".8" fill="#e8636a"/>
   <path d="M-46 22 H46" stroke="#2e2622" stroke-width="1.7" stroke-linecap="round"/>
+  <g class="m m4" display="none"><g class="up" style="animation-delay:0s"><path transform="translate(-24 -47) scale(1.7)" d="M0 3.2 C-4.6 -.2 -3.2 -3.6 -1 -3.2 Q-.2 -3 0 -2 Q.2 -3 1 -3.2 C3.2 -3.6 4.6 -.2 0 3.2Z" fill="#e23b4e"/></g><g class="up" style="animation-delay:0.5s"><path transform="translate(-7 -52) scale(1.25)" d="M0 3.2 C-4.6 -.2 -3.2 -3.6 -1 -3.2 Q-.2 -3 0 -2 Q.2 -3 1 -3.2 C3.2 -3.6 4.6 -.2 0 3.2Z" fill="#f07f97"/></g><g class="up" style="animation-delay:0.25s"><path transform="translate(12 -48) scale(1.9)" d="M0 3.2 C-4.6 -.2 -3.2 -3.6 -1 -3.2 Q-.2 -3 0 -2 Q.2 -3 1 -3.2 C3.2 -3.6 4.6 -.2 0 3.2Z" fill="#e23b4e"/></g><g class="up" style="animation-delay:0.75s"><path transform="translate(28 -51) scale(1.3)" d="M0 3.2 C-4.6 -.2 -3.2 -3.6 -1 -3.2 Q-.2 -3 0 -2 Q.2 -3 1 -3.2 C3.2 -3.6 4.6 -.2 0 3.2Z" fill="#f07f97"/></g></g>
  </g>
  </g>
 </g>
@@ -261,7 +295,7 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
 </main>
 <footer>Nothing you type is saved or sent anywhere.</footer>
 
-<script src="questions.js?v=1798078390"></script>
+<script src="questions.js?v=1798097635"></script>
 <script>
 {
 /* keeps letters in any script, so Chinese, Korean and Vietnamese answers work too */
@@ -355,15 +389,19 @@ function parkAt(sc){
   while(L < RL-40 && !(flat(L) && flat(L-14) && flat(L+14))) L += 5;
   return L;
 }
+/* how the two of them feel: 2 local, 3 insider, 4 deep cut, anything else the everyday smile */
+function feel(t){ if(t >= 2) car.dataset.mood = t; else delete car.dataset.mood; }
 const SZ = 1.35; /* cable car size on the scene */
 /* camera: "top" is the bridge and the first bends while a question is open. "car" zooms in and rides along,
-   "ride" follows at full width, and "bottom" is the flat street */
-const svgEl = car.ownerSVGElement, title = document.querySelector(".title"), TOP = -84, W = 500, H = 604, ZOOM_W = 250;
+   "ride" follows at full width, and "bottom" is the flat street,
+   "cheer" is a closer look at the two of them back on that street */
+const svgEl = car.ownerSVGElement, title = document.querySelector(".title"), TOP = -84, W = 500, H = 604, ZOOM_W = 250, CHEER_W = 300, PARK = 200;
 let cam = {x:0, y:TOP, w:W, h:H}, camGoal = "top", camRaf = 0, camT = 0, anim = 0, carAt = 0, arriveTier = null;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function camTarget(){
   if(camGoal === "top") return {x:0, y:TOP, w:W, h:H};
   if(camGoal === "bottom") return {x:0, y:BOTTOM-H, w:W, h:H};
+  if(camGoal === "cheer") return {x:PARK-CHEER_W/2, y:BOTTOM-CHEER_W*H/W, w:CHEER_W, h:CHEER_W*H/W};
   const a = exit.getPointAtLength(clamp(carAt, 0, XL-1)), w = camGoal === "car" ? ZOOM_W : W, h = w*H/W;
   return {x: clamp(a.x - w/2, 0, W-w), y: clamp(a.y - h*.56, TOP, BOTTOM-h), w, h};
 }
@@ -410,6 +448,7 @@ function tag(x, y, name){
   return `<g class="tag"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="-13" width="${w.toFixed(1)}" height="23" rx="11.5" fill="#fffaf2" stroke="#2a1c17" stroke-opacity=".18"/><text y="3" text-anchor="middle">${name}</text></g></g>`;
 }
 function arrive(){
+  feel(arriveTier);
   if(reduce) return;
   const a = exit.getPointAtLength(Math.max(0, Math.min(carAt, XL-1)));
   $("fx").innerHTML = `<circle class="ping" cx="${a.x.toFixed(1)}" cy="${(a.y-30).toFixed(1)}" r="34"/>`;
@@ -423,20 +462,22 @@ function clearFx(){ for(const id of ["confetti","fx","fx2"]) $(id).innerHTML = "
 function drive(to){
   cancelAnimationFrame(anim); clearFx();
   const from = carAt, off = to >= XL - 1;
+  feel(off && arriveTier); /* a deep cut has them cheering all the way down; a normal stop gets its reaction on arrival */
   /* a normal stop rolls slowly for suspense; a deep cut is quicker so it never drags */
   const dur = reduce ? 0 : (off ? 3000 : 1300 + Math.abs(to-from)*3), t0 = performance.now();
   /* a normal stop creeps into place; a deep cut speeds up and keeps going off the screen */
   const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2);
   const tick = now => { const k = dur ? Math.max(0, Math.min(1,(now-t0)/dur)) : 1; carAt = from + (to-from)*ease(k); place(carAt);
     if(k<1) anim = requestAnimationFrame(tick);
-    else if(off){ camTo("bottom"); confetti(); if(arriveTier == null) parade(); } /* pull back to the street once the car is gone */
+    else if(off){ camTo("bottom"); confetti(); parade(); } /* pull back to the street once the car is gone, and bring them back cheering */
     else if(to > 0) arrive(); };
   anim = requestAnimationFrame(tick);
 }
-function atTop(){ cancelAnimationFrame(anim); clearFx(); carAt = 0; place(0); }
-/* Inner circle or better brings the couple back for a victory lap along the bottom street */
+function atTop(){ cancelAnimationFrame(anim); clearFx(); feel(0); carAt = 0; place(0); }
+/* a deep cut, or a final rank of Inner circle or better, brings the couple back for a lap along the bottom street */
 function parade(){
-  const t0 = performance.now() + (reduce ? 0 : 500), x1 = 200;
+  feel(4); if(arriveTier === 4) camTo("cheer");
+  const t0 = performance.now() + (reduce ? 0 : 500), x1 = PARK;
   const roll = now => { const k = reduce ? 1 : Math.max(0, Math.min(1, (now-t0)/2600)), e = 1-(1-k)**3;
     car.setAttribute("transform", `translate(${(-80 + (x1+80)*e).toFixed(1)} ${STREET+28}) scale(${SZ})`);
     if(k<1) anim = requestAnimationFrame(roll); };

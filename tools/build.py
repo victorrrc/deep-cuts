@@ -258,8 +258,9 @@ CAR = f"""<g id="car">
   <rect x="-36" y="-26" width="72" height="34" fill="#efe3cc"/>
   <rect x="-36" y="-26" width="72" height="34" fill="url(#cabin)"/>
   <!-- the couple: drawn in riders.py, raised so the collar, bow tie and shoulders show above the side panel -->
-  <g transform="translate(-11.6 -9) scale(.95)">{riders.ESTHER}</g>
-  <g transform="translate(11.6 -9) scale(.95)">{riders.VICTOR}</g>
+  <g class="hop"><g transform="translate(-11.6 -9) scale(.95)">{riders.ESTHER}</g></g>
+  <g class="hop hop2"><g transform="translate(11.6 -9) scale(.95)">{riders.VICTOR}</g></g>
+  {riders.MARKS}
   <!-- car body: open sides with posts, red lower panel, cream roof -->
   <g fill="#7a4b2f">{"".join(f'<rect x="{x}" y="-26" width="2.6" height="33" rx=".9"/>' for x in (-37, 34.4))}</g>
   <g fill="#9a6440">{"".join(f'<rect x="{x}" y="-26" width=".8" height="33"/>' for x in (-36.4, 35))}</g>
@@ -276,6 +277,7 @@ CAR = f"""<g id="car">
   <rect x="36.6" y="-4" width="3.2" height="4.4" rx="1.1" fill="#fff4c2" stroke="#c9a640" stroke-width=".4"/>
   <rect x="-39.8" y="-2" width="2.2" height="3.6" rx=".8" fill="#e8636a"/>
   <path d="M-46 22 H46" stroke="#2e2622" stroke-width="1.7" stroke-linecap="round"/>
+  {riders.HEARTS}
  </g>
  </g>
 </g>"""

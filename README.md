@@ -28,6 +28,6 @@ Everything in `tools/` builds `index.html`. Edit there, not in `index.html`.
 - `style.css` colors, type and layout
 - `shared.js` card pieces, ranks and the moving scene
 - `site.js` the game flow, `match.js` how guesses are matched
-- `build.py` draws the street (change `LEGS` or `LEG_Y` at the top for a longer or shorter road), `riders.py` draws the two of you
+- `build.py` draws the street (change `LEGS` or `LEG_Y` at the top for a longer or shorter road), `riders.py` draws the two of you and your reactions: a smile, a grin for local, surprise for insider, cheering for a deep cut
 
 Run `python3 tools/build.py`, then check the answers with `node tools/answers.test.js $PWD/index.html $PWD/questions.js` and the ranks with `node tools/ranks.test.js $PWD/index.html`.

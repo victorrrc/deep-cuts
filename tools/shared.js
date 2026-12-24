@@ -61,15 +61,19 @@ function parkAt(sc){
   while(L < RL-40 && !(flat(L) && flat(L-14) && flat(L+14))) L += 5;
   return L;
 }
+/* how the two of them feel: 2 local, 3 insider, 4 deep cut, anything else the everyday smile */
+function feel(t){ if(t >= 2) car.dataset.mood = t; else delete car.dataset.mood; }
 const SZ = 1.35; /* cable car size on the scene */
 /* camera: "top" is the bridge and the first bends while a question is open. "car" zooms in and rides along,
-   "ride" follows at full width, and "bottom" is the flat street */
-const svgEl = car.ownerSVGElement, title = document.querySelector(".title"), TOP = -84, W = 500, H = 604, ZOOM_W = 250;
+   "ride" follows at full width, and "bottom" is the flat street,
+   "cheer" is a closer look at the two of them back on that street */
+const svgEl = car.ownerSVGElement, title = document.querySelector(".title"), TOP = -84, W = 500, H = 604, ZOOM_W = 250, CHEER_W = 300, PARK = 200;
 let cam = {x:0, y:TOP, w:W, h:H}, camGoal = "top", camRaf = 0, camT = 0, anim = 0, carAt = 0, arriveTier = null;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function camTarget(){
   if(camGoal === "top") return {x:0, y:TOP, w:W, h:H};
   if(camGoal === "bottom") return {x:0, y:BOTTOM-H, w:W, h:H};
+  if(camGoal === "cheer") return {x:PARK-CHEER_W/2, y:BOTTOM-CHEER_W*H/W, w:CHEER_W, h:CHEER_W*H/W};
   const a = exit.getPointAtLength(clamp(carAt, 0, XL-1)), w = camGoal === "car" ? ZOOM_W : W, h = w*H/W;
   return {x: clamp(a.x - w/2, 0, W-w), y: clamp(a.y - h*.56, TOP, BOTTOM-h), w, h};
 }
@@ -116,6 +120,7 @@ function tag(x, y, name){
   return `<g class="tag"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="-13" width="${w.toFixed(1)}" height="23" rx="11.5" fill="#fffaf2" stroke="#2a1c17" stroke-opacity=".18"/><text y="3" text-anchor="middle">${name}</text></g></g>`;
 }
 function arrive(){
+  feel(arriveTier);
   if(reduce) return;
   const a = exit.getPointAtLength(Math.max(0, Math.min(carAt, XL-1)));
   $("fx").innerHTML = `<circle class="ping" cx="${a.x.toFixed(1)}" cy="${(a.y-30).toFixed(1)}" r="34"/>`;
@@ -129,20 +134,22 @@ function clearFx(){ for(const id of ["confetti","fx","fx2"]) $(id).innerHTML = "
 function drive(to){
   cancelAnimationFrame(anim); clearFx();
   const from = carAt, off = to >= XL - 1;
+  feel(off && arriveTier); /* a deep cut has them cheering all the way down; a normal stop gets its reaction on arrival */
   /* a normal stop rolls slowly for suspense; a deep cut is quicker so it never drags */
   const dur = reduce ? 0 : (off ? 3000 : 1300 + Math.abs(to-from)*3), t0 = performance.now();
   /* a normal stop creeps into place; a deep cut speeds up and keeps going off the screen */
   const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2);
   const tick = now => { const k = dur ? Math.max(0, Math.min(1,(now-t0)/dur)) : 1; carAt = from + (to-from)*ease(k); place(carAt);
     if(k<1) anim = requestAnimationFrame(tick);
-    else if(off){ camTo("bottom"); confetti(); if(arriveTier == null) parade(); } /* pull back to the street once the car is gone */
+    else if(off){ camTo("bottom"); confetti(); parade(); } /* pull back to the street once the car is gone, and bring them back cheering */
     else if(to > 0) arrive(); };
   anim = requestAnimationFrame(tick);
 }
-function atTop(){ cancelAnimationFrame(anim); clearFx(); carAt = 0; place(0); }
-/* Inner circle or better brings the couple back for a victory lap along the bottom street */
+function atTop(){ cancelAnimationFrame(anim); clearFx(); feel(0); carAt = 0; place(0); }
+/* a deep cut, or a final rank of Inner circle or better, brings the couple back for a lap along the bottom street */
 function parade(){
-  const t0 = performance.now() + (reduce ? 0 : 500), x1 = 200;
+  feel(4); if(arriveTier === 4) camTo("cheer");
+  const t0 = performance.now() + (reduce ? 0 : 500), x1 = PARK;
   const roll = now => { const k = reduce ? 1 : Math.max(0, Math.min(1, (now-t0)/2600)), e = 1-(1-k)**3;
     car.setAttribute("transform", `translate(${(-80 + (x1+80)*e).toFixed(1)} ${STREET+28}) scale(${SZ})`);
     if(k<1) anim = requestAnimationFrame(roll); };
