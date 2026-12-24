@@ -19,7 +19,7 @@ A guess a letter or so off gets a "Did you mean...?" prompt. Anything else that 
 
 ## Final ranks (16 points)
 
-0 to 3 Day-tripper, 4 to 6 Weekend visitor, 7 to 9 Certified local, 10 to 11 Good neighbor, 12 to 14 Inner circle, 15 to 16 Honorary Cao. From 12 points the cable car rolls off and comes back for a victory lap. The cutoffs scale if you add or remove a question.
+0 to 3 New friend, 4 to 5 Good company, 6 to 7 Certified local, 8 to 9 Good neighbor, 10 to 11 Inner circle, 12 to 16 Honorary Cao (TOP_RANK in tools/shared.js). From 10 points the cable car rolls off and comes back for a victory lap. The cutoffs scale if you add or remove a question.
 
 ## Change the look
 
@@ -30,4 +30,4 @@ Everything in `tools/` builds `index.html`. Edit there, not in `index.html`.
 - `site.js` the game flow, `match.js` how guesses are matched
 - `build.py` draws the street, `riders.py` draws the two of you
 
-Run `python3 tools/build.py`, then check the answers with `node tools/answers.test.js $PWD/index.html $PWD/questions.js`.
+Run `python3 tools/build.py`, then check the answers with `node tools/answers.test.js $PWD/index.html $PWD/questions.js` and the ranks with `node tools/ranks.test.js $PWD/index.html`.

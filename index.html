@@ -260,7 +260,7 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
 </main>
 <footer>Nothing you type is saved or sent anywhere.</footer>
 
-<script src="questions.js?v=1798074109"></script>
+<script src="questions.js?v=1798074531"></script>
 <script>
 {
 /* keeps letters in any script, so Chinese, Korean and Vietnamese answers work too */
@@ -293,17 +293,18 @@ function matchText(r, raw){
 const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js */
 const TIER = ["Stuck at the top","Tourist pick","Local","Insider","Deep cut"];
 /* Points: tourist pick 1, local 2, insider 3, deep cut 4.
-   Final ranks scale with the number of rounds. With 4 rounds (16 points) they start at 0, 4, 7, 10, 12 and 15.
-   All locals (8) is a solid run, all insiders (12) is the inner circle. */
-const NR = ROUNDS.length, MAX = NR*4, at = share => Math.ceil(MAX*share);
-const RANKS = [[0,"Day-tripper","You saw the bridge from the car window. Take the long way next time."],
-  [at(.25),"Weekend visitor","You know the sights and a few side streets."],
-  [at(.4375),"Certified local","You know them well. A solid run."],
-  [at(.625),"Good neighbor","Close enough to borrow sugar."],
-  [at(.75),"Inner circle","Woah. You know the turns most people miss."],
-  [at(.9375),"Honorary Cao","All the way down and off into the city. You are basically family."]];
+   Final ranks scale with the number of rounds and sit 2 points apart (Victor, Dec 23: "easier to move up").
+   With 4 rounds (16 points) they start at 0, 4, 6, 8, 10 and 12. To rename the top rank, change TOP_RANK only. */
+const NR = ROUNDS.length, MAX = NR*4, at = share => Math.round(MAX*share);
+const TOP_RANK = "Honorary Cao";
+const RANKS = [[0,"New friend","You are just getting to know them. The reception is a great place to start."],
+  [at(.25),"Good company","You know the big stuff. Pull up a chair and ask for a story."],
+  [at(.375),"Certified local","You know them well. A solid run."],
+  [at(.5),"Good neighbor","Close enough to borrow sugar."],
+  [at(.625),"Inner circle","Woah. You know the turns most people miss."],
+  [at(.75),TOP_RANK,"You know the deep cuts. You are basically family."]];
 const rankFor = sc => [...RANKS].reverse().find(x => sc >= x[0]);
-const DRIVE_OFF_AT = at(.75); /* final score that makes the car drive off */
+const DRIVE_OFF_AT = RANKS[4][0]; /* Inner circle or better: the car drives off and comes back for a victory lap */
 const STOP = [0.03,0.3,0.55,0.8,1]; /* share of the street driven for each tier; 4 drives off */
 
 const $ = id => document.getElementById(id);
@@ -421,7 +422,7 @@ function drive(to){
   anim = requestAnimationFrame(tick);
 }
 function atTop(){ cancelAnimationFrame(anim); clearFx(); carAt = 0; place(0); }
-/* a top score brings the couple back for a victory lap along the bottom street */
+/* Inner circle or better brings the couple back for a victory lap along the bottom street */
 function parade(){
   const t0 = performance.now() + (reduce ? 0 : 500), x1 = 200;
   const roll = now => { const k = reduce ? 1 : Math.max(0, Math.min(1, (now-t0)/2600)), e = 1-(1-k)**3;
