@@ -13,7 +13,7 @@ const RANKS = [[0,"New friend","You are just getting to know them. The reception
   [at(.75),TOP_RANK,"You know the deep cuts. You are basically family."]];
 const rankFor = sc => [...RANKS].reverse().find(x => sc >= x[0]);
 const DRIVE_OFF_AT = RANKS[4][0]; /* Inner circle or better: the car drives off and comes back for a victory lap */
-const STOP = [0.03,0.3,0.55,0.8,1]; /* share of the street driven for each tier; 4 drives off */
+/*STOPS*/
 
 const $ = id => document.getElementById(id);
 const card = $("card"), stage = document.querySelector(".deck");
@@ -51,18 +51,20 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* stops are little San Francisco street signs */
 const sign = (x, y, name) => { const w = name.length*5.9 + 14;
   return `<g class="sign" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><path d="M0 0 V19" stroke="#5b6476" stroke-width="2"/><rect x="${(-w/2).toFixed(1)}" y="-8" width="${w.toFixed(1)}" height="16" rx="2.5"/><text y="3.8" text-anchor="middle">${name}</text></g>`; };
-$("labels").innerHTML = [1,2,3].map(t => { const p = road.getPointAtLength(RL*STOP[t]), right = p.x >= 255;
-  return sign(p.x + (right?1:-1)*(TIER[t].length*2.95 + 30), p.y-8, TIER[t]); }).join("") + sign(462, 446, TIER[4]);
+$("labels").innerHTML = [1,2,3].map(t => { const p = road.getPointAtLength(RL*BEND[t]);
+  return sign(p.x + TIER[t].length*2.95 + 26, p.y-6, TIER[t]); }).join("") + sign(462, STREET-6, TIER[4]);
 function lenFor(t){ return t===4 ? XL : RL*STOP[t]; }
 const SZ = 1.35; /* cable car size on the scene */
-/* camera: the whole hill while a question is open, then it zooms in and follows the cable car */
-const svgEl = car.ownerSVGElement, TOP = -84, FULL = {x:0, y:TOP, w:500, h:604}, ZOOM_W = 230;
-let cam = {...FULL}, camGoal = "full", camRaf = 0, camT = 0, anim = 0, carAt = 0, arriveTier = null;
+/* camera: "top" is the bridge and the first bends while a question is open. "car" zooms in and rides along,
+   "ride" follows at full width, and "bottom" is the flat street */
+const svgEl = car.ownerSVGElement, title = document.querySelector(".title"), TOP = -84, W = 500, H = 604, ZOOM_W = 250;
+let cam = {x:0, y:TOP, w:W, h:H}, camGoal = "top", camRaf = 0, camT = 0, anim = 0, carAt = 0, arriveTier = null;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function camTarget(){
-  if(camGoal !== "car") return FULL;
-  const a = exit.getPointAtLength(Math.max(0, Math.min(carAt, XL-1)));
-  const w = ZOOM_W, h = w*FULL.h/FULL.w;
-  return {x: Math.max(0, Math.min(500-w, a.x - w/2)), y: Math.max(TOP, Math.min(520-h, a.y - h*.58)), w, h};
+  if(camGoal === "top") return {x:0, y:TOP, w:W, h:H};
+  if(camGoal === "bottom") return {x:0, y:BOTTOM-H, w:W, h:H};
+  const a = exit.getPointAtLength(clamp(carAt, 0, XL-1)), w = camGoal === "car" ? ZOOM_W : W, h = w*H/W;
+  return {x: clamp(a.x - w/2, 0, W-w), y: clamp(a.y - h*.56, TOP, BOTTOM-h), w, h};
 }
 function camTick(now){
   /* time-based easing so it glides the same on any phone; sideways it follows more lazily than up and down,
@@ -70,16 +72,17 @@ function camTick(now){
   const t = camTarget(), dt = camT ? Math.min(.05, (now-camT)/1000) : .016; camT = now;
   const ease = tau => reduce ? 1 : 1 - Math.exp(-dt/tau);
   const fast = camGoal === "car" && carAt > RL;
-  const kx = ease(fast ? .35 : .9), ky = ease(fast ? .3 : .55), kw = ease(.6);
+  const kx = ease(fast ? .35 : .9), ky = ease(fast ? .3 : .5), kw = ease(.6);
   cam = {x: cam.x+(t.x-cam.x)*kx, y: cam.y+(t.y-cam.y)*ky, w: cam.w+(t.w-cam.w)*kw, h: cam.h+(t.h-cam.h)*kw};
   const done = Math.abs(t.x-cam.x)+Math.abs(t.y-cam.y)+Math.abs(t.w-cam.w) < .15;
   if(done) cam = {...t};
   /* never look past the edge of the picture while it zooms */
-  cam.x = Math.max(0, Math.min(500-cam.w, cam.x)); cam.y = Math.max(TOP, Math.min(520-cam.h, cam.y));
+  cam.x = clamp(cam.x, 0, W-cam.w); cam.y = clamp(cam.y, TOP, BOTTOM-cam.h);
   svgEl.setAttribute("viewBox", `${cam.x.toFixed(2)} ${cam.y.toFixed(2)} ${cam.w.toFixed(2)} ${cam.h.toFixed(2)}`);
+  title.style.opacity = clamp(1 - (cam.y-TOP)/45 - (W-cam.w)/60, 0, 1).toFixed(2); /* the title belongs to the sky */
   if(done){ camRaf = 0; camT = 0; } else camRaf = requestAnimationFrame(camTick);
 }
-function camTo(goal){ camGoal = goal; stage.classList.toggle("zoom", goal === "car"); $("labels").style.opacity = goal === "car" ? 0 : 1; if(!camRaf) camRaf = requestAnimationFrame(camTick); }
+function camTo(goal){ camGoal = goal; $("labels").style.opacity = goal === "car" ? 0 : 1; if(!camRaf) camRaf = requestAnimationFrame(camTick); }
 function place(len){
   const L = Math.max(0, Math.min(len, XL - 1));
   const a = exit.getPointAtLength(L);
@@ -89,7 +92,7 @@ function place(len){
   const dx = p1.x-p0.x, dy = p1.y-p0.y;
   const sx = (dx < 0 ? -1 : 1) * Math.max(.3, Math.min(1, Math.abs(dx)/14));
   const ang = Math.max(-10, Math.min(10, Math.atan2(dy, Math.abs(dx)+.001)*180/Math.PI));
-  if(camGoal === "car" && !camRaf) camRaf = requestAnimationFrame(camTick);
+  if((camGoal === "car" || camGoal === "ride") && !camRaf) camRaf = requestAnimationFrame(camTick);
   car.setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) scale(${(sx*SZ).toFixed(3)} ${SZ}) rotate(${ang.toFixed(1)})`);
 }
 function confetti(){
@@ -97,7 +100,7 @@ function confetti(){
   const cols = ["#c0362c","#f2c94c","#ffffff","#e8577a","#7fb3d5"];
   $("confetti").innerHTML = Array.from({length:46},(_,i)=>{
     const dx = -(20+Math.random()*300), dy = -(40+Math.random()*230), r = Math.round(Math.random()*540-270);
-    return `<rect class="cf" x="486" y="478" width="6" height="9" rx="1" fill="${cols[i%cols.length]}" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--r:${r}deg;animation-delay:${(Math.random()*.25).toFixed(2)}s"/>`; }).join("");
+    return `<rect class="cf" x="486" y="${STREET+26}" width="6" height="9" rx="1" fill="${cols[i%cols.length]}" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--r:${r}deg;animation-delay:${(Math.random()*.25).toFixed(2)}s"/>`; }).join("");
 }
 /* when the cable car stops: a ring pulses out, the bell rings, and the car rocks on its springs */
 function tag(x, y, name){
@@ -120,12 +123,12 @@ function drive(to){
   cancelAnimationFrame(anim); clearFx();
   const from = carAt, off = to >= XL - 1;
   /* a normal stop rolls slowly for suspense; a deep cut is quicker so it never drags */
-  const dur = reduce ? 0 : (off ? 2300 : 1300 + Math.abs(to-from)*4.2), t0 = performance.now();
+  const dur = reduce ? 0 : (off ? 3000 : 1300 + Math.abs(to-from)*3), t0 = performance.now();
   /* a normal stop creeps into place; a deep cut speeds up and keeps going off the screen */
   const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2);
   const tick = now => { const k = dur ? Math.max(0, Math.min(1,(now-t0)/dur)) : 1; carAt = from + (to-from)*ease(k); place(carAt);
     if(k<1) anim = requestAnimationFrame(tick);
-    else if(off){ camTo("full"); confetti(); if(arriveTier == null) parade(); } /* pull back to the whole hill once the car is gone */
+    else if(off){ camTo("bottom"); confetti(); if(arriveTier == null) parade(); } /* pull back to the street once the car is gone */
     else if(to > 0) arrive(); };
   anim = requestAnimationFrame(tick);
 }
@@ -134,13 +137,13 @@ function atTop(){ cancelAnimationFrame(anim); clearFx(); carAt = 0; place(0); }
 function parade(){
   const t0 = performance.now() + (reduce ? 0 : 500), x1 = 200;
   const roll = now => { const k = reduce ? 1 : Math.max(0, Math.min(1, (now-t0)/2600)), e = 1-(1-k)**3;
-    car.setAttribute("transform", `translate(${(-80 + (x1+80)*e).toFixed(1)} 480) scale(${SZ})`);
+    car.setAttribute("transform", `translate(${(-80 + (x1+80)*e).toFixed(1)} ${STREET+28}) scale(${SZ})`);
     if(k<1) anim = requestAnimationFrame(roll); };
   anim = requestAnimationFrame(roll);
 }
 /* a small flag stays at every stop you have earned */
 function flags(tiers){
   $("pins").innerHTML = tiers.map((t,k) => { if(!t) return "";
-    const q = t===4 ? {x:300+k*13, y:462} : road.getPointAtLength(RL*STOP[t]);
+    const q = t===4 ? {x:300+k*13, y:STREET+10} : road.getPointAtLength(RL*STOP[t]);
     return `<g transform="translate(${(t===4?q.x:q.x+(k-1)*9).toFixed(1)} ${q.y.toFixed(1)})"><path d="M0 0 V-22" stroke="#fff" stroke-width="2"/><path d="M0 -22 L14 -18 L0 -14Z" fill="var(--acc)"/></g>`; }).join("");
 }

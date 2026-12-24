@@ -6,9 +6,21 @@ import riders
 random.seed(7)
 SRC = os.path.dirname(os.path.abspath(__file__))
 
-ROAD = ("M340 236 L185 258 Q158 265 185 274 L315 296 Q342 303 315 312 L185 334 Q158 341 185 350 "
-        "L315 372 Q342 379 315 388 L185 410 Q158 417 185 426 L250 440 Q268 445 268 452")
-EXIT = ROAD + " L268 462 Q270 484 292 484 L620 484"
+# the street: LEGS runs across the hill, each one LEG_Y lower than the last. More legs or more LEG_Y makes a longer road
+LEGS, LEG_Y, TURN = 8, 70, 30
+XL_, XR_ = 180, 320          # where the runs start and end
+STREET = 236 + LEGS * LEG_Y + 20   # top of the flat street at the bottom
+D = STREET - 452             # how much longer than the first version of the hill
+BOTTOM = 520 + D
+def road_path():
+    d = "M340 236"; y = 236
+    for k in range(LEGS):
+        left = k % 2 == 0; y += LEG_Y - TURN
+        if k == LEGS - 1: return d + f" L250 {y-12} Q268 {y-8} 268 {STREET}"
+        a, q = (XL_, XL_ - 36) if left else (XR_, XR_ + 36)
+        d += f" L{a} {y} Q{q} {y+TURN/2:g} {a} {y+TURN}"; y += TURN
+ROAD = road_path()
+EXIT = ROAD + f" L268 {STREET+10} Q270 {STREET+32} 292 {STREET+32} L620 {STREET+32}"
 
 # light / dark pairs for the scene
 C = {
@@ -109,14 +121,15 @@ def house(x, base, w, h, col, roof):
 
 def houses():
     cols = ["#d6e8ef", "#e7dcf0", "#f4dcdc", "#d8eadc", "#dde5f5", "#f3e6d3", "#cde0ec", "#e8efdc"]
-    o = []; i = 0
-    for base in (300, 378, 452):
+    o = []; i = 0; n = round((STREET - 300) / 94); step = (STREET - 300) / n
+    for r in range(n + 1):
+        base = round(300 + r * step); last = r == n
         for x, w in ((2, 54), (60, 56), (378, 56), (438, 60)):
-            h = 60 if base < 452 else 54
-            if base == 452 and x == 60: x, w = 62, 50
-            o.append(house(x, base, w, h, cols[i % len(cols)], "gable" if i % 3 == 0 else "flat")); i += 1
-    for (tx, ty) in ((128, 318), (124, 396), (366, 322), (370, 398), (30, 236), (470, 238)):
-        o.append(tree(tx, ty))
+            if last and x == 60: x, w = 62, 50
+            o.append(house(x, base, w, 54 if last else 60, cols[(i + r) % len(cols)], "gable" if i % 3 == 0 else "flat")); i += 1
+        if not last:   # a little green between the rows
+            for tx, ty in ((122, base + 20), (376, base + 26), (20 + r * 23 % 80, base + 17), (396 + r * 37 % 90, base + 16)): o.append(tree(tx, ty))
+    for t in ((30, 236), (470, 238)): o.append(tree(*t))
     return "".join(o)
 
 def tree(tx, ty):
@@ -164,7 +177,7 @@ def lamps():
     for x in (36, 136, 368, 470):
         o.append(f'<circle cx="{x}" cy="426" r="9" fill="#ffe9b0" opacity=".35" filter="url(#blur3)"/>'
                  f'<path d="M{x} 456 V428" stroke="#5b6476" stroke-width="2" stroke-linecap="round"/><path d="M{x-4} 428 H{x+4} L{x+2} 421 H{x-2}Z" fill="#5b6476"/><circle cx="{x}" cy="426" r="2.2" fill="#fff1c4"/>')
-    return "".join(o)
+    return f'<g transform="translate(0 {D})">{"".join(o)}</g>'
 
 def clouds():
     o = []
@@ -189,7 +202,7 @@ def scene():
  <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf2df"/><stop offset="1" stop-color="#eadbbd"/></linearGradient>
  <linearGradient id="cabin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2f" stop-opacity=".35"/><stop offset="1" stop-color="#7a4b2f" stop-opacity=".08"/></linearGradient>
  <linearGradient id="sunwash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2" stop-opacity=".35"/><stop offset=".6" stop-color="#fff1c2" stop-opacity="0"/></linearGradient>
- <clipPath id="frame"><rect y="-84" width="500" height="604"/></clipPath>
+ <clipPath id="frame"><rect y="-84" width="500" height="{BOTTOM+84}"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
  <rect y="-84" width="500" height="604" fill="url(#sky)"/>
@@ -207,9 +220,9 @@ def scene():
  <g stroke="#fff" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"><path d="M30 186 H70"/><path d="M200 196 H250"/><path d="M400 184 H430"/><path d="M300 206 H340"/><path d="M90 212 H120"/><path d="M440 214 H470"/></g>
  {bridge()}
  <g fill="{var("fog")}" opacity=".55" filter="url(#blur6)"><ellipse cx="60" cy="176" rx="110" ry="10"/><ellipse cx="260" cy="182" rx="140" ry="9"/><ellipse cx="460" cy="176" rx="100" ry="11"/><ellipse cx="170" cy="194" rx="90" ry="7"/></g>
- <path d="M0 236 C110 212 390 210 500 230 V520 H0Z" fill="url(#hill)"/>
+ <path d="M0 236 C110 212 390 210 500 230 V{BOTTOM} H0Z" fill="url(#hill)"/>
  <path d="M0 236 C110 212 390 210 500 230" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
- <rect y="210" width="500" height="310" fill="url(#sunwash)"/>
+ <rect y="210" width="500" height="{BOTTOM-210}" fill="url(#sunwash)"/>
  {houses()}
  <path d="{ROAD}" fill="none" stroke="#1b2433" stroke-opacity=".12" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 4)" filter="url(#blur3)"/>
  <path d="{ROAD}" fill="none" stroke="{var("hedge")}" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
@@ -218,12 +231,14 @@ def scene():
  <path id="road" d="{ROAD}" fill="none" stroke="url(#brickg)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
  <path d="{ROAD}" fill="none" stroke="{var("brick2")}" stroke-width="22" stroke-dasharray="1 5" opacity=".45"/>
  <path d="{ROAD}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-3 -4)"/>
+ <g transform="translate(0 {D})">
  <rect y="452" width="500" height="7" fill="{var("walk")}"/>
  <rect y="459" width="500" height="44" fill="{var("asphalt")}"/>
  <rect y="459" width="500" height="4" fill="#000" opacity=".08"/>
  <rect y="503" width="500" height="17" fill="{var("walk")}"/>
  <path d="M0 481 H500" stroke="#f4d27a" stroke-width="2" stroke-dasharray="14 10" stroke-linecap="round"/>
  <g fill="#fff" opacity=".75">{"".join(f'<rect x="{x}" y="462" width="5" height="16" rx="1"/>' for x in range(236, 300, 10))}</g>
+ </g>
  {lamps()}
  <path id="exit" d="{EXIT}" fill="none"/>
 '''
@@ -272,9 +287,22 @@ def page(js, scripts, footer, extra_css="", extra="", head="", search=""):
     """one page out of the shared pieces: template.html, style.css, shared.js (card and scene) and its own script"""
     out = read("template.html")
     for k, v in {"/*STYLE*/": read("style.css").replace("/*SCENEVARS*/", css_vars()) + extra_css, "<!--SCENE-->": sc, "<!--CAR-->": CAR,
-                 "<!--HEAD-->\n": head, "<!--SEARCH-->": search, "<!--EXTRA-->\n": extra, "<!--FOOTER-->": footer, "<!--SCRIPTS-->": scripts, "/*JS*/": js}.items():
+                 "<!--HEAD-->\n": head, "<!--SEARCH-->": search, "<!--EXTRA-->\n": extra, "<!--FOOTER-->": footer, "<!--SCRIPTS-->": scripts, "/*JS*/": js.replace("/*STOPS*/", stops_js())}.items():
         out = out.replace(k, v)
     return out
+
+def world():
+    """where the bends are, as a share of the road, so the stops and their signs sit on every second bend"""
+    segs, tot, run, bends = path_points(ROAD, 60), 0, [], []
+    for p, q in zip(segs, segs[1:]): tot += math.dist(p, q); run.append(tot)
+    for k in range(LEGS - 1):
+        i = (2 * k + 1) * 60 + 30; bends.append(run[i - 1] / tot)
+    return bends[1::2], tot
+
+def stops_js():
+    b, tot = world(); past = 46 / tot   # the car stops just past the bend, where it is side on
+    return (f"const BEND = [0,{','.join(f'{x:.4f}' for x in b)}], STOP = [0.02,{','.join(f'{x+past:.4f}' for x in b)},1]; /* share of the road for each rank, worked out in build.py */\n"
+            f"const STREET = {STREET}, BOTTOM = {BOTTOM};")
 
 if __name__ == "__main__":
     import time

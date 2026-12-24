@@ -6,7 +6,7 @@ function render(){
   flags(tiers());
   if(S.phase==="done") return renderDone();
   const r = ROUNDS[S.i], label = `Question ${S.i+1} of ${NR}`;
-  camTo(S.phase==="reveal" ? "car" : "full");
+  camTo(S.phase==="reveal" ? "car" : "top");
   if(S.phase==="ask"){
     atTop();
     card.innerHTML = `${stub(label, tiers(), S.i)}<h2><label for="g">${esc(r.q)}</label></h2>
@@ -59,7 +59,7 @@ function answer(raw){
 }
 
 function renderDone(){
-  camTo("full"); arriveTier = null; atTop();
+  arriveTier = null; atTop(); camTo("ride");
   const sc = sum(tiers()), rk = rankFor(sc);
   drive(sc >= DRIVE_OFF_AT ? XL : RL*(0.03 + 0.95*sc/MAX));
   const tries = k => (S.tries[k]||1)>1 ? `, ${S.tries[k]} guesses` : "";
