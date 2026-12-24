@@ -1,23 +1,33 @@
 # Cao Far Can You Go?
 
-A 3-round guest game for Victor and Esther's wedding, about how deep a cut you know. Guests answer questions about the couple, and a getaway car drives down a crooked San Francisco street. Easy answers stop partway down the hill. A deep cut drives all the way down and off into the city.
+A four-question guest game for Victor and Esther's wedding, about how deep a cut you know. A little cable car rolls down a crooked San Francisco street. Easy answers stop partway down the hill. A deep cut rolls all the way down and off into the city.
 
 Nothing a guest types is saved or sent anywhere. Each guest sees only their own score.
 
-## Edit the questions
+## Edit the answers
 
-Open `questions.js` and edit it on GitHub (pencil icon). That is the only file you need.
+Open `questions.js` on GitHub and press the pencil. That is the only file you need. Answers are grouped by question, then by rank, and the notes at the top explain each field. Commit the change and the site updates in about a minute.
 
-- **Text rounds:** each answer has a tier (1 tourist pick, 2 local, 3 insider, 4 deep cut) and an `alias` list of every spelling to accept.
-- **Number rounds:** set `answer` and the `bands` for how close counts for each tier.
-- A guess 1 letter off an alias (2 for long ones) gets a "Did you mean...?" prompt. Anything else that is not in the list scores 0.
+| Rank | Points | What belongs here |
+| --- | --- | --- |
+| Tourist pick | 1 | Anyone could guess it |
+| Local | 2 | Big trips, cities, everyday favorites |
+| Insider | 3 | A story, or a specific pick |
+| Deep cut | 4 | Only the closest people, or an answer with a proper name |
 
-Commit the change and the site updates in about a minute.
+A guess a letter or so off gets a "Did you mean...?" prompt. Anything else that is not on the list scores 0.
 
-## Scoring
+## Final ranks (16 points)
 
-1 to 4 points per round, 12 max. Ranks: 0 to 2 Day-tripper, 3 to 5 Weekend visitor, 6 to 8 Certified local, 9 to 11 Inner circle, 12 Deep-cut legend. A score of 9 or more drives the car off the screen.
+0 to 3 Day-tripper, 4 to 6 Weekend visitor, 7 to 9 Certified local, 10 to 11 Good neighbor, 12 to 14 Inner circle, 15 to 16 Honorary Cao. From 12 points the cable car rolls off and comes back for a victory lap. The cutoffs scale if you add or remove a question.
 
-## Art changes
+## Change the look
 
-`tools/build.py` builds `index.html` from `tools/template.html` and draws the scene. Run `python3 tools/build.py tools` and copy `tools/index.html` to the root.
+Everything in `tools/` builds `index.html`. Edit there, not in `index.html`.
+
+- `style.css` colors, type and layout
+- `shared.js` card pieces, ranks and the moving scene
+- `site.js` the game flow, `match.js` how guesses are matched
+- `build.py` draws the street, `riders.py` draws the two of you
+
+Run `python3 tools/build.py`, then check the answers with `node tools/answers.test.js $PWD/index.html $PWD/questions.js`.

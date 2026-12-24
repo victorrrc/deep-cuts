@@ -4,7 +4,7 @@ import math, random, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import riders
 random.seed(7)
-HERE = sys.argv[1] if len(sys.argv) > 1 else "."
+SRC = os.path.dirname(os.path.abspath(__file__))
 
 ROAD = ("M340 236 L185 258 Q158 265 185 274 L315 296 Q342 303 315 312 L185 334 Q158 341 185 350 "
         "L315 372 Q342 379 315 388 L185 410 Q158 417 185 426 L250 440 Q268 445 268 452")
@@ -189,14 +189,15 @@ def scene():
  <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf2df"/><stop offset="1" stop-color="#eadbbd"/></linearGradient>
  <linearGradient id="cabin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2f" stop-opacity=".35"/><stop offset="1" stop-color="#7a4b2f" stop-opacity=".08"/></linearGradient>
  <linearGradient id="sunwash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2" stop-opacity=".35"/><stop offset=".6" stop-color="#fff1c2" stop-opacity="0"/></linearGradient>
- <clipPath id="frame"><rect width="500" height="520" rx="26"/></clipPath>
+ <clipPath id="frame"><rect y="-84" width="500" height="604"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
- <rect width="500" height="520" fill="url(#sky)"/>
+ <rect y="-84" width="500" height="604" fill="url(#sky)"/>
  <circle cx="70" cy="84" r="120" fill="url(#glow)"/>
  <g opacity=".35" stroke="{var("sun")}" stroke-width="6" stroke-linecap="round">{"".join(f'<path d="M{70+38*math.cos(a):.1f} {84+38*math.sin(a):.1f} L{70+58*math.cos(a):.1f} {84+58*math.sin(a):.1f}"/>' for a in [k*math.pi/6 for k in range(12)])}</g>
  <circle cx="70" cy="84" r="27" fill="{var("sun")}"/><circle cx="70" cy="84" r="20" fill="#ffffff" opacity=".55"/>
  {clouds()}
+ <g fill="none" stroke="#5b6476" stroke-width="1.3" stroke-linecap="round" opacity=".7"><path d="M286 26 q5 -6 9 0 q4 -6 9 0"/><path d="M312 14 q3.500 -4 6.500 0 q3 -4 6.500 0"/><path d="M178 74 q3.500 -4 6.500 0 q3 -4 6.500 0"/></g>
  <path d="M0 134 C50 108 110 104 170 124 C230 98 300 92 360 112 C410,100 455,108 500,118 V180 H0Z" fill="{var("far1")}"/>
  <path d="M250 150 C310 126 380 122 430 136 C460 128 485 130 500 134 V180 H250Z" fill="{var("far2")}"/>
  <path d="M0 160 C60 146 120 144 190 156 V180 H0Z" fill="{var("far2")}" opacity=".8"/>
@@ -265,9 +266,27 @@ CAR = f"""<g id="car">
 </g>"""
 
 sc = scene()
-open(f"{HERE}/preview.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="1000" height="1040">{subst(sc)}<g transform="translate(250 446) scale(1.35)">{CAR}</g></g></svg>')
-open(f"{HERE}/preview-dark.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="1000" height="1040">{subst(sc, True)}</g></svg>')
-tpl = open(f"{HERE}/template.html").read()
-import time
-open(f"{HERE}/index.html", "w").write(tpl.replace("questions.js?v=BUILD", "questions.js?v=" + str(int(time.time()))).replace("/*SCENEVARS*/", css_vars()).replace("<!--SCENE-->", sc).replace("<!--CAR-->", CAR))
-print("built")
+def read(n): return open(f"{SRC}/{n}").read()
+
+def page(js, scripts, footer, extra_css="", extra="", head="", search=""):
+    """one page out of the shared pieces: template.html, style.css, shared.js (card and scene) and its own script"""
+    out = read("template.html")
+    for k, v in {"/*STYLE*/": read("style.css").replace("/*SCENEVARS*/", css_vars()) + extra_css, "<!--SCENE-->": sc, "<!--CAR-->": CAR,
+                 "<!--HEAD-->\n": head, "<!--SEARCH-->": search, "<!--EXTRA-->\n": extra, "<!--FOOTER-->": footer, "<!--SCRIPTS-->": scripts, "/*JS*/": js}.items():
+        out = out.replace(k, v)
+    return out
+
+if __name__ == "__main__":
+    import time
+    URL = "https://victorrrc.github.io/deep-cuts/"
+    og = (f'<meta property="og:title" content="Cao Far Can You Go?">\n<meta property="og:description" content="Four questions about Victor and Esther. How deep a cut do you know?">\n'
+          f'<meta property="og:image" content="{URL}preview.png">\n<meta property="og:url" content="{URL}">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">\n')
+    html = page(read("match.js") + read("shared.js") + read("site.js"),
+                f'<script src="questions.js?v={int(time.time())}"></script>', "Nothing you type is saved or sent anywhere.", head=og)
+    open(f"{SRC}/../index.html", "w").write(html)
+    # the picture people see when the link is texted: open tools/preview.html at 1200x630 and save it as preview.png
+    open(f"{SRC}/preview.html", "w").write(f"""<!DOCTYPE html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@500&display=swap" rel="stylesheet">
+<style>:root{{color-scheme:light;{css_vars()};--acc:#c0362c}}body{{margin:0;width:1200px;height:630px;display:flex;background:#c0362c;color:#fff;overflow:hidden}}
+div{{width:500px;box-sizing:border-box;padding:0 40px 0 60px;align-self:center}}h1{{font:400 92px/1 "DM Serif Display",serif;margin:0 0 24px}}p{{font:500 30px/1.35 "DM Sans",sans-serif;margin:0}}svg{{width:700px;height:630px}}</style>
+<div><h1>Cao Far Can You Go?</h1><p>How well do you know Victor and Esther?</p></div><svg viewBox="205 72 260 234" preserveAspectRatio="xMidYMid slice">{sc}{CAR.replace('<g id="car">', '<g id="car" transform="translate(326 238) scale(1.7)">')}</g></svg>""")
+    print("built index.html")
