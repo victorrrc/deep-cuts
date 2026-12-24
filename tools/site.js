@@ -61,7 +61,7 @@ function answer(raw){
 function renderDone(){
   arriveTier = null; atTop(); camTo("ride");
   const sc = sum(tiers()), rk = rankFor(sc);
-  drive(sc >= DRIVE_OFF_AT ? XL : RL*(0.03 + 0.95*sc/MAX));
+  drive(sc >= DRIVE_OFF_AT ? XL : parkAt(sc));
   const tries = k => (S.tries[k]||1)>1 ? `, ${S.tries[k]} guesses` : "";
   /* the shared text has the score only, never the answers */
   const share = `Cao Far Can You Go? ${rk[1]}, ${sc} of ${MAX} points.\n${S.picks.map((p,k) => `${k+1}. ${TIER[p.t]}${tries(k)}`).join("\n")}\n${location.origin + location.pathname}`;

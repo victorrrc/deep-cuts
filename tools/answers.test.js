@@ -25,6 +25,7 @@ const cases = [
  [2,"3d printing",3],[2,"printing",3],[2,"bambu",3],[2,"bambu p2s",4],[2,"3d printing with the Bambu P2S",4],[2,"p2s",4],[2,"running",1],[2,"ai dramas",4],[2,"k dramas",1],
  /* Dec 23 re-sort */
  [0,"Presidio",1],[0,"golden gate club",1],[0,"HL Peninsula",2],[0,"Taiwan",2],[0,"taipei",2],[0,"Seoul",2],[0,"Kyoto",2],[0,"Saigon",2],[0,"da nang",2],[0,"Hoi An",3],[0,"city hall",3],[0,"filoli gardens in woodside",4],
+ [0,"UC Berkeley",2],[0,"UCB",2],[0,"Cal",2],[0,"cal berkeley",2],[0,"uc berkley",2],[0,"University of California, Berkeley",2],[0,"Boston University",2],[0,"BU",2],[0,"B.U.",2],[0,"Boston U",2],[0,"UFL",2],[0,"U of F",2],[0,"california",1],[0,"cali",1],[0,"boston",2],[0,"sf",1],
  [0,"alamo square",1],[0,"alamo",4],[0,"alamo drafthouse",4],[0,"Dolores Park",1],[0,"home",1],[0,"good luck to them",0],[0,"cinderella castle",0],[0,"laundromat",4],[0,"San Tung",4],[0,"golden boy",4],[0,"golden gate fortune cookie factory",4],[0,"golden gate bridge",1],
  [1,"kahlua",3],[1,"vodka and kahlua",3],[1,"white russian",3],[1,"booze",1],[1,"cocktails",2],[1,"mai tai slushie",4],[1,"iced tea",1],[1,"trà đá",3],[1,"soda chanh",3],[1,"coconut water",2],[1,"sparkling water",1],
  [2,"coffee",2],[2,"aeropress",2],[2,"marathon",3],[2,"running marathons",3],[2,"SF marathon",3],[2,"trail running",3],[2,"jogging",1],[2,"gadgets",3],[2,"smart home",3],[2,"esp32",4],[2,"electronics",4],[2,"soldering",4],[2,"eating out",1],[2,"food",1],[2,"wedding planning",1],

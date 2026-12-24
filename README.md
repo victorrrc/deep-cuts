@@ -19,7 +19,7 @@ A guess a letter or so off gets a "Did you mean...?" prompt. Anything else that 
 
 ## Final ranks (16 points)
 
-0 to 3 New friend, 4 to 5 Good company, 6 to 7 Certified local, 8 to 9 Good neighbor, 10 to 11 Inner circle, 12 to 16 Honorary Cao (TOP_RANK in tools/shared.js). From 10 points the cable car rolls off and comes back for a victory lap. The cutoffs scale if you add or remove a question.
+0 to 2 New friend, 3 to 4 Good company, 5 to 6 Certified local, 7 to 8 Good neighbor, 9 to 10 Inner circle, 11 to 16 Honorary Cao (TOP_RANK in tools/shared.js). From 9 points the cable car rolls off and comes back for a victory lap. The cutoffs scale if you add or remove a question.
 
 ## Change the look
 

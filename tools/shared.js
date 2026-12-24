@@ -2,15 +2,15 @@ const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js 
 const TIER = ["Stuck at the top","Tourist pick","Local","Insider","Deep cut"];
 /* Points: tourist pick 1, local 2, insider 3, deep cut 4.
    Final ranks scale with the number of rounds and sit 2 points apart (Victor, Dec 23: "easier to move up").
-   With 4 rounds (16 points) they start at 0, 4, 6, 8, 10 and 12. To rename the top rank, change TOP_RANK only. */
+   With 4 rounds (16 points) they start at 0, 3, 5, 7, 9 and 11. To rename the top rank, change TOP_RANK only. */
 const NR = ROUNDS.length, MAX = NR*4, at = share => Math.round(MAX*share);
 const TOP_RANK = "Honorary Cao";
 const RANKS = [[0,"New friend","You are just getting to know them. The reception is a great place to start."],
-  [at(.25),"Good company","You know the big stuff. Pull up a chair and ask for a story."],
-  [at(.375),"Certified local","You know them well. A solid run."],
-  [at(.5),"Good neighbor","Close enough to borrow sugar."],
-  [at(.625),"Inner circle","Woah. You know the turns most people miss."],
-  [at(.75),TOP_RANK,"You know the deep cuts. You are basically family."]];
+  [at(.1875),"Good company","You know the big stuff. Pull up a chair and ask for a story."],
+  [at(.3125),"Certified local","You know them well. A solid run."],
+  [at(.4375),"Good neighbor","Close enough to borrow sugar."],
+  [at(.5625),"Inner circle","Woah. You know the turns most people miss."],
+  [at(.6875),TOP_RANK,"You know the deep cuts. You are basically family."]];
 const rankFor = sc => [...RANKS].reverse().find(x => sc >= x[0]);
 const DRIVE_OFF_AT = RANKS[4][0]; /* Inner circle or better: the car drives off and comes back for a victory lap */
 /*STOPS*/
@@ -54,6 +54,13 @@ const sign = (x, y, name) => { const w = name.length*5.9 + 14;
 $("labels").innerHTML = [1,2,3].map(t => { const p = road.getPointAtLength(RL*BEND[t]);
   return sign(p.x + TIER[t].length*2.95 + 26, p.y-6, TIER[t]); }).join("") + sign(462, STREET-6, TIER[4]);
 function lenFor(t){ return t===4 ? XL : RL*STOP[t]; }
+/* where the car parks for a final score: never on a hairpin, where it would be seen end on */
+function parkAt(sc){
+  let L = RL*(0.03 + 0.95*sc/MAX);
+  const flat = l => Math.abs(exit.getPointAtLength(l+12).x - exit.getPointAtLength(l-12).x) > 21;
+  while(L < RL-40 && !(flat(L) && flat(L-14) && flat(L+14))) L += 5;
+  return L;
+}
 const SZ = 1.35; /* cable car size on the scene */
 /* camera: "top" is the bridge and the first bends while a question is open. "car" zooms in and rides along,
    "ride" follows at full width, and "bottom" is the flat street */
