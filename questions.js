@@ -216,8 +216,12 @@ globalThis.DEEP_CUTS_ROUNDS = [
    alias:["tea","iced tea","black tea","milk and tea","cup of tea","차"]},
   {t:1, show:"Soda", fact:"Right shelf. Which one?",
    alias:["soda","sodas","pop","soda pop","soft drink","soft drinks","diet soda","汽水","탄산음료"]},
-  {t:1, show:"Water", fact:"Technically correct.",
-   alias:["water","ice water","iced water","tap water","sparkling water","水","물","nuoc","nước"]},
+  {t:4, show:"OLIPOP", fact:"Victor brings these home from work.",
+   alias:["olipop","oli pop","olipops"]},
+  {t:1, show:"Sparkling water", fact:"Water with bubbles.",
+   alias:["sparkling water","seltzer water","fizzy water","carbonated water"]},
+  {t:2, show:"Water", fact:"Two points for remembering to hydrate.",
+   alias:["water","ice water","iced water","tap water","水","물","nuoc","nước"]},
   {t:1, show:"Something boozy", fact:"Sure. Which one, though?",
    alias:["alcohol","booze","liquor","hard liquor","drinks","a drink"]},
 
@@ -258,7 +262,7 @@ globalThis.DEEP_CUTS_ROUNDS = [
    alias:["aeropress","aero press","aeropress coffee","aeropress espresso","areopress","airpress","air press","aeropres","aerospress","aero","hoffmann","hoffman","hoffmann method","james hoffmann","prismo","爱乐压","愛樂壓"]},
   {t:3, show:"Coffee cocktail", fact:"So close. It has a proper name.",
    alias:["coffee cocktail","coffee cocktails","boozy coffee","spiked coffee","irish coffee","coffee and vodka","kahlua","kalua","coffee liqueur","vodka kahlua","kahlua and vodka","vodka and kahlua","white russian","black russian"]},
-  {t:3, group:"Korean, Chinese and Vietnamese drinks", show:"Makgeolli", fact:"Cloudy Korean rice wine.",
+  {t:4, group:"Korean, Chinese and Vietnamese drinks", show:"Makgeolli", fact:"Cloudy Korean rice wine.",
    alias:["makgeolli","makgeoli","makkoli","makkeoli","makgulli","makoli","makegoli","makeoli","makgoli","mak geolli","korean rice wine","막걸리"]},
   {t:3, group:"Korean, Chinese and Vietnamese drinks", show:"Baijiu", fact:"China's clear and very strong spirit.",
    alias:["baijiu","baiju","bai jiu","baijou","bajiu","白酒"]},
@@ -272,11 +276,11 @@ globalThis.DEEP_CUTS_ROUNDS = [
    alias:["sikhye","shikhye","sikhe","sweet rice drink","식혜"]},
   {t:3, group:"Korean, Chinese and Vietnamese drinks", show:"Sujeonggwa", fact:"Korean cinnamon and ginger punch.",
    alias:["sujeonggwa","sujunggwa","cinnamon punch","수정과"]},
-  {t:3, group:"Korean, Chinese and Vietnamese drinks", show:"Banana milk", fact:"The little Binggrae bottle.",
+  {t:4, group:"Korean, Chinese and Vietnamese drinks", show:"Banana milk", fact:"The little Binggrae bottle.",
    alias:["banana milk","binggrae","binggrae banana milk","korean banana milk","바나나우유","바나나 우유","香蕉牛奶"]},
   {t:3, group:"Korean, Chinese and Vietnamese drinks", show:"Milkis", fact:"Creamy Korean soda.",
    alias:["=milkis","milkis soda","밀키스"]},
-  {t:3, group:"Korean, Chinese and Vietnamese drinks", show:"Pu-erh", fact:"Dark, aged tea from Yunnan.",
+  {t:4, group:"Korean, Chinese and Vietnamese drinks", show:"Pu-erh", fact:"Dark, aged tea from Yunnan.",
    alias:["pu erh","puer","pu er","puerh","pu erh tea","puer tea","普洱","普洱茶"]},
   {t:3, group:"Korean, Chinese and Vietnamese drinks", show:"Chrysanthemum tea", fact:"Floral and golden.",
    alias:["chrysanthemum tea","chrysanthemum","chrysanthemum drink","菊花茶"]},
@@ -302,7 +306,7 @@ globalThis.DEEP_CUTS_ROUNDS = [
    alias:["espresso martini","espresso martinis","expresso martini","expresso martinis","espressotini","espresso tini","espresso marty","espresso martinee","coffee martini","espresso vodka","vodka espresso","espresso and vodka","vodka and espresso","espresso with vodka","aeropress espresso martini","aeropress martini","friday martini","friday espresso martini","espresso martini friday","em","decaf espresso martini","decaf espresso martinis","decaf expresso martini","decaf martini","decaf espresso tini","decaf em","浓缩马提尼","濃縮馬丁尼","咖啡马提尼","咖啡馬丁尼","意式浓缩马提尼","에스프레소 마티니"]},
   {t:4, show:"Diet Coke or Coke Zero", fact:"Always in the fridge.",
    alias:["diet coke","diet cokes","dietcoke","diet coca cola","diet coca colas","coke light","coca cola light","diet coke zero","coke diet","coke","cokes","coke zero","coke zeros","coke zero sugar","coca cola","coca colas","cocacola","coca cola zero","coca cola zero sugar","zero sugar coke","coke no sugar","classic coke","coke classic","mexican coke","可口可乐","可口可樂","코카콜라","코크 제로"]},
-  {t:4, show:"Li Po's mai tai slushy", fact:"Not one they make at home, but it still counts.",
+  {t:3, show:"Li Po's mai tai slushy", fact:"Not one they make at home, but it still counts.",
    alias:["li po mai tai","li po mai tai slushy","lipo mai tai","mai tai slushy","mai tai slushie","mai tai slushies","mai tai slush","frozen mai tai","li po slushy","li po slushie","li po","lipo","li po lounge","li po cocktail lounge"]},
   ]},
 
@@ -313,7 +317,11 @@ globalThis.DEEP_CUTS_ROUNDS = [
   tiers:[
 
   /* TOURIST PICK, 1 point. Anyone could guess it. */
-  {t:1, show:"Running", fact:"A safe bet. Victor goes farther than a jog, though.",
+  {t:2, show:"Yuumi", fact:"Our baby. Caring for a cat counts, right?",
+   alias:["yuumi","yuumo","yumi","playing with yuumi"]},
+  {t:4, show:"3D printing cable organizers", fact:"Victor printed little hooks for the cables under his desk.",
+   alias:["3d printing cable organizers","cable organizers","cable management","cable hooks","printing cable clips","cable winders"]},
+  {t:2, show:"Running", fact:"A safe bet. Victor goes farther than a jog, though.",
    alias:["running","run","runs","runner","jogging","jog","跑步","달리기"]},
   {t:1, show:"Working out", fact:"Victor lifts between runs.",
    alias:["gym","the gym","going to the gym","lifting","weightlifting","weight lifting","lifting weights","working out","workout","workouts","fitness","exercise","exercising","hybrid training","健身","운동"]},
@@ -341,7 +349,7 @@ globalThis.DEEP_CUTS_ROUNDS = [
    alias:["golf","golfing","playing golf","golf course","driving range","hitting balls","高尔夫","高爾夫","골프"]},
   {t:2, group:"Sports they play", show:"Tennis", fact:"Out on the court.",
    alias:["tennis","playing tennis","tennis court","网球","網球","테니스"]},
-  {t:2, group:"Sports they play", show:"Pickleball", fact:"Also out on the court.",
+  {t:2, group:"Sports they play", show:"Pickleball", fact:"Spamming bangers.",
    alias:["pickleball","pickle ball","pickleballing","playing pickleball","pickle","匹克球","피클볼"]},
 
   /* INSIDER, 3 points. You have been around for the stories. */
@@ -376,9 +384,9 @@ globalThis.DEEP_CUTS_ROUNDS = [
 /* ---------- 4. YEARS TOGETHER ---------- */
 { type:"number",
   q:"By the time Victor and Esther say “I do” on July 18, 2027, how many years will they have been together?",
-  hint:"One decimal place, like 6.7.",
+  hint:"Round to one decimal place, like 6.7.",
   answer:9.02, unit:"years", step:"0.1",
-  fact:"Together since July 12, 2018. That makes 9 years and 6 days on the wedding day.",
+  fact:"Together since July 12, 2018. That makes 9 years and 6 days, or 9.0 years rounded to one decimal place.",
   /* Victor's scale: 8.72 to 9.32 is a deep cut, 8.5 to 9.5 insider, 8 to 10.02 local, anything else a tourist pick */
   bands:[{t:4,min:8.72,max:9.32},{t:3,min:8.5,max:9.5},{t:2,min:8,max:10.02},{t:1,within:Infinity}]}
 ];
