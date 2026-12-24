@@ -69,7 +69,7 @@ globalThis.DEEP_CUTS_ROUNDS = [
    alias:["gainesville","gainesville fl","gainesville fla","gainesville florida","gainesville fl usa","gainesville florida usa","gnv","盖恩斯维尔","蓋恩斯維爾","게인즈빌"]},
 
   /* INSIDER, 3 points. You have been around for the stories. */
-  {t:3, show:"SF City Hall", fact:"Where they made it legal on December 8, 2026.",
+  {t:3, show:"SF City Hall", fact:"The one with the golden dome.",
    alias:["city hall","sf city hall","san francisco city hall","city hall sf","cityhall","courthouse","the courthouse","city hall rotunda","rotunda","市政厅","市政廳","市政府","시청"]},
   {t:3, show:"Hoi An", fact:"The old town they visited in March 2026.",
    alias:["hoi an","hoian","hoi an vietnam","hoi an ancient town","ancient town","会安","會安","호이안"]},
