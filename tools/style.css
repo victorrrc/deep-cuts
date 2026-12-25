@@ -79,6 +79,10 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
 @keyframes jump{0%{transform:none}40%{transform:translateY(-3.4px) scale(.96,1.05)}100%{transform:none}}
 @keyframes cheer{to{transform:translateY(-2.4px)}}
 @keyframes up{0%{opacity:0;transform:translateY(7px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-13px)}}
+/* the little details from details.py */
+.yu{cursor:pointer}.ding.meow{font-size:14px;fill:#1b2433;stroke:#fff;stroke-opacity:.95;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.sway{animation:sway 3.6s ease-in-out infinite alternate}#lanterns>g:nth-of-type(2n) .sway{animation-delay:-1.7s}.tail{transform-box:fill-box;transform-origin:0 100%;animation:sway 1.8s ease-in-out infinite alternate}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .sign rect{fill:#fff;stroke:#1b2433;stroke-width:1}.sign text{font:700 10.5px "DM Sans",system-ui,sans-serif;fill:#1b2433}
 #labels{transition:opacity .4s}
 .cf{transform-box:fill-box;transform-origin:center;animation:fly 1.7s ease-out forwards}

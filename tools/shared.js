@@ -64,6 +64,21 @@ function parkAt(sc){
 }
 /* how the two of them feel: 1 tourist pick, 2 local, 3 insider, 4 deep cut, anything else the everyday smile */
 function feel(t){ if(t >= 1) car.dataset.mood = t; else delete car.dataset.mood; }
+/* Yuumi hides in a new spot for each question, and on the last one she rides on the roof. Tap her and she says so */
+const YUUMI = [...document.querySelectorAll(".yu")]; /* the four spots on the hill, then the roof */
+let aboard = false;
+function hideYuumi(i){
+  const k = i >= NR-1 ? YUUMI.length-1 : i % (YUUMI.length-1);
+  aboard = k === YUUMI.length-1;
+  YUUMI.forEach((g,j) => j === k ? g.removeAttribute("display") : g.setAttribute("display","none"));
+}
+YUUMI.forEach(g => g.addEventListener("click", () => {
+  const m = g.dataset.x ? null : car.getAttribute("transform").match(/-?[\d.]+/g).map(Number);
+  const x = m ? m[0] + 20*Math.sign(m[2]) : +g.dataset.x, y = m ? m[1]-124 : g.dataset.y-32;
+  $("fx2").innerHTML = `<text class="ding meow" x="${clamp(x,24,476)}" y="${y}" text-anchor="middle">meow</text>`;
+}));
+/* the number on the side of the car always reads forward */
+const faceNumber = dir => car.querySelectorAll(".no").forEach(n => n.setAttribute("transform", `scale(${dir} 1)`));
 const SZ = 1.35; /* cable car size on the scene */
 /* camera: "top" is the bridge and the first bends while a question is open. "car" zooms in and rides along,
    "ride" follows at full width, and "bottom" is the flat street,
@@ -105,6 +120,7 @@ function place(len){
   const sx = (dx < 0 ? -1 : 1) * Math.max(.3, Math.min(1, Math.abs(dx)/14));
   const ang = Math.max(-10, Math.min(10, Math.atan2(dy, Math.abs(dx)+.001)*180/Math.PI));
   if((camGoal === "car" || camGoal === "ride") && !camRaf) camRaf = requestAnimationFrame(camTick);
+  faceNumber(sx < 0 ? -1 : 1);
   car.setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) scale(${(sx*SZ).toFixed(3)} ${SZ}) rotate(${ang.toFixed(1)})`);
 }
 function confetti(){
@@ -125,7 +141,7 @@ function arrive(){
   if(reduce) return;
   const a = exit.getPointAtLength(Math.max(0, Math.min(carAt, XL-1)));
   $("fx").innerHTML = `<circle class="ping" cx="${a.x.toFixed(1)}" cy="${(a.y-30).toFixed(1)}" r="34"/>`;
-  $("fx2").innerHTML = arriveTier == null ? "" : tag(a.x, a.y-112, TIER[arriveTier]) + `<text class="ding" x="${(a.x+52).toFixed(0)}" y="${(a.y-70).toFixed(0)}" text-anchor="middle">ding ding</text>`;
+  $("fx2").innerHTML = arriveTier == null ? "" : tag(a.x, a.y-(aboard?130:112), TIER[arriveTier]) + `<text class="ding" x="${(a.x+52).toFixed(0)}" y="${(a.y-70).toFixed(0)}" text-anchor="middle">ding ding</text>`;
   const rock = $("rock"), t0 = performance.now();
   const sway = now => { const k = (now-t0)/700; if(k>=1){ rock.removeAttribute("transform"); return; }
     rock.setAttribute("transform", `translate(${(Math.sin(k*Math.PI*3)*2.2*(1-k)).toFixed(2)} 0)`); anim = requestAnimationFrame(sway); };
@@ -146,10 +162,10 @@ function drive(to){
     else if(to > 0) arrive(); };
   anim = requestAnimationFrame(tick);
 }
-function atTop(){ cancelAnimationFrame(anim); clearFx(); feel(0); carAt = 0; place(0); }
+function atTop(){ cancelAnimationFrame(anim); clearFx(); feel(0); hideYuumi(S.i); carAt = 0; place(0); }
 /* a deep cut, or a final rank of Inner circle or better, brings the couple back for a lap along the bottom street */
 function parade(){
-  feel(4); if(arriveTier === 4) camTo("cheer");
+  feel(4); faceNumber(1); if(arriveTier === 4) camTo("cheer");
   const t0 = performance.now() + (reduce ? 0 : 500), x1 = PARK;
   const roll = now => { const k = reduce ? 1 : Math.max(0, Math.min(1, (now-t0)/2600)), e = 1-(1-k)**3;
     car.setAttribute("transform", `translate(${(-80 + (x1+80)*e).toFixed(1)} ${STREET+28}) scale(${SZ})`);

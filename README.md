@@ -29,5 +29,6 @@ Everything in `tools/` builds `index.html`. Edit there, not in `index.html`.
 - `shared.js` card pieces, ranks and the moving scene
 - `site.js` the game flow, `match.js` how guesses are matched
 - `build.py` draws the street (change `LEGS` or `LEG_Y` at the top for a longer or shorter road), `riders.py` draws the two of you and your reactions: a thumbs up for tourist pick, a grin and a peace sign for local, surprise for insider, cheering for a deep cut
+- `details.py` little things for guests to notice: Yuumi hides in a new spot each question (tap her) and rides on the roof for the last one, the car is number 718, and red lanterns with a 囍 sign hang over the last block
 
 Run `python3 tools/build.py`, then check the answers with `node tools/answers.test.js $PWD/index.html $PWD/questions.js` and the ranks with `node tools/ranks.test.js $PWD/index.html`.

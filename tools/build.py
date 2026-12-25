@@ -2,7 +2,7 @@
 """Builds the Cao Far Can You Go? page: scene SVG is generated here so it can be previewed as a PNG."""
 import math, random, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import riders
+import riders, details
 random.seed(7)
 SRC = os.path.dirname(os.path.abspath(__file__))
 
@@ -240,6 +240,8 @@ def scene():
  <g fill="#fff" opacity=".75">{"".join(f'<rect x="{x}" y="462" width="5" height="16" rx="1"/>' for x in range(236, 300, 10))}</g>
  </g>
  {lamps()}
+ {details.lanterns(STREET)}
+ {details.spots(var)}
  <path id="exit" d="{EXIT}" fill="none"/>
 '''
 
@@ -267,13 +269,14 @@ CAR = f"""<g id="car">
   <rect x="-38.5" y="6" width="77" height="16" rx="3" fill="url(#body)" stroke="#5e1d19" stroke-width=".7"/>
   <path d="M-37.5 9 H37.5" stroke="#e0b24e" stroke-width="1.2"/>
   <rect x="-34" y="11.5" width="68" height="7.5" rx="1.6" fill="#9e2c26"/>
-  <path d="M-30 15.2 H-8 M8 15.2 H30" stroke="#e0b24e" stroke-width=".6" opacity=".8"/>
+  {details.NUMBER}
   <path d="M0 12.6 c-1.7 -1.9 -4.4 -.4 -2.7 1.9 L0 17.4 L2.7 14.5 c1.7 -2.3 -1 -3.8 -2.7 -1.9z" fill="#fff4f0"/>
   <rect x="-42.5" y="-33" width="85" height="8" rx="4" fill="url(#roof)" stroke="#c9b48c" stroke-width=".6"/>
   <rect x="-27" y="-38.5" width="54" height="6" rx="2" fill="#e8d6b0" stroke="#c9b48c" stroke-width=".5"/>
   <g fill="#a9d2e6">{"".join(f'<rect x="{x}" y="-37.4" width="3.4" height="3.6" rx=".6"/>' for x in range(-24, 25, 6))}</g>
   <g fill="#fff" opacity=".7">{"".join(f'<rect x="{x+.5}" y="-37" width="1" height="1.6" rx=".3"/>' for x in range(-24, 25, 6))}</g>
   <circle cx="0" cy="-40.4" r="2.4" fill="#e9c35a" stroke="#8c6a1c" stroke-width=".5"/><circle cx="-.7" cy="-41.1" r=".7" fill="#fff6d0"/>
+  {details.STOWAWAY}
   <rect x="36.6" y="-4" width="3.2" height="4.4" rx="1.1" fill="#fff4c2" stroke="#c9a640" stroke-width=".4"/>
   <rect x="-39.8" y="-2" width="2.2" height="3.6" rx=".8" fill="#e8636a"/>
   <path d="M-46 22 H46" stroke="#2e2622" stroke-width="1.7" stroke-linecap="round"/>
