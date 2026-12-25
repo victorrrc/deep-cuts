@@ -380,7 +380,50 @@ globalThis.DEEP_CUTS_ROUNDS = [
   answer:9.02, unit:"years", step:"0.1",
   fact:"Together since July 12, 2018. That makes 9 years and 6 days on the wedding day.",
   /* Victor's scale: 8.72 to 9.32 is a deep cut, 8.5 to 9.5 insider, 8 to 10.02 local, anything else a tourist pick */
-  bands:[{t:4,min:8.72,max:9.32},{t:3,min:8.5,max:9.5},{t:2,min:8,max:10.02},{t:1,within:Infinity}]}
+  bands:[{t:4,min:8.72,max:9.32},{t:3,min:8.5,max:9.5},{t:2,min:8,max:10.02},{t:1,within:Infinity}]},
+
+/* ---------- 5. DANCE PARTY MUSIC ---------- */
+{ type:"text",
+  q:"Which musical artist or DJ are Victor and Esther playing at the reception dance party?",
+  hint:"One name is enough.",
+  tiers:[
+
+  /* LOCAL, 2 points. The big names. */
+  {t:2, show:"Skrillex", fact:"One of their favorites.",
+   alias:["skrillex","skrilex","scrillex","skrillix","sonny moore","bangarang","스크릴렉스"]},
+  {t:2, show:"The Chainsmokers", fact:"One of their melodic house picks.",
+   alias:["chainsmokers","chain smokers","chainsmoker","chain smoker","烟鬼组合","老烟枪","老菸槍","체인스모커스"]},
+  {t:2, show:"Martin Garrix", fact:"One of their melodic house picks.",
+   alias:["martin garrix","garrix","martin garix","marten garrix","마틴 개릭스"]},
+  {t:2, show:"Avicii", fact:"Levels, the Skrillex remix.",
+   alias:["avicii","avicci","avici","aviici","tim bergling","=levels","아비치"]},
+
+  /* INSIDER, 3 points. You know their taste. */
+  {t:3, show:"Porter Robinson", fact:"One of their favorites.",
+   alias:["porter robinson","=porter","porter robertson","virtual self","포터 로빈슨"]},
+  {t:3, show:"John Summit", fact:"One of their favorites.",
+   alias:["john summit","=summit","jon summit","john summet"]},
+  {t:3, show:"Disco Lines", fact:"One of their favorites.",
+   alias:["disco lines","disco line","discolines"]},
+  {t:3, show:"Knock2", fact:"One of their favorites.",
+   alias:["knock2","knock 2","knock two","knocktwo","knock too","nock2"]},
+  {t:3, show:"Gryffin", fact:"One of their melodic house picks.",
+   alias:["gryffin","griffin","gryfin","gryphon","griffen"]},
+  {t:3, show:"Dabin", fact:"One of their melodic house picks.",
+   alias:["dabin","dabin lee","다빈"]},
+  {t:3, show:"Audien", fact:"One of their melodic house picks.",
+   alias:["audien","audian"]},
+  {t:3, show:"Paramore", fact:"Still Into You, the NETTED remix.",
+   alias:["paramore","paramour","parramore","hayley williams","still into you"]},
+
+  /* DEEP CUT, 4 points. The names behind the remixes. */
+  {t:4, show:"BRLLNT", fact:"For the Bangarang edit.",
+   alias:["brllnt","=brilliant","brillnt","brlnt","br llnt","brllint"]},
+  {t:4, show:"NETTED", fact:"For the Still Into You remix.",
+   alias:["netted"]},
+  {t:4, show:"CONTRABAND", fact:"For the Porter Robinson bootleg.",
+   alias:["contraband","contra band"]},
+  ]}
 ];
 
 /* Spare rounds you can swap in. Check the wording first.

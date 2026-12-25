@@ -288,7 +288,7 @@ def read(n): return open(f"{SRC}/{n}").read()
 def page(js, scripts, footer, extra_css="", extra="", head="", search=""):
     """one page out of the shared pieces: template.html, style.css, shared.js (card and scene) and its own script"""
     out = read("template.html")
-    for k, v in {"/*STYLE*/": read("style.css").replace("/*SCENEVARS*/", css_vars()) + extra_css, "<!--SCENE-->": sc, "<!--CAR-->": CAR,
+    for k, v in {"/*COUNT*/": count_word(), "/*STYLE*/": read("style.css").replace("/*SCENEVARS*/", css_vars()) + extra_css, "<!--SCENE-->": sc, "<!--CAR-->": CAR,
                  "<!--HEAD-->\n": head, "<!--SEARCH-->": search, "<!--EXTRA-->\n": extra, "<!--FOOTER-->": footer, "<!--SCRIPTS-->": scripts, "/*JS*/": js.replace("/*STOPS*/", stops_js())}.items():
         out = out.replace(k, v)
     return out
@@ -306,10 +306,16 @@ def stops_js():
     return (f"const BEND = [0,{','.join(f'{x:.4f}' for x in b)}], STOP = [0.02,{','.join(f'{x+past:.4f}' for x in b)},1]; /* share of the road for each rank, worked out in build.py */\n"
             f"const STREET = {STREET}, BOTTOM = {BOTTOM};")
 
+def count_word():
+    """how many questions are in questions.js, as a word, for the link preview and page description"""
+    n = len(re.findall(r'^\{ type:"', open(f"{SRC}/../questions.js").read(), re.M))
+    return ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight")[n]
+
 if __name__ == "__main__":
     import time
     URL = "https://victorrrc.github.io/deep-cuts/"
-    og = (f'<meta property="og:title" content="Cao Far Can You Go?">\n<meta property="og:description" content="Four questions about Victor and Esther. How deep a cut do you know?">\n'
+    N = count_word()
+    og = (f'<meta property="og:title" content="Cao Far Can You Go?">\n<meta property="og:description" content="{N.capitalize()} questions about Victor and Esther. How deep a cut do you know?">\n'
           f'<meta property="og:image" content="{URL}preview.png">\n<meta property="og:url" content="{URL}">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">\n')
     html = page(read("match.js") + read("shared.js") + read("site.js"),
                 f'<script src="questions.js?v={int(time.time())}"></script>', "Nothing you type is saved or sent anywhere.", head=og)

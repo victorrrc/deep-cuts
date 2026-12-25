@@ -100,4 +100,5 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
  footer{padding:20px}
 }
 @media(max-width:400px){form button{padding:0 16px}.stops li{width:24px;height:24px;margin-left:9px}.stops li+li::before{width:9px}}
+@media(max-width:370px){.stub{font-size:15px;gap:10px}.stops li{width:21px;height:21px;margin-left:6px;font-size:12px}.stops li+li::before{width:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

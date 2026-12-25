@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cao Far Can You Go?</title>
 <meta property="og:title" content="Cao Far Can You Go?">
-<meta property="og:description" content="Four questions about Victor and Esther. How deep a cut do you know?">
+<meta property="og:description" content="Five questions about Victor and Esther. How deep a cut do you know?">
 <meta property="og:image" content="https://victorrrc.github.io/deep-cuts/preview.png">
 <meta property="og:url" content="https://victorrrc.github.io/deep-cuts/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#5aa9e6">
-<meta name="claude:search" content="A four-question guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number on a red cable car ticket, and a little wedding cable car rolls down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Sunny illustrated poster look with blue sky, pastel houses and a red bridge. Ends with one of six ranks. Similar to a daily trivia or rarity guessing game.">
+<meta name="claude:search" content="A five-question guessing game for wedding guests about the couple, called Cao Far Can You Go. Guests type answers or guess a number on a red cable car ticket, and a little wedding cable car rolls down a crooked San Francisco street with the Golden Gate Bridge behind it: common answers stop partway, and a true deep cut drives all the way down and off the screen. Sunny illustrated poster look with blue sky, pastel houses and a red bridge. Ends with one of six ranks. Similar to a daily trivia or rarity guessing game.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c0362c'/%3E%3Cpath d='M16 25C8 19 6 15.500 6 12.500A5.200 5.200 0 0 1 16 10.500 5.200 5.200 0 0 1 26 12.500C26 15.500 24 19 16 25Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +120,7 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
  footer{padding:20px}
 }
 @media(max-width:400px){form button{padding:0 16px}.stops li{width:24px;height:24px;margin-left:9px}.stops li+li::before{width:9px}}
+@media(max-width:370px){.stub{font-size:15px;gap:10px}.stops li{width:21px;height:21px;margin-left:6px;font-size:12px}.stops li+li::before{width:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -295,7 +296,7 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
 </main>
 <footer>Nothing you type is saved or sent anywhere.</footer>
 
-<script src="questions.js?v=1798098262"></script>
+<script src="questions.js?v=1798184406"></script>
 <script>
 {
 /* keeps letters in any script, so Chinese, Korean and Vietnamese answers work too */
@@ -328,16 +329,17 @@ function matchText(r, raw){
 const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js */
 const TIER = ["Stuck at the top","Tourist pick","Local","Insider","Deep cut"];
 /* Points: tourist pick 1, local 2, insider 3, deep cut 4.
-   Final ranks scale with the number of rounds and sit 2 points apart (Victor, Dec 23: "easier to move up").
-   With 4 rounds (16 points) they start at 0, 3, 5, 7, 9 and 11. To rename the top rank, change TOP_RANK only. */
+   Final ranks scale with the number of rounds and sit 2 or 3 points apart (Victor, Dec 23: "easier to move up", "more generous still").
+   With 5 rounds (20 points) they start at 0, 3, 6, 8, 11 and 13. With 4 rounds (16 points): 0, 3, 5, 7, 9 and 11.
+   To rename the top rank, change TOP_RANK only. */
 const NR = ROUNDS.length, MAX = NR*4, at = share => Math.round(MAX*share);
 const TOP_RANK = "Honorary Cao";
 const RANKS = [[0,"New friend","You are just getting to know them. The reception is a great place to start."],
-  [at(.1875),"Good company","You know the big stuff. Pull up a chair and ask for a story."],
-  [at(.3125),"Certified local","You know them well. A solid run."],
-  [at(.4375),"Good neighbor","Close enough to borrow sugar."],
-  [at(.5625),"Inner circle","Woah. You know the turns most people miss."],
-  [at(.6875),TOP_RANK,"You know the deep cuts. You are basically family."]];
+  [at(.16),"Good company","You know the big stuff. Pull up a chair and ask for a story."],
+  [at(.3),"Certified local","You know them well. A solid run."],
+  [at(.41),"Good neighbor","Close enough to borrow sugar."],
+  [at(.55),"Inner circle","Woah. You know the turns most people miss."],
+  [at(.66),TOP_RANK,"You know the deep cuts. You are basically family."]];
 const rankFor = sc => [...RANKS].reverse().find(x => sc >= x[0]);
 const DRIVE_OFF_AT = RANKS[4][0]; /* Inner circle or better: the car drives off and comes back for a victory lap */
 const BEND = [0,0.2521,0.5077,0.7632], STOP = [0.02,0.2823,0.5379,0.7934,1]; /* share of the road for each rank, worked out in build.py */

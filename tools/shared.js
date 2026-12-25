@@ -1,16 +1,17 @@
 const ROUNDS = window.DEEP_CUTS_ROUNDS || []; /* questions live in questions.js */
 const TIER = ["Stuck at the top","Tourist pick","Local","Insider","Deep cut"];
 /* Points: tourist pick 1, local 2, insider 3, deep cut 4.
-   Final ranks scale with the number of rounds and sit 2 points apart (Victor, Dec 23: "easier to move up").
-   With 4 rounds (16 points) they start at 0, 3, 5, 7, 9 and 11. To rename the top rank, change TOP_RANK only. */
+   Final ranks scale with the number of rounds and sit 2 or 3 points apart (Victor, Dec 23: "easier to move up", "more generous still").
+   With 5 rounds (20 points) they start at 0, 3, 6, 8, 11 and 13. With 4 rounds (16 points): 0, 3, 5, 7, 9 and 11.
+   To rename the top rank, change TOP_RANK only. */
 const NR = ROUNDS.length, MAX = NR*4, at = share => Math.round(MAX*share);
 const TOP_RANK = "Honorary Cao";
 const RANKS = [[0,"New friend","You are just getting to know them. The reception is a great place to start."],
-  [at(.1875),"Good company","You know the big stuff. Pull up a chair and ask for a story."],
-  [at(.3125),"Certified local","You know them well. A solid run."],
-  [at(.4375),"Good neighbor","Close enough to borrow sugar."],
-  [at(.5625),"Inner circle","Woah. You know the turns most people miss."],
-  [at(.6875),TOP_RANK,"You know the deep cuts. You are basically family."]];
+  [at(.16),"Good company","You know the big stuff. Pull up a chair and ask for a story."],
+  [at(.3),"Certified local","You know them well. A solid run."],
+  [at(.41),"Good neighbor","Close enough to borrow sugar."],
+  [at(.55),"Inner circle","Woah. You know the turns most people miss."],
+  [at(.66),TOP_RANK,"You know the deep cuts. You are basically family."]];
 const rankFor = sc => [...RANKS].reverse().find(x => sc >= x[0]);
 const DRIVE_OFF_AT = RANKS[4][0]; /* Inner circle or better: the car drives off and comes back for a victory lap */
 /*STOPS*/

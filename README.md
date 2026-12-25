@@ -1,6 +1,6 @@
 # Cao Far Can You Go?
 
-A four-question guest game for Victor and Esther's wedding, about how deep a cut you know. A little cable car rolls down a crooked San Francisco street. Easy answers stop partway down the hill. A deep cut rolls all the way down and off into the city.
+A five-question guest game for Victor and Esther's wedding, about how deep a cut you know. A little cable car rolls down a crooked San Francisco street. Easy answers stop partway down the hill. A deep cut rolls all the way down and off into the city.
 
 Nothing a guest types is saved or sent anywhere. Each guest sees only their own score.
 
@@ -17,9 +17,9 @@ Open `questions.js` on GitHub and press the pencil. That is the only file you ne
 
 A guess a letter or so off gets a "Did you mean...?" prompt. Anything else that is not on the list scores 0.
 
-## Final ranks (16 points)
+## Final ranks (20 points)
 
-0 to 2 New friend, 3 to 4 Good company, 5 to 6 Certified local, 7 to 8 Good neighbor, 9 to 10 Inner circle, 11 to 16 Honorary Cao (TOP_RANK in tools/shared.js). From 9 points the cable car rolls off and comes back for a victory lap. The cutoffs scale if you add or remove a question.
+0 to 2 New friend, 3 to 5 Good company, 6 to 7 Certified local, 8 to 10 Good neighbor, 11 to 12 Inner circle, 13 to 20 Honorary Cao (TOP_RANK in tools/shared.js). From 11 points the cable car rolls off and comes back for a victory lap. The cutoffs scale if you add or remove a question.
 
 ## Change the look
 
