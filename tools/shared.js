@@ -22,8 +22,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 
 /* ---------- card pieces ---------- */
 /* the red ticket stub: where you are, and the points from each stop so far */
-const stub = (label, tiers, now) => `<div class="stub"><span>${label}</span><ol class="stops" aria-label="Points so far: ${sum(tiers)}">${ROUNDS.map((_,k) =>
-  `<li class="${k<tiers.length?"on":k===now?"now":""}">${k<tiers.length?tiers[k]:""}</li>`).join("")}</ol></div>`;
+const stub = (label, tiers, now, punched) => `<div class="stub"><span>${label}</span><ol class="stops" aria-label="Points so far: ${sum(tiers)}">${ROUNDS.map((_,k) =>
+  `<li class="${k<tiers.length?"on":k===now?"now":""}${punched && k===tiers.length-1?" punch":""}">${k<tiers.length?tiers[k]:""}</li>`).join("")}</ol></div>`;
 const pts = t => `<span class="pts t${t}">${t?"+"+t:"0"}</span>`;
 const same = (a,b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 function verdict(t, guess, hit){
@@ -42,6 +42,11 @@ function keyHtml(r, you){
 const ladder = rk => `<ol class="ladder">${[...RANKS].map((x,i) => { const end = RANKS[i+1] ? RANKS[i+1][0]-1 : MAX;
   return `<li class="${x===rk?"you":""}"${x===rk?' aria-current="true"':""}><span>${x[1]}</span><span>${x[0]} to ${end}</span></li>`; }).reverse().join("")}</ol>`;
 const sum = a => a.reduce((s,t) => s+t, 0);
+/* how far the next rank is, for the last screen */
+const toNext = sc => { const n = RANKS.find(x => x[0] > sc); if(!n) return "";
+  const d = n[0]-sc; return `<p class="note">${d} point${d>1?"s":""} away from ${n[1]}.</p>`; };
+/* a new question on a computer: the keyboard goes straight to the answer box. A phone waits for a tap, so the street stays in view */
+const focusAnswer = () => { if(matchMedia("(pointer:fine)").matches) $("g").focus({preventScroll:true}); };
 /* on a phone, come back up to the street when a result lands */
 const toTop = () => { if(scrollY > 40) scrollTo({top:0, behavior:reduce?"auto":"smooth"}); };
 
@@ -79,6 +84,7 @@ YUUMI.forEach(g => g.addEventListener("click", () => {
 }));
 /* the number on the side of the car always reads forward */
 const faceNumber = dir => car.querySelectorAll(".no").forEach(n => n.setAttribute("transform", `scale(${dir} 1)`));
+const PACE = 1.9; /* milliseconds per step of road on a normal stop: higher is slower */
 const SZ = 1.35; /* cable car size on the scene */
 /* camera: "top" is the bridge and the first bends while a question is open. "car" zooms in and rides along,
    "ride" follows at full width, and "bottom" is the flat street,
@@ -91,7 +97,7 @@ function camTarget(){
   if(camGoal === "bottom") return {x:0, y:BOTTOM-H, w:W, h:H};
   if(camGoal === "cheer") return {x:PARK-CHEER_W/2, y:BOTTOM-CHEER_W*H/W, w:CHEER_W, h:CHEER_W*H/W};
   const a = exit.getPointAtLength(clamp(carAt, 0, XL-1)), w = camGoal === "car" ? ZOOM_W : W, h = w*H/W;
-  return {x: clamp(a.x - w/2, 0, W-w), y: clamp(a.y - h*.56, TOP, BOTTOM-h), w, h};
+  return {x: clamp(a.x - w/2, 0, W-w), y: clamp(a.y - h*(camGoal === "car" ? .52 : .56), TOP, BOTTOM-h), w, h};
 }
 function camTick(now){
   /* time-based easing so it glides the same on any phone; sideways it follows more lazily than up and down,
@@ -99,7 +105,7 @@ function camTick(now){
   const t = camTarget(), dt = camT ? Math.min(.05, (now-camT)/1000) : .016; camT = now;
   const ease = tau => reduce ? 1 : 1 - Math.exp(-dt/tau);
   const fast = camGoal === "car" && carAt > RL;
-  const kx = ease(fast ? .35 : .9), ky = ease(fast ? .3 : .5), kw = ease(.6);
+  const kx = ease(fast ? .35 : .9), ky = ease(camGoal === "car" ? .2 : fast ? .3 : .5), kw = ease(.6);
   cam = {x: cam.x+(t.x-cam.x)*kx, y: cam.y+(t.y-cam.y)*ky, w: cam.w+(t.w-cam.w)*kw, h: cam.h+(t.h-cam.h)*kw};
   const done = Math.abs(t.x-cam.x)+Math.abs(t.y-cam.y)+Math.abs(t.w-cam.w) < .15;
   if(done) cam = {...t};
@@ -148,21 +154,71 @@ function arrive(){
   anim = requestAnimationFrame(sway);
 }
 function clearFx(){ for(const id of ["confetti","fx","fx2"]) $(id).innerHTML = ""; }
-function drive(to){
-  cancelAnimationFrame(anim); clearFx();
-  const from = carAt, off = to >= XL - 1;
-  feel(off && arriveTier); /* a deep cut has them cheering all the way down; a normal stop gets its reaction on arrival */
+let hurry = false, rideNo = 0;
+/* done runs once, when the car has stopped or, for a deep cut, when it leaves the road. step runs on every frame before that */
+function drive(to, done, step){
+  cancelAnimationFrame(anim); clearFx(); hurry = false;
+  const from = carAt, off = to >= XL - 1, no = ++rideNo;
+  let cheering = false;
+  const land = wait => { const f = done; done = null; if(!f) return;
+    if(wait) setTimeout(() => { if(no === rideNo) f(); }, wait); else f(); };
+  feel(0);
   /* a normal stop rolls slowly for suspense; a deep cut is quicker so it never drags */
-  const dur = reduce ? 0 : (off ? 3000 : 1300 + Math.abs(to-from)*3), t0 = performance.now();
+  const dur = reduce ? 0 : (off ? 3000 : 1300 + Math.abs(to-from)*PACE), t0 = performance.now();
   /* a normal stop creeps into place; a deep cut speeds up and keeps going off the screen */
   const ease = off ? (x => 1 - Math.cos(x*Math.PI/2)) : (x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2);
-  const tick = now => { const k = dur ? Math.max(0, Math.min(1,(now-t0)/dur)) : 1; carAt = from + (to-from)*ease(k); place(carAt);
+  const tick = now => { const k = dur && !hurry ? Math.max(0, Math.min(1,(now-t0)/dur)) : 1; carAt = from + (to-from)*ease(k); place(carAt);
+    /* past the last stop there is only one place left to go, so the two of them start cheering */
+    if(off && !cheering && carAt > RL*STOP[3]){ cheering = true; feel(arriveTier); }
+    if(k<1 && done){ step?.(carAt); if(off && carAt >= RL) land(hurry ? 0 : 250); }
     if(k<1) anim = requestAnimationFrame(tick);
-    else if(off){ camTo("bottom"); confetti(); parade(); } /* pull back to the street once the car is gone, and bring them back cheering */
-    else if(to > 0) arrive(); };
+    else if(off){ land(0); camTo("bottom"); confetti(); parade(); } /* pull back to the street once the car is gone, and bring them back cheering */
+    else { if(to > 0) arrive(); step?.(carAt); land(reduce || hurry ? 0 : 450); } }; /* one beat for the bell before the card turns */
   anim = requestAnimationFrame(tick);
 }
-function atTop(){ cancelAnimationFrame(anim); clearFx(); feel(0); hideYuumi(S.i); carAt = 0; place(0); }
+/* back to the top of the hill: it climbs the road again, unless it already drove off */
+function atTop(now){
+  cancelAnimationFrame(anim); clearFx(); feel(0); hideYuumi(S.i); rideNo++;
+  const from = carAt, t0 = performance.now();
+  if(now || reduce || from < 1 || from > RL){ carAt = 0; place(0); return; }
+  const dur = 450 + from*.35;
+  const climb = now => { const k = Math.max(0, Math.min(1,(now-t0)/dur)); carAt = from*(1 - (k<.5 ? 2*k*k : 1-(-2*k+2)**2/2)); place(carAt);
+    if(k<1) anim = requestAnimationFrame(climb); };
+  anim = requestAnimationFrame(climb);
+}
+/* ---------- the reveal waits for the ride ----------
+   While the car rolls, the card shows only the answer and which stops are behind it. The points land when the car does.
+   A screen reader hears the result once, when it is final (aria-busy). */
+const quiet = on => on ? card.setAttribute("aria-busy","true") : card.removeAttribute("aria-busy");
+const along = L => { let k = 0; while(k < 4 && L >= RL*STOP[k+1] - .5) k++; /* 0 to 4 stops passed, and how far to the next */
+  const a = k ? RL*STOP[k] : 0, b = k < 4 ? RL*STOP[k+1] : L + 1; return [k, k + (L-a)/(b-a)]; };
+let landedAt = 0;
+const justLanded = () => performance.now() - landedAt < 250; /* a press meant for "Skip the ride" never hits the button that replaces it */
+function roll(head, guess, t, landed){
+  arriveTier = t; toTop();
+  if(reduce){ drive(lenFor(t)); landed(); return; }
+  quiet(true);
+  card.innerHTML = `${head}<h2 class="said">${esc(guess)}</h2><ol class="route" aria-hidden="true">${TIER.slice(1).map((n,k) => `<li class="t${k+1}">${n}</li>`).join("")}</ol>
+    <div class="row"><button class="ghost" id="sk">Skip the ride</button></div>`;
+  const route = card.querySelector(".route"), stops = [...route.children];
+  $("sk").addEventListener("click", () => { hurry = true; });
+  $("sk").focus({preventScroll:true, focusVisible:false});
+  cancelAnimationFrame(anim); carAt = 0; place(0);
+  drive(lenFor(t), () => { landedAt = performance.now(); quiet(false); landed(); }, L => {
+    const [n, x] = along(L);
+    route.style.setProperty("--go", clamp((x-.5)/4 + (x<1 ? (1-x)*.125 : 0), 0, 1).toFixed(4));
+    stops.forEach((s,k) => s.classList.toggle("on", k < n)); });
+}
+/* the last ride: the score climbs with the car and the rank changes as it passes each one */
+function finalRide(sc){
+  arriveTier = null; atTop(true); camTo("ride");
+  const off = sc >= DRIVE_OFF_AT, to = off ? XL : parkAt(sc), end = off ? RL : to;
+  if(reduce) return drive(to);
+  const name = card.querySelector(".rank"), num = card.querySelector(".score b");
+  const show = n => { name.textContent = rankFor(n)[1]; num.textContent = n; };
+  quiet(true); card.classList.add("counting"); show(0);
+  drive(to, () => { quiet(false); show(sc); card.classList.remove("counting"); }, L => show(Math.min(sc, Math.floor(sc*L/end))));
+}
 /* a deep cut, or a final rank of Inner circle or better, brings the couple back for a lap along the bottom street */
 function parade(){
   feel(4); faceNumber(1); if(arriveTier === 4) camTo("cheer");
@@ -172,9 +228,9 @@ function parade(){
     if(k<1) anim = requestAnimationFrame(roll); };
   anim = requestAnimationFrame(roll);
 }
-/* a small flag stays at every stop you have earned */
-function flags(tiers){
+/* a small flag stays at every stop you have earned. The newest one is planted when the car gets there */
+function flags(tiers, planted){
   $("pins").innerHTML = tiers.map((t,k) => { if(!t) return "";
     const q = t===4 ? {x:300+k*13, y:STREET+10} : road.getPointAtLength(RL*STOP[t]);
-    return `<g transform="translate(${(t===4?q.x:q.x+(k-1)*9).toFixed(1)} ${q.y.toFixed(1)})"><path d="M0 0 V-22" stroke="#fff" stroke-width="2"/><path d="M0 -22 L14 -18 L0 -14Z" fill="var(--acc)"/></g>`; }).join("");
+    return `<g transform="translate(${(t===4?q.x:q.x+(k-1)*9).toFixed(1)} ${q.y.toFixed(1)})"><g${planted && k===tiers.length-1?' class="plant"':""}><path d="M0 0 V-22" stroke="#fff" stroke-width="2"/><path d="M0 -22 L14 -18 L0 -14Z" fill="var(--acc)"/></g></g>`; }).join("");
 }

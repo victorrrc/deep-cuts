@@ -31,4 +31,6 @@ Everything in `tools/` builds `index.html`. Edit there, not in `index.html`.
 - `build.py` draws the street (change `LEGS` or `LEG_Y` at the top for a longer or shorter road), `riders.py` draws the two of you and your reactions: a thumbs up for tourist pick, a grin and a peace sign for local, surprise for insider, cheering for a deep cut
 - `details.py` little things for guests to notice: Yuumi hides in a new spot each question (tap her) and rides on the roof for the last one, the car is number 718, and red lanterns with a 囍 sign hang over the last block
 
-Run `python3 tools/build.py`, then check the answers with `node tools/answers.test.js $PWD/index.html $PWD/questions.js` and the ranks with `node tools/ranks.test.js $PWD/index.html`.
+Run `python3 tools/build.py`, then check the answers with `node tools/answers.test.js $PWD/index.html $PWD/questions.js` and the ranks with `node tools/ranks.test.js $PWD/index.html`. To play the whole page in a real browser, run `node tools/play.test.js` (needs Playwright; the top of the file has the options).
+
+The card waits for the car: the points, the ticket stub and the flag land when it stops. `PACE` in `shared.js` sets how slowly it rolls.

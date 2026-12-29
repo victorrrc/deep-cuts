@@ -30,6 +30,7 @@ input::placeholder{color:#6d7788}
 input:focus{border-color:var(--ink);background:#fff;outline:0}
 button:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 button,.btn{font:700 16px/1.2 "DM Sans",system-ui,sans-serif;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+button,.btn{transition:background .15s,border-color .15s,transform .12s}button:active,.btn:active{transform:scale(.97)}
 button:hover,.btn:hover{background:#a62c23;border-color:#a62c23}
 button.ghost{background:transparent;color:var(--ink);border-color:#c9d2da}
 button.ghost:hover{border-color:var(--ink)}
@@ -41,6 +42,15 @@ button:disabled{opacity:.55;cursor:default}
 .pts{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--t);color:#fff;font:700 19px/1 "DM Sans",system-ui,sans-serif;width:50px;height:50px}
 .ans{border-radius:14px;padding:13px 16px;background:color-mix(in srgb,var(--t) 9%,#fff);margin:0 0 6px}
 .ans b{display:block;font-size:18px}
+/* while the car rolls: the answer, and the stops as they go by */
+.card .said{overflow-wrap:anywhere;margin-bottom:26px}
+.route{--go:0;position:relative;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0 0 26px;padding:0;text-align:center;font-weight:500;font-size:14px;line-height:1.2;color:var(--soft)}
+.route::before,.route::after{content:"";position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:var(--line)}
+.route::after{background:var(--acc);transform-origin:0 50%;transform:scaleX(var(--go))}
+.route li{position:relative;z-index:1;padding:0 3px}
+.route li::before{content:"";display:block;width:20px;height:20px;margin:0 auto 8px;border-radius:50%;background:var(--paper);border:4px solid var(--line);transition:border-color .15s,background .15s}
+.route .on{color:var(--ink);font-weight:700}.route .on::before{border-color:var(--t);background:var(--t)}
+.counting .after{visibility:hidden}.counting .ladder .you{background:none;color:var(--soft);font-weight:400}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;font-weight:700}
 details summary::-webkit-details-marker{display:none}
 details summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:-45deg;transition:rotate .15s;margin:0 4px 0 2px}
@@ -53,8 +63,8 @@ details[open]>summary::before{rotate:45deg}
 .list li span{display:block;font-size:14px;color:var(--soft)}
 .list .you{background:color-mix(in srgb,var(--t) 10%,#fff);border-radius:10px;padding-inline:10px;margin-inline:-10px;border-color:transparent}
 .more summary{font-weight:500;font-size:15px}.more p{font-size:15px;line-height:1.6;color:var(--soft);margin:0 0 8px}
-.rank{font:400 clamp(38px,4.6vw,54px)/1 "DM Serif Display",Georgia,serif;margin:0 0 10px!important}
-.score{font-size:18px;font-weight:700}
+.card .rank{font:400 clamp(38px,4.6vw,54px)/1 "DM Serif Display",Georgia,serif;margin:0 0 10px!important}
+.score{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.after{margin-bottom:18px}
 .recap{list-style:none;margin:18px 0;padding:0;display:grid;gap:9px}
 .recap li{display:flex;align-items:center;gap:12px;line-height:1.25}
 .recap .pts{width:34px;height:34px;font-size:15px}
@@ -75,6 +85,20 @@ footer{text-align:center;font-size:14px;color:#3a4558;padding:0 20px 24px}
 [data-mood="4"] .hop{animation:cheer .42s ease-in-out infinite alternate}
 [data-mood="4"] .up{animation:up 1.5s ease-out infinite}
 .hop2{animation-delay:.12s!important}}
+@media(prefers-reduced-motion:no-preference){
+/* the card changes, the stub stays put */
+.card>:not(.stub){animation:rise .24s cubic-bezier(.2,.7,.2,1) both}
+.card:not(.counting) .after{animation:rise .3s cubic-bezier(.2,.7,.2,1) both}
+/* the conductor punches the ticket: the points stamp in, the stop on the stub closes, and the bits fly off */
+.verdict .pts{animation:stamp .34s cubic-bezier(.3,1.5,.5,1) both}
+.punch{animation:stamp .34s .1s cubic-bezier(.3,1.5,.5,1) both}
+.punch::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff;opacity:0;animation:bits .55s .2s ease-out}
+.route .on::before{animation:stamp .28s cubic-bezier(.3,1.5,.5,1)}
+.plant{transform-box:fill-box;transform-origin:0 100%;animation:plant .4s cubic-bezier(.3,1.6,.5,1) both}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes stamp{from{transform:scale(1.7) rotate(-14deg);opacity:0}}
+@keyframes bits{from{opacity:1;box-shadow:0 0 #fff,0 0 #fff,0 0 #fff,0 0 #fff,0 0 #fff}to{opacity:0;box-shadow:-16px -9px #fff,15px -12px #fff,-12px 13px #fff,17px 8px #fff,2px -18px #fff}}
+@keyframes plant{from{transform:scale(1,0)}}
 @keyframes nod{50%{transform:translateY(1.4px) rotate(-3deg)}}
 @keyframes jump{0%{transform:none}40%{transform:translateY(-3.4px) scale(.96,1.05)}100%{transform:none}}
 @keyframes cheer{to{transform:translateY(-2.4px)}}
